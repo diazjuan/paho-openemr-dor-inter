@@ -10,6 +10,8 @@
  * Received content is untrusted: in the PDF every value is HTML-escaped, so
  * no markup from the document reaches the renderer.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

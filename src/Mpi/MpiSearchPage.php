@@ -10,6 +10,8 @@
  * Result rows come from MpiPage::rows(), so Importar and Abrir behave the same
  * for a search and for $match.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

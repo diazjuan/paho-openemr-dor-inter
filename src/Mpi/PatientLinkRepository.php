@@ -4,6 +4,8 @@
  * Database access for paio_dor_patient_link and the PAIO lookups the MPI
  * search needs. Bound parameters only; column names come from constants.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -11,6 +11,8 @@
  *       ?done=...; a rejected input shows the page again with the message
  *       and the submitted values, nothing stored.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

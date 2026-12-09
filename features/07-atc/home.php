@@ -3,6 +3,8 @@
 /**
  * Feature 07-atc home card: Mapeo ATC, for administrators.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

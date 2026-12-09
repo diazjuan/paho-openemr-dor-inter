@@ -11,6 +11,8 @@
  * Read-only. What to do with an unmapped medication is the caller's choice,
  * driven by unmappedBehaviour().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

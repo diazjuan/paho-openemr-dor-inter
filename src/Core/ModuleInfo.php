@@ -6,6 +6,8 @@
  * The deployed folder name is derived from this file's location, never
  * hardcoded, because the repository name and a staging deploy name can differ.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

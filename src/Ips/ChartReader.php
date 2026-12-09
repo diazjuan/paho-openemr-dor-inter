@@ -6,6 +6,8 @@
  * and prescriptions. Read only; bound parameters only. The mapping itself is
  * in ChartAssembler and MedicationMerger, which are tested without a database.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

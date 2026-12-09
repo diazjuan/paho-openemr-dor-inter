@@ -10,6 +10,8 @@
  *      PatientService plus the paio_dor_patient_link row, audits, and opens
  *      the chart. When the chart already exists it only opens it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

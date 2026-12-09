@@ -5,6 +5,8 @@
  * enabled. Registers the namespace and the event listeners. Changes no core
  * file or core table schema.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

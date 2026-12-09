@@ -10,6 +10,8 @@
  * with a made-up value. An empty specialty falls back to the default
  * specialty setting and is flagged as defaulted.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

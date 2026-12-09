@@ -10,6 +10,8 @@
  * Kind labels carry "(kind)" in the English source because core already
  * translates the bare words with other meanings.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

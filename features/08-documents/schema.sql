@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 08-documents: network documents listed for each PAIO chart.
 -- One row per (pid, document_id). Slice 09 reads first_seen_at for "Nuevo".
 -- The four platform ids are kept in separate columns and never mixed

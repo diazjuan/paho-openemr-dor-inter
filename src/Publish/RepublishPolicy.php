@@ -7,6 +7,8 @@
  * nothing of theirs is on the platform. With "add" there is no target, so no
  * relatesTo is sent.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

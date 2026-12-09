@@ -5,6 +5,8 @@
  * is text for the |text filter; narrative XHTML is reduced to text so no
  * markup from a document reaches a page (spec "Security").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

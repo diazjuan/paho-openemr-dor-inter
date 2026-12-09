@@ -6,6 +6,8 @@
  * No curl_close(): it is deprecated in PHP 8.5 and has no effect since 8.0;
  * the handle is released when it goes out of scope.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

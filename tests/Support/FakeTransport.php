@@ -3,6 +3,8 @@
 /**
  * HttpTransport that replays queued results and records every request.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

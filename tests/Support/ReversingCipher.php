@@ -3,6 +3,8 @@
 /**
  * SecretCipher for tests: reversible, visibly different from the plain text.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

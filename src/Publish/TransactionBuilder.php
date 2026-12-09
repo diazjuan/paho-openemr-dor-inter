@@ -9,6 +9,8 @@
  * The Patient entry is a copy of the document's Patient under a new fullUrl,
  * as in the guide example. Pure: UUIDs come from the injected closure.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

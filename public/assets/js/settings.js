@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Configuración: runs "Probar conexión", renders the result panel, and asks
  * for confirmation before "Restaurar valores por defecto" posts the form with

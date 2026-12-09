@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Mapeo ATC page behaviour: confirm before deleting a row, and fill the ATC
  * name from the loaded code list when the code is picked and the name is

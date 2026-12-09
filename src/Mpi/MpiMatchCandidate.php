@@ -3,6 +3,8 @@
 /**
  * One candidate returned by the MPI $match operation.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

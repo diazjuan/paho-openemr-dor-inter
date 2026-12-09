@@ -4,6 +4,8 @@
  * DocumentSeenRepository kept in memory, so the network documents service is
  * tested without a database.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

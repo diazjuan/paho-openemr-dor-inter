@@ -14,6 +14,8 @@
  * module is not enabled. Applies new or changed feature SQL and translation
  * files (ModuleInstaller::ensureCurrent) before the page runs.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

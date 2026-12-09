@@ -8,6 +8,8 @@
  * "client_secret" values are replaced, so a careless caller cannot leak a
  * credential into the table. Callers must still never pass secrets.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

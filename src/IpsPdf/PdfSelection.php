@@ -8,6 +8,8 @@
  * checkbox takes the default of the settings), pdf_attach=1 is the
  * checkbox, pdf_ids[] are documents.id values.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

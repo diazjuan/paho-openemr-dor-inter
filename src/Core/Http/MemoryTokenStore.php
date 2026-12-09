@@ -3,6 +3,8 @@
 /**
  * TokenStore that lives only as long as the PHP request (or the test).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -18,6 +18,8 @@
  * paio_dor_sys_* globals row). A title a hospital typed is kept. An empty
  * setting changes nothing.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

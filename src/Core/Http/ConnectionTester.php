@@ -7,6 +7,8 @@
  * Returns a plain result array the page renders; never throws for platform
  * problems, so the screen always has something to show.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -8,6 +8,8 @@
  * types its name once in OpenEMR Administración > Centros. The stored
  * setting stays as the fallback, so an existing value keeps working.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -10,6 +10,8 @@
  * collapsible block, nothing is dropped. References are resolved inside the
  * Bundle only; no URL in the document is ever called.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

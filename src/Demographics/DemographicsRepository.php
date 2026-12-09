@@ -7,6 +7,8 @@
  *
  * Not final so tests can replace it with an in-memory double.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

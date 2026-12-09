@@ -7,6 +7,8 @@
  * existing id replaces it, which is how a feature swaps a placeholder card
  * for its real page. Cards are sorted by order, then id.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

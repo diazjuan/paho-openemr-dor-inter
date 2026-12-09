@@ -10,6 +10,8 @@
  * the URL of the second surname extension (guide 0.2.2, SegundoApellidoDO,
  * D12, D14).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

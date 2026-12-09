@@ -16,6 +16,8 @@
  *                                     saves the mapping and redirects (303) to the preview;
  *                                     a rejected code shows the page with the message (422).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

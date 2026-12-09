@@ -16,6 +16,8 @@
  * - Second surname is compared only when the chart has a link row (D12); a
  *   chart created by hand has nowhere to keep it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

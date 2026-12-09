@@ -7,6 +7,8 @@
  * storage row; anything else a hospital may legitimately need is accepted
  * (D14). Error texts are English sources for xl().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

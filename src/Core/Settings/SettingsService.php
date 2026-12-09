@@ -9,6 +9,8 @@
  * Secrets are write-only: they can be set or cleared, and read back only by
  * code that needs them (DorHttpClient), never for display.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

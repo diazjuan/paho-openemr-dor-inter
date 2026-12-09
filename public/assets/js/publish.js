@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Publicar (issue 11): the first submit of the form disables the button and
  * shows the sending note; any further submit of the same page is cancelled,

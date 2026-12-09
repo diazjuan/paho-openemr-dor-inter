@@ -13,6 +13,8 @@
  *       request. Results show "Importar" or "Abrir". POST keeps the patient
  *       data out of the URL and the web server log.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

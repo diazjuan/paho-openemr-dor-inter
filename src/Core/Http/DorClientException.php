@@ -7,6 +7,8 @@
  * Carries what the screen needs to tell the user which step failed and which
  * setting to check (spec "Errors"). Never carries the token or the secret.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

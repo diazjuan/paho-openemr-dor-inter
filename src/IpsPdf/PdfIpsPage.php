@@ -7,6 +7,8 @@
  * IpsPage::vars() calls it, so Validar and Publicar build the same document
  * the preview showed.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

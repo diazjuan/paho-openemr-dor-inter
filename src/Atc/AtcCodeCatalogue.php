@@ -7,6 +7,8 @@
  * Only data rows are touched; no core file changes. code_types.ct_active is
  * what core reads to show or hide a code type in the code pickers.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

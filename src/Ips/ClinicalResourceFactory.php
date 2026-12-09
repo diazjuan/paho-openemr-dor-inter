@@ -5,6 +5,8 @@
  * chart arrays (spec "FHIR Mapping"). Pure. Only active records reach here
  * (ChartAssembler, MedicationMerger), so clinicalStatus is always "active".
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

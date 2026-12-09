@@ -8,6 +8,8 @@
  *       chart and lists type, date, issuing organization and status. Each
  *       listed document is recorded in paio_dor_document_seen.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

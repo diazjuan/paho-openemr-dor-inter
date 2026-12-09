@@ -15,6 +15,8 @@
  * Every outcome writes one audit row: demographics_compare or
  * demographics_update, with field names only, never values.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

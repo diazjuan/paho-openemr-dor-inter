@@ -15,6 +15,8 @@
  * document is not an IPS listed for this chart, or its patient identifier is
  * not the chart's.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

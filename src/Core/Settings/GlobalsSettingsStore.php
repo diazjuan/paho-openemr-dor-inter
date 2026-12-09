@@ -7,6 +7,8 @@
  * section", so each setting is one row named "paio_dor_<key>" with gl_index 0.
  * No core schema is changed; only rows with the module prefix are written.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

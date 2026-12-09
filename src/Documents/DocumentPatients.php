@@ -8,6 +8,8 @@
  * The national identifier (system and value) is the ITI-67 key, never the
  * MPI id (spec "Identifier Rules").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

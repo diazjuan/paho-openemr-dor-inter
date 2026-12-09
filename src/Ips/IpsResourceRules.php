@@ -7,6 +7,8 @@
  * (Patient-uv-ips birthDate 1..1, Composition-uv-ips required sections,
  * section text, entry or emptyReason).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

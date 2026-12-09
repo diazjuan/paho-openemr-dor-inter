@@ -6,6 +6,8 @@
  * row, so two clicks at the same time cannot both write a file.
  * Bound parameters only.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -4,6 +4,8 @@
  * ChartIssueStore kept in memory, so the IPS import is tested without the
  * OpenEMR lists table. Set $failTitle to make create() fail for one title.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

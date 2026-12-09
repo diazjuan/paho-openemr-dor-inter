@@ -6,6 +6,8 @@
  * the English source passed to xl()/xlt(), byte for byte. Sources already
  * declared by 01-base or 03-mpi-search are not repeated.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

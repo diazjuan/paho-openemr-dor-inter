@@ -5,6 +5,8 @@
  * declaration of republish_mode with the wording of issue 13; the key and the
  * stored values (replace, add) stay, so a saved choice is kept.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

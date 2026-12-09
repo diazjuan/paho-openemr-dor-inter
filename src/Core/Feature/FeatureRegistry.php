@@ -14,6 +14,8 @@
  * Folder order is the load order, so a later feature can rely on tables and
  * settings of an earlier one. The contract is documented in docs/ARCHITECTURE.md.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

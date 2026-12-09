@@ -9,6 +9,8 @@
  * interpretation (v3 code or null), range, status (FHIR), date, note.
  * Vitals item: id, date, measures (list of {key, value}; bp value is [systolic, diastolic]).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

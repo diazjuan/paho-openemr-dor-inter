@@ -6,6 +6,8 @@
  * constants, so it can be translated; variable detail (step, path, settings,
  * HTTP status) goes into the issues list shown under it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

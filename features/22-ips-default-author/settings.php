@@ -5,6 +5,8 @@
  * signs the IPS; the default follows the patient's care team so a session
  * opened as admin does not block publishing.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

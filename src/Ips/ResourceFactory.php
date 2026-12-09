@@ -6,6 +6,8 @@
  * Empty values are left out instead of being sent as empty strings, which
  * FHIR forbids.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -6,6 +6,8 @@
  * that time is "Nuevo" (D2). Times come from the database clock, the same
  * clock that fills paio_dor_document_seen.first_seen_at.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

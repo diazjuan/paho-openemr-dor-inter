@@ -13,6 +13,8 @@
  *       defaults (other submitted values are ignored), writes an audit row
  *       and redirects to ?restored=<group id>. Unknown group: HTTP 400.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

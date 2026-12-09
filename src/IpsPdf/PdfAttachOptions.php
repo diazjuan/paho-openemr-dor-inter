@@ -4,6 +4,8 @@
  * Settings of the PDF attachment of the IPS (D3a, D14), read once per
  * request. Immutable.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

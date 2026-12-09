@@ -7,6 +7,8 @@
  * Code labels carry the guide code (MG, CED...) so the screen shows the code
  * a user sees in the platform documentation.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

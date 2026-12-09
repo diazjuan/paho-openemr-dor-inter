@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 15-import-ips: items imported from a received IPS into the chart.
 -- One row per (pid, document_id, resource_id). The unique key is what stops
 -- an item from being imported twice, also on a double submit: the row is

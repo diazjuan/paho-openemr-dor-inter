@@ -9,6 +9,8 @@
  * setting documents_category. A second attach of the same document and kind
  * is refused and shows who attached it and when.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -4,6 +4,8 @@
  * Rows of the "Últimas publicaciones" table on Inicio, read from
  * paio_dor_publication (newest attempts of every patient, success or error).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -4,6 +4,8 @@
  * Refusal of an IPS item import. The reason drives the Spanish message on the
  * review screen and the audit row; nothing is created when it is thrown.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

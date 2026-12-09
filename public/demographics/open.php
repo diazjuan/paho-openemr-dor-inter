@@ -14,6 +14,8 @@
  * "Abrir sin actualizar" is a button on the panel that opens the chart with
  * no request to this endpoint, so it cannot change anything.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

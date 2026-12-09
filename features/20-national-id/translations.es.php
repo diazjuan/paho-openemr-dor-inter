@@ -8,6 +8,8 @@
  * "National ID" is a new constant on purpose: the core constant "S.S." is
  * left as it is because other OpenEMR screens use it (issue 20).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -8,6 +8,8 @@
  *
  * Labels are English sources passed through xl(); values are plain text.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

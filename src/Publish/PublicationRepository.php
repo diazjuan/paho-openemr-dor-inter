@@ -6,6 +6,8 @@
  * constants. Messages and issues are scrubbed with AuditService::scrub() so a
  * token or secret echoed by the platform is never stored.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

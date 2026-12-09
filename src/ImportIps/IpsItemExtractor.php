@@ -13,6 +13,8 @@
  * Pure: no database, no OpenEMR call except xl() for the group title of
  * entries no section lists.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -13,6 +13,8 @@
  * match-grade extension. Only entry[].resource is read; fullUrl and links
  * point at the internal HAPI server and are ignored.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

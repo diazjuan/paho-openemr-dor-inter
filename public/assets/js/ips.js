@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Publicar IPS (issue 10): author selector submits on change, "Ver JSON"
  * opens the generated document, "Publicar" explains that publishing is not

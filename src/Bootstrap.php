@@ -15,6 +15,8 @@
  * Every listener catches its own errors: a module failure must never break
  * the OpenEMR menu or the Globals screen.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

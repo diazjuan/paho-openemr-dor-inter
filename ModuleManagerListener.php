@@ -12,6 +12,8 @@
  * No namespace: the Manager loads this class globally and registers the
  * module namespace from getModuleNamespace() before calling it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

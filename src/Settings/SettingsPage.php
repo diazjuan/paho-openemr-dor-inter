@@ -8,6 +8,8 @@
  * field keeps it, the "clear" box removes it. Saved values are never logged;
  * the audit row lists only the changed keys.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

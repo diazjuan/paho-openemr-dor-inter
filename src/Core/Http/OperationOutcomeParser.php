@@ -8,6 +8,8 @@
  * returns ({"error": "invalid_client"}). Anything else yields no issues; the
  * caller still has the HTTP status.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -8,6 +8,8 @@
  * be opened only for a chart it was listed for, so a request cannot pull an
  * arbitrary documentId into another chart.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

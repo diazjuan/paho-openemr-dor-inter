@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 11-publish: one row per IPS publication attempt (ITI-65), success or error.
 -- The four platform ids are kept in separate columns and never mixed
 -- (spec "Identifier Rules"). No token, secret or request body is stored:

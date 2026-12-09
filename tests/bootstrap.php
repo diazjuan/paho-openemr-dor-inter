@@ -8,6 +8,8 @@
  * prints one line per assertion and exits non-zero on the first failure.
  * Run all with: docker exec paio_openemr php <module>/tests/run.php
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

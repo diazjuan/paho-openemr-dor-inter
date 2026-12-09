@@ -9,6 +9,8 @@
  *   logged_in  the logged-in user (behaviour before issue 22).
  * The author dropdown still overrides the default.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

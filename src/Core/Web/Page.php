@@ -8,6 +8,8 @@
  * Twig runs with autoescape off (OpenEMR's TwigContainer), so templates must
  * use the |text and |attr filters on every value.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

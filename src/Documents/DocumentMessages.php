@@ -8,6 +8,8 @@
  * credentials, 404 not found, 400/422 the OperationOutcome table, 5xx a note
  * to report the request name and time.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

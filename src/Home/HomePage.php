@@ -4,6 +4,8 @@
  * Builds the template variables of Inicio (spec "Screens": title with
  * country and facility, status badge, cards, "Últimas publicaciones").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

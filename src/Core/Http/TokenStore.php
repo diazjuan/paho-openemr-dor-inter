@@ -6,6 +6,8 @@
  * Implementations keep the token in memory or in the PHP session only, never
  * in the database, files, logs or audit rows (spec "Security").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

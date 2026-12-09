@@ -7,6 +7,8 @@
  * (the IPS base makes these sections 0..1). With every section off nothing is
  * added and no UUID is drawn, so the Bundle is the one of issue 10.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

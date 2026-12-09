@@ -7,6 +7,8 @@
  * nested-set insert the core upgrade scripts use, under a named lock so two
  * requests cannot create it twice.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

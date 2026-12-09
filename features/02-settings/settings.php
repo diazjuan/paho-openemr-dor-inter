@@ -14,6 +14,8 @@
  * Postman collection. Values marked "assumed" are not in the guide; they follow
  * the guide's naming and are documented as changeable.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

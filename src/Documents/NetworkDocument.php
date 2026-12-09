@@ -5,6 +5,8 @@
  * shows and what ITI-68 needs. indexId and documentId are different ids and
  * never replace each other (spec "Identifier Rules").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

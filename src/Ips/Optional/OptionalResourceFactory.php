@@ -7,6 +7,8 @@
  * Observation-results-laboratory-pathology-uv-ips) and the FHIR R4 core vital
  * signs profiles. Pure: arrays in, FHIR arrays out.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

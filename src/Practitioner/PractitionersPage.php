@@ -4,6 +4,8 @@
  * Profesionales screen (spec "Screens", D11): one row per authorized active
  * user, edited inline and saved one row at a time.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

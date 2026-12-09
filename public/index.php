@@ -6,6 +6,8 @@
  * GET only. Requires patients/demo. The status badge is filled by
  * assets/js/home.js from connection_status.php.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

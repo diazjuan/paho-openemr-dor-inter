@@ -9,6 +9,8 @@
  *       csrf_token_form. Valid: stores, audits, redirects to ?saved=<id>.
  *       Invalid: shows the page again with the row errors, nothing stored.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

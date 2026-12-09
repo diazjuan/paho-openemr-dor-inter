@@ -8,6 +8,8 @@
  * since the last run. That second path lets a feature add its SQL and
  * translations without a manual reinstall. Every step is idempotent.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

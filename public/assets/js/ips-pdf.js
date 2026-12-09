@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Publicar IPS, PDF picker (issue 14): the checkbox "Adjuntar PDF de la
  * historia" shows or hides the list of the patient's PDFs. Without script the

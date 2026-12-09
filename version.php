@@ -8,6 +8,8 @@
  * upgrade in Manage Modules. The module installer also re-applies the feature
  * SQL on its own when the files change (see docs/ARCHITECTURE.md).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

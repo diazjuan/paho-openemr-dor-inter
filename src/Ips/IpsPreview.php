@@ -11,6 +11,8 @@
  * Warning shape: level (danger|warning|info), message (English source for
  * xl()), detail (untranslated value, "" when none), blocking (bool).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -8,6 +8,8 @@
  * (External ID). This file re-declares patient_cedula_field from 02-settings
  * only to rename its ss option; key, default and the other options are kept.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

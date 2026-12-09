@@ -6,6 +6,8 @@
  * storage method, encryption and category ACL stay those of the
  * installation. Read only: nothing is written to core tables.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

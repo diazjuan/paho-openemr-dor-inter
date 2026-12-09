@@ -7,6 +7,8 @@
  * the table, so two spellings of one name cannot hold different codes.
  * Every query uses bound parameters; only class constants are interpolated.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

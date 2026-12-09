@@ -8,6 +8,8 @@
  * the patient's national identifier. Read only on the platform; the ids
  * learnt are written to the publication row.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

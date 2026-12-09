@@ -5,6 +5,8 @@
  * document. Slice 09 reads first_seen_at for the "Nuevo" marker. Bound
  * parameters only; column names come from constants.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

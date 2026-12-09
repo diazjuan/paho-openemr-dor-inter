@@ -42,6 +42,8 @@
  * that is already shared, the first declaration is kept and the later one is
  * ignored. Any other duplicate is a programming error and throws.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

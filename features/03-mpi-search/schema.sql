@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 03-mpi-search: link between a PAIO chart and its MPI record.
 -- OpenEMR SQL Upgrade syntax: each block runs only when its guard is true,
 -- so the file is safe to apply on every install, enable and upgrade.

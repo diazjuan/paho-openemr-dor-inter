@@ -4,6 +4,8 @@
  * Raw outcome of one HTTP exchange. Either a status code is set, or the
  * exchange failed before a response and failure says why.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

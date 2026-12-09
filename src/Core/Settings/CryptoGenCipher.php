@@ -7,6 +7,8 @@
  * encryptForDatabase(), which stores plain text when database encryption is
  * off. The issue requires the client_secret to be encrypted in every case.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

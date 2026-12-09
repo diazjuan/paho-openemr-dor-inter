@@ -12,6 +12,8 @@
  * like a FHIR id is dropped, never stored. A missing id is not an error:
  * Verificar can learn it from ITI-67.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

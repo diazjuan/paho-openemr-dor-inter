@@ -9,6 +9,8 @@
  * The notice never blocks opening the chart: a platform failure is audited
  * and reported in the notice, and the chart still opens.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

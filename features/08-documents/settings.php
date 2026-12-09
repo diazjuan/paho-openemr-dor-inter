@@ -9,6 +9,8 @@
  * or custodian (checked 2026-12-08): the issuing organization is only inside
  * the document, so the list may read documents to show it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

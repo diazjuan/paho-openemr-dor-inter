@@ -7,6 +7,8 @@
  * Every failure is shown per spec "Errors" and written to the audit table,
  * without the national identifier in the message.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

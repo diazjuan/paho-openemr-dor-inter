@@ -7,6 +7,8 @@
  * VerifyService) are passed to xl() as variables; tests/Publish checks that
  * each one is listed here.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -5,6 +5,8 @@
  * first listed for the chart at or after the start of the current care.
  * Pure, no database, so it is tested directly.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

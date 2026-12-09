@@ -11,6 +11,8 @@
  * Problem and allergy arrays: id, title, codes (list of {type, system, code}),
  * onset, recorded, verification, comments; allergies add criticality.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 07-atc: ATC code type, curated ATC codes and the drug name to ATC
 -- mapping table (D9). Data only; no OpenEMR core file changes.
 --

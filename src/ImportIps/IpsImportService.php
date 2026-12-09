@@ -12,6 +12,8 @@
  * Both work on a Bundle the caller has just retrieved (ITI-68); posted data
  * only names resource ids, never item content.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -13,6 +13,8 @@
  * kept. Core strings that already have a translation are therefore never
  * overwritten.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

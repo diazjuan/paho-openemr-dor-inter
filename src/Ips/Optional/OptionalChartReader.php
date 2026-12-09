@@ -6,6 +6,8 @@
  * is absent from the result, so the document stays as without this feature.
  * Read only; bound parameters only. The mapping is in OptionalChartAssembler.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

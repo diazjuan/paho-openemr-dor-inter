@@ -4,6 +4,8 @@
  * Settings the IPS builder and validator read, captured once per request
  * (D14: every value that may differ per hospital is a setting). Immutable.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

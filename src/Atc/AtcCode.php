@@ -9,6 +9,8 @@
  * A07CA, and the guide example A07CA00 does not exist in the ATC index
  * (checked at https://atcddd.fhi.no/atc_ddd_index/?code=A07CA00 on 2026-12-08).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

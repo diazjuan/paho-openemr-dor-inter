@@ -4,6 +4,8 @@
  * Builds the network document services from the module settings for one
  * request. Only pages use it; tests build the services directly with fakes.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

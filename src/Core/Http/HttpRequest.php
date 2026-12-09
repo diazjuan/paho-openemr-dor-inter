@@ -3,6 +3,8 @@
 /**
  * One outgoing HTTP request, already resolved to an absolute URL.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

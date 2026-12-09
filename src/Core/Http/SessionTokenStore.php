@@ -8,6 +8,8 @@
  * The page must open the session writable ($sessionAllowWrite = true before
  * globals.php); with a read-only session the token simply lasts one request.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

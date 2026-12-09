@@ -6,6 +6,8 @@
  * folder. Storage method, encryption and the category link stay those of
  * the installation. Tests replace this class with a fake.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

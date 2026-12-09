@@ -7,6 +7,8 @@
  * for events. Objects are built on first use and reused within the instance,
  * so settings are read from the database once per request.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

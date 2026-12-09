@@ -10,6 +10,8 @@
  * key (pid, document_id, kind) refuses a second attach even when two clicks
  * arrive together. A failed save frees the claim.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

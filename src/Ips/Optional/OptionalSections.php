@@ -5,6 +5,8 @@
  * only asks for problems, allergies and medications) and the limits of each.
  * Immutable snapshot of the settings, read once per request (D14).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

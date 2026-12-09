@@ -5,6 +5,8 @@
  * bytes of each file. Records which ids were read, so a test can check that
  * a file over the stored size limit is never read. Test data only.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

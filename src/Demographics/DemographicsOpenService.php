@@ -13,6 +13,8 @@
  * $readMpi wraps MpiSearchService::read(), $resolvePid wraps
  * PatientMatcher::decide(), $writePatient wraps PatientService::update().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

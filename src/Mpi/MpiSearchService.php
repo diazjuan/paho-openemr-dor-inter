@@ -9,6 +9,8 @@
  * {base}{fhir path}/Patient/{id} from settings; URLs returned by the platform
  * are never followed.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

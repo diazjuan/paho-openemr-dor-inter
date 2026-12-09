@@ -7,6 +7,8 @@
  * (and in pubpid when the copy of issue 20 is on).
  * Identifiers of other systems never match (issue 03 risk note).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

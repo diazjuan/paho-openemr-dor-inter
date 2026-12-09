@@ -5,6 +5,8 @@
  * passed to xl()/xlt(), byte for byte. Value: Spanish text for Spanish (Latin
  * American) and Spanish (Spain).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

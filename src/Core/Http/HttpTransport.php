@@ -4,6 +4,8 @@
  * Sends one HTTP request. DorHttpClient depends on this port so tests can
  * replay recorded platform responses without a network.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

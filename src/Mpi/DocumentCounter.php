@@ -13,6 +13,8 @@
  * The platform ignores _summary=count, so the count is Bundle.total, or the
  * number of entries when total is missing.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

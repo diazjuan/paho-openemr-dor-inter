@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Buscar paciente (MPI) form: "Más filtros" / "Menos filtros" toggle.
  * The panel starts open when the server saw one of its fields filled, so a

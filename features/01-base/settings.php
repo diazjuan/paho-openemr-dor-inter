@@ -8,6 +8,8 @@
  *
  * Shape: see src/Core/Settings/SettingsCatalogue.php and docs/ARCHITECTURE.md.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

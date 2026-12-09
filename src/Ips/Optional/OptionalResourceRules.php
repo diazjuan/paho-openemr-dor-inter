@@ -7,6 +7,8 @@
  * subject, effective, performer 1..*) and the R4 core vital signs profiles
  * (category vital-signs, LOINC code, UCUM quantity, rule vs-2).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

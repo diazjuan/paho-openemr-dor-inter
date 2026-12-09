@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- PAIO Interoperabilidad DOR: install script run by the OpenEMR Module Manager.
 --
 -- Intentionally holds no statements. Every table belongs to a feature and is

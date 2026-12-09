@@ -12,6 +12,8 @@
  * code (FHIR issue type), diagnostics (English source for xl()),
  * expression (FHIRPath-like location), plus value (offending value or "").
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

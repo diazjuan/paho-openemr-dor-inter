@@ -7,6 +7,8 @@
  * atc_unmapped_behaviour is the catalogue row "Unmapped medication"; it lives
  * here, next to the ATC code type, and must not be declared again elsewhere.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

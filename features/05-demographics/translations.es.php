@@ -8,6 +8,8 @@
  *
  * The setting demographics_compare is declared and translated by 02-settings.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

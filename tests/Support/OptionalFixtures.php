@@ -5,6 +5,8 @@
  * chosen sections on, and the IpsFixtures chart extended with the items of
  * tests/fixtures/ips-optional-rows.json. Test data only.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

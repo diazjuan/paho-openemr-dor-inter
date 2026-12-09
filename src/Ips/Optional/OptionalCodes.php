@@ -6,6 +6,8 @@
  * Observation-results-laboratory-pathology-uv-ips, and the FHIR R4 core
  * vital signs profiles (LOINC codes and UCUM units fixed by each profile).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

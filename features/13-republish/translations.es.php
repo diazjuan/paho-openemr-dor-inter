@@ -4,6 +4,8 @@
  * Feature 13-republish Spanish translations (D20). Key: English source, byte
  * for byte. Value: Spanish (Latin American and Spain).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

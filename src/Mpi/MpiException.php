@@ -5,6 +5,8 @@
  * that is not the expected FHIR resource. Transport and token failures are
  * DorClientException instead.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

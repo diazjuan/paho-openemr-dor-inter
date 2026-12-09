@@ -7,6 +7,8 @@
  * chart and shows Composition sections, entries, DiagnosticReport results,
  * the PDF inline and unknown resources as raw JSON. Read only.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

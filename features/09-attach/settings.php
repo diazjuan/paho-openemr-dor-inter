@@ -5,6 +5,8 @@
  * group). The Documents category itself is documents_category from
  * 02-settings and is reused as is.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

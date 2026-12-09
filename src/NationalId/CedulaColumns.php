@@ -9,6 +9,8 @@
  * its pubpid. "Module table only" never touches patient_data, so the copy
  * does not apply there.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

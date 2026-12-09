@@ -8,6 +8,8 @@
  * Response 200: {"ok": bool, "badge": string, "title": string, "detail": string}.
  * Response 403: {"ok": false, "message": string} on a bad token or missing ACL.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

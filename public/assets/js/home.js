@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Inicio: fills the connection badge from connection_status.php.
  * Reads window.paioDorHome {statusUrl, csrf, failText}. No framework.

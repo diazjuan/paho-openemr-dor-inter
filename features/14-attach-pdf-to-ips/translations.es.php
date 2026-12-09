@@ -5,6 +5,8 @@
  * source, byte for byte. Value: Spanish (Latin American and Spain). Sources
  * already listed by an earlier feature are not repeated.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

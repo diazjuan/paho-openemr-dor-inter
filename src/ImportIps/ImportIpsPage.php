@@ -9,6 +9,8 @@
  * then retrieves the document again (ITI-68). Failures are shown per spec
  * "Errors" and audited; refusals create nothing.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

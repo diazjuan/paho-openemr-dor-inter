@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 01-base: tables every later feature relies on.
 -- OpenEMR SQL Upgrade syntax: each block runs only when its guard is true,
 -- so the file is safe to apply on every install, enable and upgrade.

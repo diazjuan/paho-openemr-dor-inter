@@ -6,6 +6,8 @@
  * American) and Spanish (Spain). Sources already defined by an earlier feature
  * (Home, Cédula, No results, MPI id...) are not repeated here.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

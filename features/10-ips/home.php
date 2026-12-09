@@ -4,6 +4,8 @@
  * Feature 10-ips home card: Publicar IPS now opens the preview screen
  * (replaces the 01-base placeholder card with the same id).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /* Documentos en la red and Ver documento (feature 08-documents). */
 .paio-dor-docs-row { display: grid; grid-template-columns: minmax(260px, 520px); gap: 14px; }
 .paio-dor-status { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #e9ecef; color: #495057; }

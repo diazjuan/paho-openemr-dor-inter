@@ -3,6 +3,8 @@
 /**
  * Answer of AtcLookupService for one medication. Immutable.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

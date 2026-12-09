@@ -12,6 +12,8 @@
  * first one; the unique keys on the link table stop any duplicate that slips
  * past.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

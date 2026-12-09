@@ -8,6 +8,8 @@
  * only; displayIdentifier falls back to the first identifier as returned, so
  * a record holding a UUID (MPI 1673) is still shown as the MPI sent it.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

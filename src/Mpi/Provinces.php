@@ -10,6 +10,8 @@
  * helps typing. National data, the same for every hospital, so it is not a
  * setting (and does not fit the 255 characters of a globals row).
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -11,6 +11,8 @@
  *
  * Not final: tests replace it with an in-memory repository.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

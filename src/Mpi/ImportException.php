@@ -5,6 +5,8 @@
  * listed in features/03-mpi-search/translations.es.php; details holds the
  * OpenEMR validation messages when PatientService rejected the data.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

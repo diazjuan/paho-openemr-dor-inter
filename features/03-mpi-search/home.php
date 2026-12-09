@@ -4,6 +4,8 @@
  * Feature 03-mpi-search home card: replaces the 01-base placeholder card
  * "mpi-search" with the real MPI search page. Texts reuse the 01-base sources.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

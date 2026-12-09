@@ -4,6 +4,8 @@
  * Settings the ITI-65 transaction and the history read, captured once per
  * request (D14). Immutable.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

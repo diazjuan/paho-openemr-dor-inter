@@ -8,6 +8,8 @@
  * DISPLAY maps hold the guide's own Spanish display, sent in FHIR codings.
  * LABEL maps hold English sources for xl(), shown on screen.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

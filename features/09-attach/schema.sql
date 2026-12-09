@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 09-attach: received documents saved to the chart, start of each
 -- care for the "Nuevo" marker, and the default Documents category.
 -- OpenEMR SQL Upgrade syntax: each block runs only when its guard is true.

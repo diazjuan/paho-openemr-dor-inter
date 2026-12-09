@@ -6,6 +6,8 @@
  * American) and Spanish (Spain). Installed by TranslationInstaller, which
  * never overwrites a definition someone else changed.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

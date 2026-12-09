@@ -10,6 +10,8 @@
  * segment is kept as the id, and DorHttpClient rebuilds the request from the
  * settings.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

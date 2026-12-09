@@ -8,6 +8,8 @@
  * keep a publication below what the platform accepts. Labels and help are
  * English sources for xl().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

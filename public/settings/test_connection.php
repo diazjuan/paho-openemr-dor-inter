@@ -9,6 +9,8 @@
  * Response 403: {"ok": false, "message"} on a bad token or missing ACL.
  * Writes one audit row (connection_test) with the outcome, never the token.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

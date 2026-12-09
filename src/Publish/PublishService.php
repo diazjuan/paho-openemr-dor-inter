@@ -11,6 +11,8 @@
  * per-chart named lock refuses a second publish while one is running.
  * Nothing secret is stored: no token, no body, only a SHA-256 of the body.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

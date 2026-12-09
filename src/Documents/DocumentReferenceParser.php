@@ -5,6 +5,8 @@
  * entry.fullUrl or Bundle.link: they point at the internal registry
  * (http://fhir-registry:8080/...) and are not followed.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

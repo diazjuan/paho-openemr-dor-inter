@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build the Word version of the Spanish user manual in OPS/PAHO institutional style.
 
+Developed with the assistance of AI.
+
 Reads docs/es/manual-usuario.md and writes docs/es/manual-usuario.docx: Arial 11, blue
 headings (#0066CC and #003366), cover page, automatic table of contents (levels 1 and 2),
 tables with a dark blue header row, screenshots with their caption. The style rules follow the

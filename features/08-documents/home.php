@@ -4,6 +4,8 @@
  * Feature 08-documents home card: replaces the 01-base placeholder card
  * "network-documents" with the real page. Texts reuse the 01-base sources.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -10,6 +10,8 @@
  * (spec "Security"). Fails with 404 text when the document was not listed
  * for this chart or holds no such PDF, 502 when the platform call fails.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

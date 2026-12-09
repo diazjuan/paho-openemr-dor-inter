@@ -13,6 +13,8 @@
  * Text values may not hold the FHIR search separators "," "|" "$" "\", so a
  * typed value cannot turn into an OR list or a system|code pair.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

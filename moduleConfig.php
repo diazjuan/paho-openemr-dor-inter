@@ -4,6 +4,8 @@
  * Target of the gear icon in Manage Modules. The module has one settings
  * screen (Configuración), so this page only sends the administrator there.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

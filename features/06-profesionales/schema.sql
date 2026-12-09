@@ -1,3 +1,4 @@
+-- Developed with the assistance of AI.
 -- Feature 06-profesionales: DR practitioner data per OpenEMR user (D11, D12).
 -- OpenEMR SQL Upgrade syntax. Statements outside an #If block run on every
 -- apply, so the seed below carries its own NOT EXISTS guard.

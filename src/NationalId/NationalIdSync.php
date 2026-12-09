@@ -14,6 +14,8 @@
  * OpenEMR default (the pid as text) or empty. A pubpid a hospital typed is
  * never replaced.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

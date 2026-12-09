@@ -11,6 +11,8 @@
  * Second surname comes only from the SegundoApellidoDO extension on the name
  * (D12); the last name is never split.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

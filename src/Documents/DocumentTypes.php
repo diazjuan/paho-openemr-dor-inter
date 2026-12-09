@@ -5,6 +5,8 @@
  * ITI-67): the LOINC code behind each value of setting
  * received_document_types, and the status values behind setting status_filter.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

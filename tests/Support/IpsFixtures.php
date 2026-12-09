@@ -6,6 +6,8 @@
  * practitioner profile in the shape of PractitionerProfileService::profile(),
  * a fake ATC lookup and a counting UUID source. Test data only.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

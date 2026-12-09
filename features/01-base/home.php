@@ -10,6 +10,8 @@
  * url (relative to public/), acl ([section, value]). Texts are English
  * sources for xl().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

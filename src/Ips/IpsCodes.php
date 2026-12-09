@@ -5,6 +5,8 @@
  * base, Postman IPS example). Anything a hospital may need to change is a
  * setting (IpsOptions); these values are defined by the guide itself.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

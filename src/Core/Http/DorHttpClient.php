@@ -13,6 +13,8 @@
  * expires_in), never written to the database, logs or audit. On HTTP 401 the
  * client fetches a new token once and retries the call once.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

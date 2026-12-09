@@ -11,6 +11,8 @@
  *                                           Publicar IPS page with the checks.
  * Any other method: 405. Unknown action or missing patient: 400.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

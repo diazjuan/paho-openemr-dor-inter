@@ -6,6 +6,8 @@
  * Every failure names the step, the path and the settings to check (spec
  * "Errors"). Uses xl(), so it runs inside OpenEMR or in tests with a stub.
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

@@ -7,6 +7,8 @@
  * are declared by 02-settings; this file adds the values that shape those
  * sections when they are on. Labels and help are English sources for xl().
  *
+ * Developed with the assistance of AI.
+ *
  * @package OpenEMR\Modules\PahoOpenemrDorInter
  * @license GNU General Public License 3
  */

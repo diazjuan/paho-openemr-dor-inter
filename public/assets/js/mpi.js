@@ -1,3 +1,4 @@
+/* Developed with the assistance of AI. */
 /**
  * Buscar paciente (MPI): opens a PAIO chart from "Abrir" or after "Importar".
  * Inside the OpenEMR tab frame the chart opens in the patient tab ("pat"), as

@@ -1,6 +1,8 @@
 # paho-openemr-dor-inter
 Trabajo de PAIO para República Dominicana
 
+Developed with the assistance of AI.
+
 ## Instalación
 
 Módulo de OpenEMR 8.3.0. No modifica archivos de OpenEMR y no requiere SQL manual.
