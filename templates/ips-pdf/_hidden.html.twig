@@ -1,0 +1,7 @@
+{# Issue 14: carries the PDF choice into the Validar and Publicar forms, so both build the document the preview shows.
+   Variables: pdf (IpsPdf\PdfIpsPage::state without attachment). #}
+{% if pdf and pdf.visible %}
+    <input type="hidden" name="pdf_form" value="1">
+    {% if pdf.checked %}<input type="hidden" name="pdf_attach" value="1">{% endif %}
+    {% for id in pdf.selected %}<input type="hidden" name="pdf_ids[]" value="{{ id|attr }}">{% endfor %}
+{% endif %}

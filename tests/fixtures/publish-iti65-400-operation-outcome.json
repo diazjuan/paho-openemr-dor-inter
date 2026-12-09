@@ -1,0 +1,10 @@
+{
+    "resourceType": "OperationOutcome",
+    "issue": [
+        {
+            "severity": "error",
+            "code": "processing",
+            "diagnostics": "Repositorio cl\u00ednico: HTTP 400. Revisar repositorio cl\u00ednico antes de reintentar."
+        }
+    ]
+}

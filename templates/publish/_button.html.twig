@@ -1,0 +1,21 @@
+{# Publicar form (issue 11), inside the actions bar of @paio_dor/ips/index.html.twig.
+   Variables: publish (Publish\PublishPage::vars), preview, pid, author_id, csrf_token.
+   submit_key makes a second POST of the same form return the first attempt (double click). #}
+{% if publish is defined %}
+    <form method="post" action="{{ publish.url|attr }}" class="d-inline" id="paio-dor-publish-form">
+        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+        <input type="hidden" name="action" value="publish">
+        <input type="hidden" name="pid" value="{{ pid|attr }}">
+        <input type="hidden" name="author" value="{{ author_id|attr }}">
+        <input type="hidden" name="submit_key" value="{{ publish.submit_key|attr }}">
+        {% include '@paio_dor/ips-pdf/_hidden.html.twig' %}
+        <button type="submit" class="btn paio-dor-btn paio-dor-btn-success" id="paio-dor-ips-publish" {{ preview.can_publish and not publish.sender_missing ? '' : 'disabled' }}
+                title="{{ (preview.can_publish ? "Ready to publish" : "Resolve the blocking warnings first.")|xla }}">
+            <svg class="paio-dor-ico"><use href="#i-publish"/></svg>{{ "Publish"|xlt }}</button>
+    </form>
+    <span class="ml-2 small text-muted" id="paio-dor-ips-publish-note">{{ "Publishing sends this document to the national IPS repository."|xlt }}</span>
+    {% if publish.sender_missing %}
+        <div class="alert alert-warning mt-2 mb-0" id="paio-dor-publish-sender">{{ "The sender (sourceId) value is not set in Configuration."|xlt }}
+            <a href="{{ publish.settings_url|attr }}">{{ "Open Configuration"|xlt }}</a></div>
+    {% endif %}
+{% endif %}

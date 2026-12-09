@@ -1,0 +1,4 @@
+{# "Ya adjuntado" with who and when. Variables: info {kind, date, user}. #}
+<span class="paio-dor-attached" data-kind="{{ info.kind|attr }}">
+    <svg class="paio-dor-ico" aria-hidden="true"><use href="#i-check"/></svg>{{ "Already attached"|xlt }}{% if info.kind == 'summary' %} ({{ "summary"|xlt }}){% endif %} · {{ info.date|text }} · {{ info.user|text }}
+</span>

@@ -1,0 +1,88 @@
+{# Mapeo ATC. Variables from Atc\AtcMapPage::vars(): rows, max_rows, codes, filter, form, notice, error, filter_error,
+   code_type_enabled, code_type_active, unmapped_behaviour, form_url, settings_url, codes_admin_url. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "ATC mapping"|xl, subtitle: menu_label ~ ' › ' ~ "ATC mapping"|xl, show_back: true} %}
+
+    {% if notice %}<div class="alert alert-success">{{ notice|xlt }}</div>{% endif %}
+    {% if error %}<div class="alert alert-danger">{{ "Nothing was saved."|xlt }} {{ error|xlt }}</div>{% endif %}
+
+    <form method="post" action="{{ form_url|attr }}" id="paio-dor-atc-form" class="paio-dor-group" autocomplete="off">
+        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+        <input type="hidden" name="action" value="save">
+        <input type="hidden" name="id" value="{{ form.id|attr }}">
+        <h2 class="h6 mb-3">{{ (form.id ? "Edit mapping" : "Add mapping")|xlt }}</h2>
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                <label for="atc-drug-name">{{ "Drug name"|xlt }}</label>
+                <input class="form-control" id="atc-drug-name" name="drug_name" maxlength="191" required value="{{ form.drug_name|attr }}"
+                       placeholder="{{ "As written in the medication list or prescription"|xla }}">
+            </div>
+            <div class="form-group col-md-2">
+                <label for="atc-code">{{ "ATC code"|xlt }}</label>
+                <input class="form-control text-uppercase" id="atc-code" name="atc_code" maxlength="7" required list="atc-code-list"
+                       pattern="[A-Za-z][0-9]{2}[A-Za-z]{2}([0-9]{2})?" value="{{ form.atc_code|attr }}" placeholder="R03AC02">
+                <datalist id="atc-code-list">
+                    {% for c in codes %}<option value="{{ c.code|attr }}" data-text="{{ c.text|attr }}">{{ c.code|text }} {{ c.text|text }}</option>{% endfor %}
+                </datalist>
+            </div>
+            <div class="form-group col-md-4">
+                <label for="atc-display">{{ "ATC name"|xlt }}</label>
+                <input class="form-control" id="atc-display" name="atc_display" maxlength="255" value="{{ form.atc_display|attr }}"
+                       placeholder="{{ "Filled from the code list when left blank"|xla }}">
+            </div>
+            <div class="form-group col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary mr-2">{{ "Save"|xlt }}</button>
+                {% if form.id %}<a class="btn btn-link" href="{{ form_url|attr }}">{{ "Cancel"|xlt }}</a>{% endif %}
+            </div>
+        </div>
+    </form>
+
+    <form method="get" action="{{ form_url|attr }}" class="form-inline mb-2">
+        <label class="sr-only" for="atc-filter">{{ "Filter"|xlt }}</label>
+        <input class="form-control form-control-sm mr-2" id="atc-filter" name="q" value="{{ filter|attr }}" placeholder="{{ "Drug name or ATC code"|xla }}">
+        <button type="submit" class="btn btn-sm btn-secondary">{{ "Filter"|xlt }}</button>
+        {% if filter %}<a class="btn btn-sm btn-link" href="{{ form_url|attr }}">{{ "Show all"|xlt }}</a>{% endif %}
+    </form>
+
+    {% if filter_error %}<div class="alert alert-danger">{{ filter_error|xlt }}</div>{% endif %}
+    <table class="table table-sm paio-dor-table" id="paio-dor-atc-table">
+        <thead>
+        <tr>
+            <th>{{ "Drug name"|xlt }}</th>
+            <th>{{ "ATC code"|xlt }}</th>
+            <th>{{ "ATC name"|xlt }}</th>
+            <th>{{ "Origin"|xlt }}</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.drug_name|text }}</td>
+                <td><code>{{ row.atc_code|text }}</code></td>
+                <td>{{ row.atc_display|text }}</td>
+                <td>{{ (row.source == 'curated' ? "Shipped with the module" : "Added on site")|xlt }}</td>
+                <td class="text-right text-nowrap">
+                    <a class="btn btn-sm btn-secondary" href="{{ (form_url ~ '?edit=' ~ row.id)|attr }}">{{ "Edit"|xlt }}</a>
+                    <form method="post" action="{{ form_url|attr }}" class="d-inline paio-dor-atc-delete">
+                        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="{{ row.id|attr }}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">{{ "Delete"|xlt }}</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="text-muted">{{ "No mapping found."|xlt }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if rows|length >= max_rows %}<p class="small text-muted">{{ "Only the first rows are shown. Use the filter."|xlt }}</p>{% endif %}
+{% endblock %}
+{% block scripts %}
+    <script>
+        window.paioDorAtc = {confirmDelete: {{ "Delete this mapping?"|xl|js_escape }}};
+    </script>
+    <script src="{{ assets_url|attr }}/js/atc.js"></script>
+{% endblock %}

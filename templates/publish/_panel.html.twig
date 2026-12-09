@@ -1,0 +1,95 @@
+{# Publish result, Verificar checks and patient history (issue 11, F5 step 6).
+   Variables: publish (Publish\PublishPage::vars), pid, author_id, csrf_token.
+   Messages, check labels and issue texts from the platform: messages are English sources (|xlt);
+   platform text is shown as text only. #}
+{% if publish is defined %}
+<link rel="stylesheet" href="{{ assets_url|attr }}/css/publish.css">
+{% if publish.notice %}<div class="alert alert-warning" id="paio-dor-publish-notice">{{ publish.notice|xlt }}</div>{% endif %}
+
+{% if publish.result %}
+    {% set r = publish.result %}
+    <div class="paio-dor-section paio-dor-publish-result {{ r.ok ? 'is-ok' : 'is-error' }}" id="paio-dor-publish-result">
+        <h2>{{ "Publication result"|xlt }}</h2>
+        <div class="alert {{ r.ok ? 'alert-success' : 'alert-danger' }}">
+            <strong>{{ (r.ok ? "Published" : "Error")|xlt }}</strong> · {{ r.message|xlt }}
+            <span class="small">({{ "HTTP"|xlt }} {{ r.http_status|text }} · {{ r.when|text }})</span>
+        </div>
+        <table class="table table-sm paio-dor-table paio-dor-publish-ids">
+            <tbody>
+            <tr><th>{{ "Index id (DocumentReference)"|xlt }}</th><td>{{ r.index_id|default('-')|text }}</td></tr>
+            <tr><th>{{ "Repository Bundle id"|xlt }}</th><td>{{ r.bundle_id|default('-')|text }}</td></tr>
+            <tr><th>{{ "Retrieval id (documentId)"|xlt }}</th><td>{{ r.document_id|default('-')|text }}</td></tr>
+            <tr><th>{{ "Document identifier"|xlt }}</th><td>{{ r.document_identifier|default('-')|text }}</td></tr>
+            <tr><th>{{ "masterIdentifier"|xlt }}</th><td>{{ r.master_identifier|default('-')|text }}</td></tr>
+            {% if r.replaced_index_id %}<tr id="paio-dor-publish-replaced"><th>{{ "Replaced document (index id)"|xlt }}</th><td>{{ r.replaced_index_id|text }}</td></tr>{% endif %}
+            </tbody>
+        </table>
+        {% if r.issues %}
+            <h3 class="h6">{{ "Issues returned (OperationOutcome)"|xlt }}</h3>
+            <table class="table table-sm paio-dor-table" id="paio-dor-publish-issues">
+                <thead><tr><th>{{ "Severity"|xlt }}</th><th>{{ "Code"|xlt }}</th><th>{{ "Diagnostics"|xlt }}</th><th>{{ "Expression"|xlt }}</th></tr></thead>
+                <tbody>
+                {% for i in r.issues %}
+                    <tr class="{{ i.severity in ['error', 'fatal'] ? 'table-danger' : '' }}">
+                        <td>{{ i.severity|text }}</td><td>{{ i.code|text }}</td><td>{{ i.diagnostics|text }}</td><td>{{ i.expression|text }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+        {% if r.ok %}
+            {% include '@paio_dor/publish/_verify_form.html.twig' with {row: r} %}
+        {% endif %}
+    </div>
+{% endif %}
+
+{% if publish.verification %}
+    {% set v = publish.verification %}
+    <div class="paio-dor-section" id="paio-dor-publish-verification">
+        <h2>{{ "Verification (ITI-67 and ITI-68)"|xlt }}</h2>
+        <div class="alert {{ v.ok ? 'alert-success' : 'alert-danger' }}">{{ v.message|xlt }}</div>
+        {% if v.error %}
+            <p><strong>{{ v.error.title|text }}</strong><br>{{ v.error.detail|text }}</p>
+        {% endif %}
+        {% if v.checks %}
+            <table class="table table-sm paio-dor-table">
+                <thead><tr><th>{{ "Check"|xlt }}</th><th>{{ "Result"|xlt }}</th><th>{{ "Value found"|xlt }}</th></tr></thead>
+                <tbody>
+                {% for c in v.checks %}
+                    <tr><td>{{ c.label|xlt }}</td>
+                        <td class="{{ c.ok ? 'text-success font-weight-bold' : 'text-danger font-weight-bold' }}">{{ (c.ok ? "Yes" : "No")|xlt }}</td>
+                        <td>{{ c.value|text }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endif %}
+
+<div class="paio-dor-section" id="paio-dor-publish-history">
+    <h2>{{ "Publication history of this patient"|xlt }}</h2>
+    <table class="table table-sm paio-dor-table">
+        <thead><tr><th>{{ "Date"|xlt }}</th><th>{{ "Status"|xlt }}</th><th>{{ "HTTP"|xlt }}</th><th>{{ "Index id"|xlt }}</th>
+            <th>{{ "Retrieval id"|xlt }}</th><th>{{ "Message"|xlt }}</th><th>{{ "Verification"|xlt }}</th><th></th></tr></thead>
+        <tbody>
+        {% for h in publish.history %}
+            <tr>
+                <td>{{ h.when|text }}</td>
+                <td class="{{ h.ok ? 'text-success font-weight-bold' : 'text-danger' }}">{{ (h.ok ? "Published" : "Error")|xlt }}</td>
+                <td>{{ h.http_status|text }}</td>
+                <td>{{ h.index_id|default('-')|text }}{% if h.replaced_index_id %}<br><span class="small text-muted paio-dor-publish-replaced">{{ "replaces index id"|xlt }} {{ h.replaced_index_id|text }}</span>{% endif %}</td>
+                <td class="paio-dor-publish-id">{{ h.document_id|default('-')|text }}</td>
+                <td>{{ h.message|xlt }}</td>
+                <td>{% if h.verify_status %}<span class="{{ h.verify_status == 'ok' ? 'text-success' : 'text-danger' }}">{{ (h.verify_status == 'ok' ? "Verified" : "Not verified")|xlt }}</span>
+                    <span class="small text-muted">{{ h.verified_at|text }}</span>{% else %}-{% endif %}</td>
+                <td class="text-right text-nowrap">
+                    <a class="btn btn-sm btn-outline-primary" href="{{ (publish.page_url ~ '?pid=' ~ pid ~ '&author=' ~ author_id ~ '&publication=' ~ h.id ~ '#paio-dor-publish-result')|attr }}">{{ "View result"|xlt }}</a>
+                    {% if h.ok %}{% include '@paio_dor/publish/_verify_form.html.twig' with {row: h} %}{% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="text-muted">{{ "This patient has no publication yet."|xlt }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}

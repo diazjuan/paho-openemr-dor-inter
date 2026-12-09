@@ -1,0 +1,21 @@
+{
+  "_comment": "Test data only (fictitious). Rows as OptionalChartReader returns them from immunizations, procedure_result joined with procedure_report, and form_vitals (imperial units as OpenEMR stores them).",
+  "immunizations": [
+    {"id": "51", "administered_date": "2026-10-02 09:15:00", "cvx_code": "208", "lot_number": "LOT-TEST-01", "note": "",
+     "completion_status": "Completed", "cvx_short": "COVID-19, mRNA, LNP-S, PF, 30 mcg/0.3 mL dose", "cvx_text": "SARS-COV-2 (COVID-19) vaccine, mRNA", "legacy_title": null},
+    {"id": "52", "administered_date": "2026-09-01 08:00:00", "cvx_code": "140", "lot_number": "", "note": "",
+     "completion_status": "Refused", "cvx_short": "Influenza, seasonal", "cvx_text": "", "legacy_title": null}
+  ],
+  "results": [
+    {"procedure_result_id": "61", "result_code": "718-7", "result_text": "Hemoglobina", "result": "12.8", "units": "g/dL", "range": "12.0-16.0",
+     "abnormal": "no", "result_status": "final", "date": "2026-10-03 07:30:00", "comments": "", "date_collected": "2026-10-03 07:00:00", "date_report": "2026-10-03 10:00:00"},
+    {"procedure_result_id": "62", "result_code": "", "result_text": "Dengue NS1", "result": "Positivo", "units": "", "range": "",
+     "abnormal": "yes", "result_status": "", "date": null, "comments": "", "date_collected": "0000-00-00 00:00:00", "date_report": "2026-10-04 11:00:00"},
+    {"procedure_result_id": "63", "result_code": "2345-7", "result_text": "Glucosa", "result": "99", "units": "mg/dL", "range": "",
+     "abnormal": "", "result_status": "cancel", "date": "2026-10-03 07:30:00", "comments": "", "date_collected": null, "date_report": null}
+  ],
+  "vitals": [
+    {"id": "71", "date": "2026-10-03 08:00:00", "bps": "120", "bpd": "80", "weight": "143.300000", "height": "64.960000",
+     "temperature": "98.600000", "pulse": "72.000000", "respiration": "16.000000", "oxygen_saturation": "98.00", "BMI": "23.900000", "head_circ": "0.000000"}
+  ]
+}

@@ -1,0 +1,45 @@
+{# The three required IPS sections with their items; unmapped medications get the inline ATC picker.
+   Optional sections (issue 12, section.optional) follow with value and date columns. Included by index.html.twig. #}
+{% set source_labels = {'list': "Medication list", 'prescription': "Active prescription"} %}
+{% set status_labels = {'coded': "Coded in the chart", 'mapped': "From ATC mapping", 'unmapped': "No ATC code"} %}
+<datalist id="paio-dor-ips-atc-list">
+    {% for c in atc_codes %}<option value="{{ c.code|attr }}">{{ c.code|text }} {{ c.text|text }}</option>{% endfor %}
+</datalist>
+{% for section in preview.sections %}
+    <div class="paio-dor-section paio-dor-ips-sec" id="paio-dor-ips-section-{{ section.key|attr }}">
+        <h2>{{ section.title|text }} <small class="text-muted">LOINC {{ section.code|text }} · {{ section.items|length|text }} {{ "item(s)"|xlt }}</small></h2>
+        {% if section.optional ?? false %}
+            <p class="small mb-1"><span class="badge badge-info">{{ "Optional section"|xlt }}</span></p>
+        {% endif %}
+        {% if section.items is empty and (section.optional ?? false) %}
+            <p class="text-muted small mb-0">{{ "No records. The optional section is not sent."|xlt }}</p>
+        {% elseif section.items is empty %}
+            <p class="text-muted small mb-0">{{ "No records. The section is sent empty with the reason unavailable."|xlt }}</p>
+        {% else %}
+            <table class="table table-sm paio-dor-table mb-0">
+                <thead><tr>
+                    <th>{{ (section.key == 'medications' ? "Medication" : "Description")|xlt }}</th><th>{{ "Code"|xlt }}</th>
+                    {% if section.key == 'medications' %}<th>{{ "Recorded in"|xlt }}</th><th>{{ "Dosage"|xlt }}</th><th>{{ "ATC"|xlt }}</th>{% endif %}
+                    {% if section.optional ?? false %}<th>{{ (section.key == 'immunizations' ? "Lot" : "Value")|xlt }}</th><th>{{ "Date"|xlt }}</th>{% endif %}
+                </tr></thead>
+                <tbody>
+                {% for item in section.items %}
+                    <tr class="{{ item.status == 'unmapped' ? 'paio-dor-ips-unmapped' : '' }}">
+                        <td>{{ item.label|text }}</td>
+                        <td>{{ item.codes|text }}</td>
+                        {% if section.optional ?? false %}<td>{{ item.value|text }}</td><td>{{ item.date|text }}</td>{% endif %}
+                        {% if section.key == 'medications' %}
+                            <td>{% for s in item.sources %}<span class="badge badge-light border mr-1">{{ source_labels[s]|xlt }}</span>{% endfor %}</td>
+                            <td>{{ item.dosage|text }}</td>
+                            <td>
+                                <span class="paio-dor-ips-atc is-{{ item.status|attr }}">{{ status_labels[item.status]|xlt }}</span>
+                                {% if item.status == 'unmapped' %}{% include '@paio_dor/ips/_atc_picker.html.twig' %}{% endif %}
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endfor %}

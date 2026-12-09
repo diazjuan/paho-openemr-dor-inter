@@ -1,0 +1,138 @@
+{# Configuración. Variables: groups (SettingsService::formModel plus error, default_display, selected),
+   saved, restored (group id), has_errors, form_url, test_url.
+   Labels, help and option labels are English sources translated here with |xlt. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Configuration"|xl, subtitle: menu_label ~ ' › ' ~ "Configuration"|xl, show_back: true} %}
+
+    {% if saved %}<div class="alert alert-success">{{ "Settings saved."|xlt }}</div>{% endif %}
+    {% for item in groups %}
+        {% if restored and item.group.id == restored %}
+            <div class="alert alert-success">{{ "Default values restored for the group"|xlt }}: <strong>{{ item.group.label|xlt }}</strong></div>
+        {% endif %}
+    {% endfor %}
+    {% if has_errors %}<div class="alert alert-danger">{{ "Nothing was saved. Correct the marked fields."|xlt }}
+        {# Issue 21: settings hidden from this page that fail validation (changed in Globals). #}
+        {% if hidden_errors %}
+            <div class="mt-2">{{ "These settings are not shown on this page. Correct them in Administration > Globals:"|xlt }}</div>
+            <ul class="mb-0">{% for e in hidden_errors %}<li>{{ e.label|xlt }}: {{ e.error|xlt }}</li>{% endfor %}</ul>
+        {% endif %}
+    </div>{% endif %}
+
+    <nav class="paio-dor-group-nav mb-3" aria-label="{{ "Settings groups"|xla }}">
+        {% for item in groups %}
+            <a class="btn btn-sm btn-outline-secondary mb-1" href="#group-{{ item.group.id|attr }}">{{ item.group.label|xlt }}</a>
+        {% endfor %}
+    </nav>
+
+    <form method="post" action="{{ form_url|attr }}" id="paio-dor-settings" autocomplete="off" novalidate>
+        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+        <input type="hidden" name="restore_group" id="paio-dor-restore-group" value="">
+        {% for item in groups %}
+            <fieldset class="paio-dor-group" id="group-{{ item.group.id|attr }}">
+                <legend>{{ item.group.label|xlt }}</legend>
+                {% if item.group.description %}<p class="text-muted small">{{ item.group.description|xlt }}</p>{% endif %}
+                {% for s in item.settings %}
+                    {% set field_id = 'setting-' ~ s.key %}
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label" for="{{ field_id|attr }}">{{ s.label|xlt }}</label>
+                        <div class="col-md-6">
+                            {% if s.type == 'bool' %}
+                                <input type="hidden" name="settings[{{ s.key|attr }}]" value="0">
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="{{ field_id|attr }}" name="settings[{{ s.key|attr }}]" value="1" {{ s.value ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="{{ field_id|attr }}">{{ "Enabled"|xlt }}</label>
+                                </div>
+                            {% elseif s.type == 'select' %}
+                                <select class="form-control" id="{{ field_id|attr }}" name="settings[{{ s.key|attr }}]">
+                                    {% for optValue, optLabel in s.options %}
+                                        <option value="{{ optValue|attr }}" {{ optValue == s.value ? 'selected' : '' }}>{{ optLabel|xlt }}</option>
+                                    {% endfor %}
+                                </select>
+                            {% elseif s.type == 'multiselect' %}
+                                <input type="hidden" name="settings[{{ s.key|attr }}][]" value="">
+                                {% for optValue, optLabel in s.options %}
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="{{ (field_id ~ '-' ~ optValue)|attr }}" name="settings[{{ s.key|attr }}][]" value="{{ optValue|attr }}" {{ optValue in s.selected ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="{{ (field_id ~ '-' ~ optValue)|attr }}">{{ optLabel|xlt }}</label>
+                                    </div>
+                                {% endfor %}
+                            {% elseif s.type == 'secret' %}
+                                <div class="input-group">
+                                    <input class="form-control" type="password" id="{{ field_id|attr }}" name="settings[{{ s.key|attr }}]" value="" autocomplete="new-password"
+                                           placeholder="{{ (s.is_set ? "Configured (hidden). Type to replace." : "Not configured")|xla }}">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text {{ s.is_set ? 'text-success' : 'text-danger' }}" data-secret-state="{{ s.key|attr }}">{{ (s.is_set ? "Configured" : "Not configured")|xlt }}</span>
+                                    </div>
+                                </div>
+                                {% if s.is_set %}
+                                    <div class="form-check mt-1">
+                                        <input class="form-check-input" type="checkbox" id="clear-{{ s.key|attr }}" name="clear_secret[]" value="{{ s.key|attr }}">
+                                        <label class="form-check-label small" for="clear-{{ s.key|attr }}">{{ "Clear the stored value"|xlt }}</label>
+                                    </div>
+                                {% endif %}
+                            {% elseif s.type == 'int' %}
+                                <input class="form-control" type="number" id="{{ field_id|attr }}" name="settings[{{ s.key|attr }}]" value="{{ s.value|attr }}"
+                                       {% if s.min is defined %}min="{{ s.min|attr }}"{% endif %} {% if s.max is defined %}max="{{ s.max|attr }}"{% endif %} step="1">
+                            {% else %}
+                                <input class="form-control" type="text" id="{{ field_id|attr }}" name="settings[{{ s.key|attr }}]" value="{{ s.value|attr }}" spellcheck="false">
+                            {% endif %}
+                            {% if s.error %}<div class="invalid-feedback d-block">{{ s.error|xlt }}</div>{% endif %}
+                            {% if s.help %}<small class="form-text text-muted">{{ s.help|xlt }}</small>{% endif %}
+                        </div>
+                        <div class="col-md-3 small text-muted pt-2">
+                            {% if s.default_display != '' %}{{ "Default"|xlt }}: <code>{{ s.default_display|text }}</code>{% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+                {% if item.group.id == 'connection' %}
+                    <div class="form-group row">
+                        <div class="col-md-9 offset-md-3">
+                            <button type="button" class="btn paio-dor-btn paio-dor-btn-secondary" id="paio-dor-test">
+                                <svg class="paio-dor-ico"><use href="#i-plug"/></svg>{{ "Test connection"|xlt }}
+                            </button>
+                            <small class="text-muted ml-2">{{ "Uses the saved values. Save first after a change."|xlt }}</small>
+                            <div id="paio-dor-test-result" class="mt-3" aria-live="polite"></div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if item.group.id == 'practitioner' and practitioners_url is defined %}
+                    {# Added by 06-profesionales: the per-user data of this group lives in Profesionales. #}
+                    <div class="form-group row">
+                        <div class="col-md-9 offset-md-3">
+                            <a class="btn paio-dor-btn paio-dor-btn-secondary" id="paio-dor-open-practitioners" href="{{ practitioners_url|attr }}">{{ "Open Practitioners"|xlt }}</a>
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="paio-dor-group-restore text-right">
+                    {# type=button: Enter in a field must save, not restore (the first submit button is the default). #}
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-paio-dor-restore="{{ item.group.id|attr }}">
+                        {{ "Restore default values"|xlt }}
+                    </button>
+                </div>
+            </fieldset>
+        {% endfor %}
+        <div class="paio-dor-actions">
+            <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary">{{ "Save"|xlt }}</button>
+            <a class="btn btn-link" href="{{ home_url|attr }}">{{ "Cancel"|xlt }}</a>
+        </div>
+    </form>
+{% endblock %}
+{% block scripts %}
+    <script>
+        window.paioDorSettings = {
+            testUrl: {{ test_url|js_escape }},
+            csrf: {{ csrf_token|js_escape }},
+            text: {
+                running: {{ "Testing connection..."|xl|js_escape }},
+                restoreConfirm: {{ "Restore the default values of this group? Unsaved changes on this page are lost. Stored secrets are kept."|xl|js_escape }},
+                failed: {{ "The test could not run. Reload the page and try again."|xl|js_escape }},
+                severity: {{ "Severity"|xl|js_escape }},
+                code: {{ "Code"|xl|js_escape }},
+                diagnostics: {{ "Diagnostics"|xl|js_escape }},
+                expression: {{ "Expression"|xl|js_escape }}
+            }
+        };
+    </script>
+    <script src="{{ assets_url|attr }}/js/settings.js"></script>
+{% endblock %}

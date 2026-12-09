@@ -1,0 +1,220 @@
+{
+  "resourceType": "Bundle",
+  "id": "932e8602-18aa-439b-85e6-6c8a9c304003",
+  "meta": {
+    "lastUpdated": "2026-12-09T01:04:57.840+00:00"
+  },
+  "type": "searchset",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1674",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-11-25T14:15:12.292+00:00",
+          "profile": [
+            "https://digital.msp.gob.do/fhir/conectaton/StructureDefinition/PatientDO"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://digital.msp.gob.do/fhir/conectaton/CodeSystem/CSIdentificadoresPersona",
+                  "code": "CED",
+                  "display": "CED"
+                }
+              ],
+              "text": "CED"
+            },
+            "system": "https://digital.msp.gob.do/fhir/sid/cedula",
+            "value": "40269418327"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "bundless",
+            "given": [
+              "prueba final",
+              "bundle"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "8495550138",
+            "use": "mobile"
+          },
+          {
+            "system": "email",
+            "value": "daniel.prueba916@example.com"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2001-01-25",
+        "address": [
+          {
+            "state": "Distrito Nacional",
+            "country": "DO"
+          }
+        ]
+      },
+      "search": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/match-grade",
+            "valueCode": "possible"
+          }
+        ],
+        "mode": "match",
+        "score": 0.75
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1672",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-11-25T13:48:14.967+00:00",
+          "profile": [
+            "https://digital.msp.gob.do/fhir/conectaton/StructureDefinition/PatientDO"
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "https://digital.msp.gob.do/fhir/conectaton/CodeSystem/CSIdentificadoresPersona",
+                  "code": "CED",
+                  "display": "CED"
+                }
+              ],
+              "text": "CED"
+            },
+            "system": "https://digital.msp.gob.do/fhir/sid/cedula",
+            "value": "00157284936"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "bundle 3",
+            "given": [
+              "prueba",
+              "desde"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "8295550176",
+            "use": "mobile"
+          },
+          {
+            "system": "email",
+            "value": "manuel.prueba853@example.com"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2001-01-25",
+        "address": [
+          {
+            "state": "Distrito Nacional",
+            "country": "DO"
+          }
+        ]
+      },
+      "search": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/match-grade",
+            "valueCode": "possible"
+          }
+        ],
+        "mode": "match",
+        "score": 0.7124999955296516
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "1673",
+        "meta": {
+          "versionId": "1",
+          "lastUpdated": "2026-11-25T13:48:17.970+00:00",
+          "tag": [
+            {
+              "system": "http://hapifhir.io/fhir/NamingSystem/mdm-record-status",
+              "version": "1",
+              "code": "GOLDEN_RECORD",
+              "display": "Golden Record",
+              "userSelected": false
+            },
+            {
+              "system": "https://hapifhir.org/NamingSystem/managing-mdm-system",
+              "version": "1",
+              "code": "HAPI-MDM",
+              "display": "This Golden Resource can only be modified by HAPI MDM system.",
+              "userSelected": false
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://hapifhir.io/fhir/NamingSystem/mdm-golden-resource-enterprise-id",
+            "value": "364e4859-aa7f-44bd-bd0d-d4979dd54f36"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "bundle 3",
+            "given": [
+              "prueba",
+              "desde"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "8295550176",
+            "use": "mobile"
+          },
+          {
+            "system": "email",
+            "value": "manuel.prueba853@example.com"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2001-01-25",
+        "address": [
+          {
+            "state": "Distrito Nacional",
+            "country": "DO"
+          }
+        ]
+      },
+      "search": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/match-grade",
+            "valueCode": "possible"
+          }
+        ],
+        "mode": "match",
+        "score": 0.7124999955296516
+      }
+    }
+  ]
+}

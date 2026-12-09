@@ -1,0 +1,9 @@
+{# Verificar button for one publication. Variables: row (publication), publish, pid, author_id, csrf_token. #}
+<form method="post" action="{{ publish.url|attr }}" class="d-inline paio-dor-verify-form">
+    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+    <input type="hidden" name="action" value="verify">
+    <input type="hidden" name="pid" value="{{ pid|attr }}">
+    <input type="hidden" name="author" value="{{ author_id|attr }}">
+    <input type="hidden" name="publication" value="{{ row.id|attr }}">
+    <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary">{{ "Verify"|xlt }}</button>
+</form>

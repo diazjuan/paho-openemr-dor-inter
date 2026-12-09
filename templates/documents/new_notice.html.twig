@@ -1,0 +1,18 @@
+{# New documents notice (D2). Variables: new_documents {count, failed, pid, list_url}. With list_url (Abrir) a button
+   posts to the list, which runs ITI-67 and shows the Nuevo marker; on the list itself list_url is empty. #}
+{% if new_documents.failed %}
+    <div class="alert alert-warning paio-dor-new-notice" id="paio-dor-new-notice" role="status">
+        {{ "The network documents of this patient could not be checked. See Network documents."|xlt }}
+    </div>
+{% elseif new_documents.count > 0 %}
+    <div class="alert alert-primary paio-dor-new-notice" id="paio-dor-new-notice" role="status">
+        <strong><span class="paio-dor-new-count">{{ new_documents.count|text }}</span> {{ "new documents in the network since the last visit"|xlt }}</strong>
+        {% if new_documents.list_url %}
+        <form method="post" action="{{ new_documents.list_url|attr }}" class="d-inline ml-2">
+            <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+            <input type="hidden" name="pid" value="{{ new_documents.pid|attr }}">
+            <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary" id="paio-dor-new-view"><svg class="paio-dor-ico"><use href="#i-docs-network"/></svg>{{ "View documents"|xlt }}</button>
+        </form>
+        {% endif %}
+    </div>
+{% endif %}

@@ -1,0 +1,30 @@
+{# One resource of a received document. Variables: item {type, heading, lines, raw, pdf, children}, pdf_url.
+   All values are text taken from the document: only |text and |attr, never raw output. #}
+<div class="paio-dor-item" data-resource-type="{{ item.type|attr }}">
+    <div class="paio-dor-item-head">
+        <strong>{{ item.heading|text }}</strong>
+        {% if item.type %}<span class="paio-dor-item-type">{{ item.type|text }}</span>{% endif %}
+    </div>
+    {% if item.lines is not empty %}
+        <dl class="paio-dor-lines">
+            {% for line in item.lines %}<dt>{{ line.label|text }}</dt><dd>{{ line.value|text }}</dd>{% endfor %}
+        </dl>
+    {% endif %}
+    {% if item.pdf %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ (pdf_url ~ item.pdf ~ '&download=1')|attr }}">{{ "Download PDF"|xlt }}</a>
+    {% endif %}
+    {% if item.raw is not null %}
+        <details class="paio-dor-raw">
+            <summary>{{ "Resource not recognised: raw JSON"|xlt }}</summary>
+            <pre>{{ item.raw|text }}</pre>
+        </details>
+    {% endif %}
+    {% if item.children is not empty %}
+        <div class="paio-dor-children">
+            <div class="paio-dor-children-title">{{ "Results"|xlt }}</div>
+            {% for child in item.children %}
+                {% include '@paio_dor/documents/item.html.twig' with {item: child} %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

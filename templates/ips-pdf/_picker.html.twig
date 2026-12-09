@@ -1,0 +1,37 @@
+{# Issue 14 (D3a): checkbox "Adjuntar PDF de la historia" and the patient's PDFs from Documents.
+   Variables: pdf (IpsPdf\PdfIpsPage::state without attachment), form_url, pid, author_id.
+   A GET form: "Update preview" rebuilds the document with the chosen files. Hidden when the setting disallows it. #}
+{% if pdf and pdf.visible %}
+    <form method="get" action="{{ form_url|attr }}" class="paio-dor-section paio-dor-ips-sec paio-dor-pdf-picker" id="paio-dor-pdf-picker">
+        <input type="hidden" name="pid" value="{{ pid|attr }}">
+        <input type="hidden" name="author" value="{{ author_id|attr }}">
+        <input type="hidden" name="pdf_form" value="1">
+        <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="paio-dor-pdf-attach" name="pdf_attach" value="1" {{ pdf.checked ? 'checked' : '' }}
+                   aria-controls="paio-dor-pdf-files">
+            <label class="custom-control-label font-weight-bold" for="paio-dor-pdf-attach">{{ "Attach chart PDF"|xlt }}</label>
+        </div>
+        <p class="small text-muted mb-1">{{ "The chosen PDFs travel inside the IPS in a section of their own."|xlt }}
+            {{ "Limits"|xlt }}: {{ pdf.limits.files|text }} {{ "PDF(s)"|xlt }}, {{ pdf.limits.file_kb|text }} KB {{ "per file"|xlt }}, {{ pdf.limits.total_kb|text }} KB {{ "per publication"|xlt }}.</p>
+        <div id="paio-dor-pdf-files" class="paio-dor-pdf-files" {{ pdf.checked ? '' : 'hidden' }}>
+            {% if pdf.files is empty %}
+                <p class="text-muted small mb-1">{{ "The patient has no PDF in Documents."|xlt }}</p>
+            {% else %}
+                <table class="table table-sm paio-dor-table mb-1" id="paio-dor-pdf-list">
+                    <thead><tr><th></th><th>{{ "PDF file"|xlt }}</th><th>{{ "Date"|xlt }}</th><th>{{ "Size"|xlt }}</th></tr></thead>
+                    <tbody>
+                    {% for f in pdf.files %}
+                        <tr class="{{ f.too_large ? 'paio-dor-pdf-too-large' : '' }}">
+                            <td><input type="checkbox" name="pdf_ids[]" value="{{ f.id|attr }}" id="paio-dor-pdf-{{ f.id|attr }}" {{ f.id in pdf.selected ? 'checked' : '' }}></td>
+                            <td><label class="mb-0" for="paio-dor-pdf-{{ f.id|attr }}">{{ f.name|text }}</label></td>
+                            <td>{{ f.date|text }}</td>
+                            <td>{{ f.size_text|text }}{% if f.too_large %} <span class="badge badge-danger">{{ "Over the limit"|xlt }}</span>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-primary" id="paio-dor-pdf-apply">{{ "Update preview"|xlt }}</button>
+    </form>
+{% endif %}

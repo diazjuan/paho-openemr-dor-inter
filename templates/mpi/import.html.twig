@@ -1,0 +1,48 @@
+{# Import confirmation. Variables: patient {mpi_id, cedula} or null, fields [{label, value}], existing_pid,
+   chart_url, blocker, error, search_url, import_url. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Import patient"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Search patient"|xl ~ ' › ' ~ "Import patient"|xl, show_back: true} %}
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {% if patient %}
+        {% if existing_pid > 0 %}
+            <div class="alert alert-info">{{ "This patient already has a chart in PAIO. Nothing will be created."|xlt }}</div>
+        {% elseif blocker %}
+            <div class="alert alert-warning">{{ blocker|text }}</div>
+        {% else %}
+            <p>{{ "A new chart will be created in PAIO with these data from the MPI:"|xlt }}</p>
+        {% endif %}
+        <table class="table table-sm table-bordered paio-dor-table paio-dor-confirm" id="paio-dor-import-confirm">
+            <tbody>
+            {% for f in fields %}
+                <tr><th scope="row">{{ f.label|text }}</th><td>{{ f.value|text }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="paio-dor-search-actions">
+            {% if existing_pid > 0 %}
+                <form method="post" action="{{ open_url|attr }}" class="d-inline paio-dor-open-form">
+                    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                    <input type="hidden" name="step" value="compare">
+                    <input type="hidden" name="pid" value="{{ existing_pid|attr }}">
+                    <input type="hidden" name="mpi_id" value="{{ patient.mpi_id|attr }}">
+                    <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary">{{ "Open"|xlt }}</button>
+                </form>
+            {% elseif not blocker %}
+                <form method="post" action="{{ import_url|attr }}" class="d-inline" id="paio-dor-import-form">
+                    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                    <input type="hidden" name="step" value="import">
+                    <input type="hidden" name="mpi_id" value="{{ patient.mpi_id|attr }}">
+                    <button type="submit" class="btn paio-dor-btn paio-dor-btn-success">{{ "Confirm import"|xlt }}</button>
+                </form>
+            {% endif %}
+            <a class="btn btn-outline-secondary" href="{{ search_url|attr }}">{{ "Cancel"|xlt }}</a>
+        </div>
+    {% endif %}
+{% endblock %}
+{% block scripts %}
+    <script src="{{ assets_url|attr }}/js/mpi.js"></script>
+{% endblock %}

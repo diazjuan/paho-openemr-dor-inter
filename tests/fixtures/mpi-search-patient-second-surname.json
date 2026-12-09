@@ -1,0 +1,19 @@
+{
+  "resourceType": "Patient",
+  "id": "PatientDOExample",
+  "meta": { "profile": [ "https://digital.msp.gob.do/fhir/conectaton/StructureDefinition/PatientDO" ] },
+  "identifier": [ {
+    "type": { "coding": [ { "system": "https://digital.msp.gob.do/fhir/conectaton/CodeSystem/CSIdentificadoresPersona", "code": "CED" } ] },
+    "system": "https://digital.msp.gob.do/fhir/sid/cedula",
+    "value": "00000000000"
+  } ],
+  "name": [ {
+    "extension": [ { "url": "https://digital.msp.gob.do/fhir/conectaton/StructureDefinition/SegundoApellidoDO", "valueString": "Gómez" } ],
+    "family": "Pérez de la Rosa",
+    "given": [ "María" ]
+  } ],
+  "telecom": [ { "system": "phone", "value": "+1-809-555-6789" }, { "system": "email", "value": "maria.perez@example.do" } ],
+  "gender": "female",
+  "birthDate": "1990-05-15",
+  "address": [ { "line": [ "Calle Principal 456" ], "city": "Santo Domingo", "state": "Distrito Nacional", "postalCode": "10102", "country": "DO" } ]
+}

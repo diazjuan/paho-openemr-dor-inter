@@ -1,0 +1,70 @@
+{# Documentos en la red. Variables: patients [{pid, name, identifier}], selected_pid, patient, input_error,
+   searched, rows, error, filter_text, list_url.
+   Row: index_id, document_id, type_code, type_label, date, organization, status, status_label, view_url.
+   09-attach adds new_documents {count, failed, pid, list_url}, attach_url and per row is_new, attached. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/documents.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/attach.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Network documents"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Network documents"|xl, show_back: true} %}
+
+    <form method="post" action="{{ list_url|attr }}" class="paio-dor-search" id="paio-dor-docs-form" autocomplete="off">
+        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+        <div class="paio-dor-docs-row">
+            <div>
+                <label for="paio-dor-docs-pid">{{ "Patient"|xlt }}</label>
+                <select class="form-control {{ input_error ? 'is-invalid' : '' }}" id="paio-dor-docs-pid" name="pid" required>
+                    <option value="">{{ "Choose a patient with a national identifier"|xlt }}</option>
+                    {% for p in patients %}
+                        <option value="{{ p.pid|attr }}" {{ p.pid == selected_pid ? 'selected' : '' }}>{{ p.name|text }} · {{ p.identifier|text }}</option>
+                    {% endfor %}
+                </select>
+                {% if input_error %}<div class="invalid-feedback d-block">{{ input_error|text }}</div>{% endif %}
+            </div>
+        </div>
+        <div class="paio-dor-search-actions">
+            <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary"><svg class="paio-dor-ico"><use href="#i-docs-network"/></svg>{{ "Search documents"|xlt }}</button>
+        </div>
+        <div class="paio-dor-hint">{{ "Patients imported from the MPI are listed. The search uses the national identifier of the patient."|xlt }} {{ filter_text|text }}</div>
+    </form>
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {% if searched %}
+        {% if rows is empty %}
+            <div class="alert alert-info" id="paio-dor-no-results">{{ "No results"|xlt }}</div>
+        {% else %}
+            {% if new_documents is defined %}{% include '@paio_dor/documents/new_notice.html.twig' %}{% endif %}
+            <div class="paio-dor-count">{{ rows|length|text }} {{ "document(s) in the network"|xlt }} <span class="text-muted">· {{ patient.name|text }} · {{ "Cédula"|xlt }} {{ patient.value|text }}</span></div>
+            <table class="table table-sm table-hover paio-dor-table" id="paio-dor-docs-results">
+                <thead><tr>
+                    <th>{{ "Document type"|xlt }}</th><th>{{ "Date"|xlt }}</th><th>{{ "Issuing organization"|xlt }}</th><th>{{ "Status"|xlt }}</th><th></th>
+                </tr></thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr data-index-id="{{ row.index_id|attr }}" data-document-id="{{ row.document_id|attr }}" data-type="{{ row.type_code|attr }}">
+                        <td>{{ row.type_label|text }}{% if row.is_new is defined and row.is_new %} <span class="paio-dor-new">{{ "New (network document)"|xlt }}</span>{% endif %}</td>
+                        <td>{{ row.date|text }}</td>
+                        <td>{{ row.organization ? row.organization|text : '-' }}</td>
+                        <td><span class="paio-dor-status paio-dor-status-{{ row.status|attr }}">{{ row.status_label|text }}</span></td>
+                        <td class="text-nowrap">
+                            {% if row.view_url %}
+                                <a class="btn btn-sm btn-outline-primary paio-dor-view" href="{{ row.view_url|attr }}">{{ "View"|xlt }}</a>
+                                {% if attach_url is defined %}
+                                    {% include '@paio_dor/documents/attach_button.html.twig' with {pid: patient.pid, document_id: row.document_id, request: 'auto', label: "Attach to the chart"|xl, attached: row.attached} %}
+                                {% endif %}
+                                {% if ips_import_url is defined and ips_import_url and row.type_code == '60591-5' %}
+                                    <a class="btn btn-sm btn-outline-success paio-dor-import-ips" href="{{ (ips_import_url ~ '?pid=' ~ patient.pid ~ '&document_id=' ~ row.document_id|url_encode)|attr }}">{{ "Import items"|xlt }}</a>
+                                {% endif %}
+                            {% else %}
+                                <span class="small text-muted">{{ "No retrieval id"|xlt }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}

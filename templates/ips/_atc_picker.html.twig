@@ -1,0 +1,12 @@
+{# Inline ATC picker for one unmapped medication; saves to the mapping table (D9). Variable: item. #}
+<form method="post" action="{{ form_url|attr }}" class="form-inline mt-1 paio-dor-ips-atc-form" autocomplete="off">
+    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+    <input type="hidden" name="action" value="atc_map">
+    <input type="hidden" name="pid" value="{{ pid|attr }}">
+    <input type="hidden" name="author" value="{{ author_id|attr }}">
+    <input type="hidden" name="drug_name" value="{{ item.label|attr }}">
+    <input class="form-control form-control-sm mr-1 text-uppercase" name="atc_code" list="paio-dor-ips-atc-list" required maxlength="7"
+           pattern="[A-Za-z][0-9]{2}[A-Za-z]{2}([0-9]{2})?" placeholder="{{ "ATC code"|xla }}" aria-label="{{ "ATC code"|xla }}">
+    <input class="form-control form-control-sm mr-1" name="atc_display" maxlength="255" placeholder="{{ "ATC name (optional)"|xla }}" aria-label="{{ "ATC name"|xla }}">
+    <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary">{{ "Save ATC code"|xlt }}</button>
+</form>

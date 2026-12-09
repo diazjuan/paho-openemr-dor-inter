@@ -1,0 +1,6 @@
+{# Simple message page (access denied, not found). Variables: title, message. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: title, show_back: true} %}
+    <div class="alert alert-warning">{{ message|text }}</div>
+{% endblock %}

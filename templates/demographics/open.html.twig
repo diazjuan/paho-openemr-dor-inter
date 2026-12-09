@@ -1,0 +1,74 @@
+{# "Abrir" with demographics compare (D1). Variables: state (open, panel, updated, error), pid, mpi_id,
+   rows [{key, label, mpi, paio, updatable}], notice {lead, title, detail, issues} or null, error or null,
+   updated_labels, can_open, chart_url, open_url, search_url.
+   The chart opens automatically in states open and updated (mpi.js reads data-auto-open), unless the
+   09-attach notice new_documents {count, failed, pid, list_url} reports new documents. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/demographics.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/attach.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Open chart"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Search patient"|xl ~ ' › ' ~ "Open chart"|xl, show_back: true} %}
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {# 09-attach (D2): new network documents notice; with new documents the chart waits for a click. #}
+    {% set hold_open = new_documents is defined and new_documents and new_documents.count > 0 %}
+    {% if new_documents is defined and new_documents %}{% include '@paio_dor/documents/new_notice.html.twig' %}{% endif %}
+
+    {% if notice %}
+        <div class="alert alert-warning paio-dor-demo-notice" id="paio-dor-demo-notice" role="alert">
+            <strong>{{ notice.lead|text }}</strong>
+            <div class="mt-1">{{ notice.title|text }}{% if notice.detail %}. {{ notice.detail|text }}{% endif %}</div>
+        </div>
+    {% endif %}
+
+    {% if state == 'open' %}
+        <div class="alert alert-success" id="paio-dor-demo-open">{{ "Opening the chart..."|xlt }}</div>
+        <button type="button" class="btn paio-dor-btn paio-dor-btn-primary paio-dor-open-chart" data-auto-open="{{ hold_open ? '0' : '1' }}" data-url="{{ chart_url|attr }}">{{ "Open chart"|xlt }}</button>
+    {% elseif state == 'updated' %}
+        <div class="alert alert-success" id="paio-dor-demo-updated">
+            {% if updated_labels is empty %}{{ "No field was checked. Nothing changed."|xlt }}{% else %}{{ "Data updated from the MPI:"|xlt }} {{ updated_labels|join(', ')|text }}{% endif %}
+        </div>
+        <button type="button" class="btn paio-dor-btn paio-dor-btn-primary paio-dor-open-chart" data-auto-open="{{ hold_open ? '0' : '1' }}" data-url="{{ chart_url|attr }}">{{ "Open chart"|xlt }}</button>
+    {% elseif state == 'panel' %}
+        <form method="post" action="{{ open_url|attr }}" id="paio-dor-demo-form" class="paio-dor-demo-panel">
+            <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+            <input type="hidden" name="step" value="update">
+            <input type="hidden" name="pid" value="{{ pid|attr }}">
+            <input type="hidden" name="mpi_id" value="{{ mpi_id|attr }}">
+            <p class="mb-2">{{ "The MPI data differ from the PAIO chart. Check the fields to bring from the MPI; unchecked fields stay as they are."|xlt }}</p>
+            <table class="table table-sm table-bordered paio-dor-table" id="paio-dor-demo-diff">
+                <thead><tr>
+                    <th class="paio-dor-demo-check">{{ "Update"|xlt }}</th><th>{{ "Field"|xlt }}</th><th>{{ "MPI value"|xlt }}</th><th>{{ "PAIO value"|xlt }}</th>
+                </tr></thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr data-field="{{ row.key|attr }}">
+                        <td class="paio-dor-demo-check">
+                            {% if row.updatable %}
+                                <input type="checkbox" name="fields[]" value="{{ row.key|attr }}" id="paio-dor-demo-{{ row.key|attr }}" aria-label="{{ row.label|attr }}">
+                            {% else %}
+                                <span class="text-muted small" title="{{ "OpenEMR does not accept this MPI value."|xla }}">{{ "Not available"|xlt }}</span>
+                            {% endif %}
+                        </td>
+                        <th scope="row"><label for="paio-dor-demo-{{ row.key|attr }}" class="mb-0">{{ row.label|text }}</label></th>
+                        <td class="paio-dor-demo-mpi">{% if row.mpi is same as('') %}<span class="text-muted">{{ "(empty)"|xlt }}</span>{% else %}{{ row.mpi|text }}{% endif %}</td>
+                        <td class="paio-dor-demo-paio">{% if row.paio is same as('') %}<span class="text-muted">{{ "(empty)"|xlt }}</span>{% else %}{{ row.paio|text }}{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div class="paio-dor-search-actions">
+                <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary" id="paio-dor-demo-update">{{ "Update data"|xlt }}</button>
+                <button type="button" class="btn btn-outline-secondary paio-dor-open-chart" id="paio-dor-demo-skip" data-url="{{ chart_url|attr }}">{{ "Open without updating"|xlt }}</button>
+            </div>
+        </form>
+    {% elseif can_open %}
+        <button type="button" class="btn paio-dor-btn paio-dor-btn-primary paio-dor-open-chart" data-url="{{ chart_url|attr }}">{{ "Open without updating"|xlt }}</button>
+    {% endif %}
+    <a class="btn btn-outline-secondary mt-2" href="{{ search_url|attr }}">{{ "New search"|xlt }}</a>
+{% endblock %}
+{% block scripts %}
+    <script src="{{ assets_url|attr }}/js/mpi.js"></script>
+{% endblock %}

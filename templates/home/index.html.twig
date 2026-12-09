@@ -1,0 +1,63 @@
+{# Inicio. Variables: country, facility, cards, publications, status_url (see src/Home/HomePage.php). #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <div class="paio-dor-head">
+        <div>
+            <h1>{{ menu_label|text }}</h1>
+            <small>{{ country|text }} · {{ "Health facility"|xlt }}: {{ facility|text }}</small>
+        </div>
+        <span id="paio-dor-status" class="paio-dor-status is-pending" title="">{{ "Checking connection..."|xlt }}</span>
+    </div>
+
+    <div class="paio-dor-cards">
+        {% for card in cards %}
+            <div class="paio-dor-card" data-card="{{ card.id|attr }}">
+                <h3>{{ card.title|text }}</h3>
+                <p>{{ card.description|text }}</p>
+                <a class="btn paio-dor-btn paio-dor-btn-{{ card.style|attr }}" href="{{ card.url|attr }}">
+                    <svg class="paio-dor-ico"><use href="#i-{{ card.icon|attr }}"/></svg>{{ card.button|text }}
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="paio-dor-section">
+        <h2>{{ "Latest publications"|xlt }}</h2>
+        <table class="table table-sm paio-dor-table">
+            <thead>
+            <tr>
+                <th>{{ "Date"|xlt }}</th>
+                <th>{{ "Patient"|xlt }}</th>
+                <th>{{ "Cédula"|xlt }}</th>
+                <th>{{ "Document"|xlt }}</th>
+                <th>{{ "Status"|xlt }}</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for row in publications %}
+                <tr>
+                    <td>{{ row.date|text }}</td>
+                    <td>{{ row.patient|text }}</td>
+                    <td>{{ row.identifier|text }}</td>
+                    <td>{{ row.document|text }}</td>
+                    <td class="{{ row.ok ? 'text-success font-weight-bold' : 'text-danger' }}">{{ row.status|text }}</td>
+                    <td>{% if row.url %}<a class="btn btn-sm paio-dor-btn paio-dor-btn-primary" href="{{ row.url|attr }}">{{ "View"|xlt }}</a>{% endif %}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-muted">{{ "No document has been published yet."|xlt }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script>
+        window.paioDorHome = {
+            statusUrl: {{ status_url|js_escape }},
+            csrf: {{ csrf_token|js_escape }},
+            failText: {{ "Could not check the connection"|xl|js_escape }}
+        };
+    </script>
+    <script src="{{ assets_url|attr }}/js/home.js"></script>
+{% endblock %}

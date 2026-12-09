@@ -1,0 +1,70 @@
+{# Publicar IPS. Variables from Ips\IpsPage::vars(): pid, query, author_id, authors, patients, notice, error, form_url,
+   profesionales_url, settings_url, options, chart, preview, json, validation, atc_codes. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/ips.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/ips-pdf.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Publish IPS"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Publish IPS"|xl, show_back: true} %}
+
+    {% if notice %}<div class="alert alert-success" id="paio-dor-ips-notice">{{ notice|xlt }}</div>{% endif %}
+    {% if error %}<div class="alert alert-danger" id="paio-dor-ips-error">{{ error|xlt }}</div>{% endif %}
+
+    <form method="get" action="{{ form_url|attr }}" class="form-inline mb-2" id="paio-dor-ips-search" autocomplete="off">
+        <label class="mr-2" for="ips-q">{{ "Patient"|xlt }}</label>
+        <input class="form-control form-control-sm mr-2" id="ips-q" name="q" value="{{ query|attr }}" minlength="2" maxlength="80"
+               placeholder="{{ "Name, cédula or external id"|xla }}">
+        <input type="hidden" name="author" value="{{ author_id|attr }}">
+        <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary"><svg class="paio-dor-ico"><use href="#i-search-user"/></svg>{{ "Find patient"|xlt }}</button>
+    </form>
+    {% if query %}
+        <table class="table table-sm paio-dor-table" id="paio-dor-ips-patients">
+            <thead><tr><th>{{ "Name"|xlt }}</th><th>{{ "Birth date"|xlt }}</th><th>{{ "Cédula"|xlt }}</th><th>{{ "External ID"|xlt }}</th><th></th></tr></thead>
+            <tbody>
+            {% for p in patients %}
+                <tr><td>{{ p.name|text }}</td><td>{{ p.dob|text }}</td><td>{{ p.ss|text }}</td><td>{{ p.pubpid|text }}</td>
+                    <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{{ (form_url ~ '?pid=' ~ p.pid ~ '&author=' ~ author_id)|attr }}">{{ "Select patient"|xlt }}</a></td></tr>
+            {% else %}
+                <tr><td colspan="5" class="text-muted">{{ "No results"|xlt }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if chart %}
+        {% include '@paio_dor/ips/_patient.html.twig' %}
+        {% include '@paio_dor/ips/_warnings.html.twig' %}
+        {% include '@paio_dor/ips-pdf/_picker.html.twig' %}
+        {% include '@paio_dor/ips/_sections.html.twig' %}
+
+        <div class="paio-dor-actions" id="paio-dor-ips-actions">
+            <form method="post" action="{{ form_url|attr }}" class="d-inline">
+                <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                <input type="hidden" name="action" value="validate">
+                <input type="hidden" name="pid" value="{{ pid|attr }}">
+                <input type="hidden" name="author" value="{{ author_id|attr }}">
+                {% include '@paio_dor/ips-pdf/_hidden.html.twig' %}
+                <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary" id="paio-dor-ips-validate">{{ "Validate"|xlt }}</button>
+            </form>
+            <button type="button" class="btn btn-outline-secondary" id="paio-dor-ips-json-toggle" aria-controls="paio-dor-ips-json">{{ "View JSON"|xlt }}</button>
+            {% include '@paio_dor/publish/_button.html.twig' %}
+        </div>
+
+        {% if validation %}{% include '@paio_dor/ips/_validation.html.twig' %}{% endif %}
+        {% include '@paio_dor/publish/_panel.html.twig' %}
+
+        <details class="paio-dor-section" id="paio-dor-ips-json">
+            <summary>{{ "Generated document (FHIR JSON)"|xlt }}</summary>
+            <pre class="paio-dor-ips-json">{{ json|text }}</pre>
+        </details>
+    {% elseif not query %}
+        <div class="alert alert-info">{{ "Find and select a patient to see the IPS that would be published."|xlt }}</div>
+    {% endif %}
+{% endblock %}
+{% block scripts %}
+    <script>
+        window.paioDorIps = {publishPending: {{ "Sending the document to the national network..."|xl|js_escape }}};
+    </script>
+    <script src="{{ assets_url|attr }}/js/ips.js"></script>
+    <script src="{{ assets_url|attr }}/js/publish.js"></script>
+    <script src="{{ assets_url|attr }}/js/ips-pdf.js"></script>
+{% endblock %}

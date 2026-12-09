@@ -1,0 +1,15 @@
+{# Platform failure panel (spec "Errors"). Variable: error {title, detail, issues, http_status}. #}
+<div class="alert alert-danger paio-dor-error" role="alert">
+    <strong>{{ error.title|text }}</strong>
+    {% if error.detail %}<div class="mt-1">{{ error.detail|text }}</div>{% endif %}
+    {% if error.issues is not empty %}
+        <table class="table table-sm table-bordered bg-white mt-2 mb-0">
+            <thead><tr><th>{{ "Severity"|xlt }}</th><th>{{ "Code"|xlt }}</th><th>{{ "Diagnostics"|xlt }}</th><th>{{ "Expression"|xlt }}</th></tr></thead>
+            <tbody>
+            {% for issue in error.issues %}
+                <tr><td>{{ issue.severity|text }}</td><td>{{ issue.code|text }}</td><td>{{ issue.diagnostics|text }}</td><td>{{ issue.expression|text }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>

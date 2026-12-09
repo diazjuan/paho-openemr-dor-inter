@@ -1,0 +1,89 @@
+{# Importar elementos del IPS. Variables: pid, document_id, patient, review (IpsImportService::review plus
+   begdate_shown, enddate_shown), result, refusal, error, organization, document_date, chart_url, form_url,
+   back_url, view_url. Received content is untrusted: text only. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/documents.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/import-ips.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Import items from the IPS"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Network documents"|xl ~ ' › ' ~ "Import items from the IPS"|xl, show_back: true} %}
+    <p>
+        <a href="{{ back_url|attr }}" class="btn btn-sm btn-outline-secondary"><svg class="paio-dor-ico"><use href="#i-back"/></svg>{{ "Back to the list"|xlt }}</a>
+        <a href="{{ view_url|attr }}" class="btn btn-sm btn-outline-primary">{{ "View document"|xlt }}</a>
+    </p>
+
+    {% if result %}
+        <div class="alert alert-success" id="paio-dor-import-result" role="status">
+            <strong>{{ "Items imported into the chart"|xlt }}: {{ result.created|text }}</strong>
+            ({{ "Problems"|xlt }} {{ result.problems|text }}, {{ "Allergies"|xlt }} {{ result.allergies|text }}, {{ "Medications"|xlt }} {{ result.medications|text }}).
+            {% if result.skipped > 0 %}{{ "Already imported, not created again"|xlt }}: {{ result.skipped|text }}.{% endif %}
+            {% if result.failed > 0 %}<span class="text-danger">{{ "Not created, see the OpenEMR error log"|xlt }}: {{ result.failed|text }}.</span>{% endif %}
+            {% if chart_url %}<a class="btn btn-sm btn-success ml-2" id="paio-dor-open-chart" href="{{ chart_url|attr }}">{{ "Open the chart"|xlt }}</a>{% endif %}
+        </div>
+    {% endif %}
+    {% if refusal %}<div class="alert alert-warning" id="paio-dor-import-refusal" role="alert">{{ refusal|text }}</div>{% endif %}
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {% if review %}
+        <div class="paio-dor-doc-head">
+            <dl class="paio-dor-lines">
+                <dt>{{ "Patient"|xlt }}</dt><dd>{{ patient.name|text }} · {{ "Cédula"|xlt }} {{ patient.value|text }}</dd>
+                <dt>{{ "Issuing organization"|xlt }}</dt><dd>{{ organization ? organization|text : '-' }}</dd>
+                <dt>{{ "Date"|xlt }}</dt><dd>{{ document_date ? document_date|text : '-' }}</dd>
+            </dl>
+            <p class="paio-dor-hint mb-0">{{ "Tick the items to bring into the chart and confirm. Items already in the chart are left unticked. Each item is created with a note naming the source organization and the document date."|xlt }}</p>
+        </div>
+
+        {% if review.groups is empty %}
+            <div class="alert alert-info" id="paio-dor-import-empty">{{ "This IPS has no problems, allergies or medications to import."|xlt }}</div>
+        {% else %}
+            <form method="post" action="{{ form_url|attr }}" id="paio-dor-import-form">
+                <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                <input type="hidden" name="pid" value="{{ pid|attr }}">
+                <input type="hidden" name="document_id" value="{{ document_id|attr }}">
+                {% for group in review.groups %}
+                    <section class="paio-dor-section" data-section-code="{{ group.code|attr }}">
+                        <h3>{{ group.title|text }} <small class="text-muted">{{ group.code|text }}</small></h3>
+                        <table class="table table-sm paio-dor-table paio-dor-import-table">
+                            <thead><tr>
+                                <th class="paio-dor-import-check"></th><th>{{ "Kind"|xlt }}</th><th>{{ "Item to import"|xlt }}</th><th>{{ "Code"|xlt }}</th>
+                                <th>{{ "Item start"|xlt }}</th><th>{{ "Item end"|xlt }}</th><th>{{ "Status"|xlt }}</th><th>{{ "In the chart"|xlt }}</th>
+                            </tr></thead>
+                            <tbody>
+                            {% for item in group.items %}
+                                <tr data-resource-type="{{ item.resource_type|attr }}" class="{{ item.selectable ? '' : 'paio-dor-import-locked' }}">
+                                    <td class="paio-dor-import-check">
+                                        <input type="checkbox" name="items[]" value="{{ item.resource_id|attr }}" aria-label="{{ item.title|attr }}"
+                                            {{ item.checked ? 'checked' : '' }} {{ item.selectable ? '' : 'disabled' }}>
+                                    </td>
+                                    <td>{% if item.list_type == 'medical_problem' %}{{ "Problem (kind)"|xlt }}{% elseif item.list_type == 'allergy' %}{{ "Allergy (kind)"|xlt }}{% else %}{{ "Medication (kind)"|xlt }}{% endif %}</td>
+                                    <td>{{ item.title|text }}{% if item.details %}<div class="small text-muted">{{ item.details|text }}</div>{% endif %}</td>
+                                    <td>
+                                        {% if item.code_value %}{{ item.code_value|text }}
+                                        {% elseif item.code %}{{ item.code|text }} <span class="small text-muted">({{ "text only"|xlt }})</span>
+                                        {% else %}<span class="text-muted">{{ "No code"|xlt }}</span>{% endif %}
+                                    </td>
+                                    <td>{{ (item.begdate_shown ?: '-')|text }}</td>
+                                    <td>{{ (item.enddate_shown ?: '-')|text }}</td>
+                                    <td>{{ item.status_label ? item.status_label|text : '-' }}</td>
+                                    <td class="paio-dor-import-markers">
+                                        {% if item.imported %}<span class="paio-dor-mark paio-dor-mark-imported">{{ "Already imported"|xlt }}</span>{% endif %}
+                                        {% if item.existing_id is not null %}<span class="paio-dor-mark paio-dor-mark-exists">{{ "Already in the chart"|xlt }}</span>{% endif %}
+                                        {% if not item.patient_ok %}<span class="paio-dor-mark paio-dor-mark-other">{{ "Other patient"|xlt }}</span>{% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </section>
+                {% endfor %}
+                <div class="paio-dor-search-actions">
+                    <button type="submit" class="btn paio-dor-btn paio-dor-btn-primary" id="paio-dor-import-submit" {{ review.counts.selectable > 0 ? '' : 'disabled' }}>
+                        <svg class="paio-dor-ico"><use href="#i-check"/></svg>{{ "Import selected items"|xlt }}
+                    </button>
+                    <span class="paio-dor-hint">{{ review.counts.total|text }} {{ "item(s) in the document"|xlt }} · {{ review.counts.existing|text }} {{ "already in the chart"|xlt }} · {{ review.counts.imported|text }} {{ "already imported"|xlt }}</span>
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+{% endblock %}

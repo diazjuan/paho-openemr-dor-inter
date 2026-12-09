@@ -1,0 +1,26 @@
+{
+  "_comment": "Test data only, shaped like the guide example patient of the Postman collection (fictitious). Rows as OpenEMR returns them.",
+  "patient": {"pid": "900", "fname": "María", "mname": "Altagracia", "lname": "Rodríguez Peña", "DOB": "1998-03-14", "sex": "Female",
+    "street": "", "city": "Santo Domingo Este", "state": "", "postal_code": "", "country_code": "DO",
+    "phone_cell": "", "phone_home": "", "email": "", "ss": "00019980317", "pubpid": "900"},
+  "link": {"pid": "900", "identifier_system": "https://digital.msp.gob.do/fhir/sid/cedula", "identifier_value": "00019980317",
+    "identifier_type": "CED", "mpi_patient_id": "TEST-1", "second_surname": "Peña"},
+  "problems": [
+    {"id": "11", "type": "medical_problem", "title": "Dengue, no especificado", "diagnosis": "ICD10:A97.9", "begdate": "2026-09-17 00:00:00",
+     "enddate": null, "activity": "1", "verification": "provisional", "comments": "Diagnóstico presuntivo, pendiente de laboratorio.", "date": "2026-09-21 09:30:00"},
+    {"id": "12", "type": "medical_problem", "title": "Problema resuelto", "diagnosis": "ICD10:J45.0", "begdate": "2020-01-01", "enddate": "2020-02-01",
+     "activity": "1", "verification": "", "comments": "", "date": "2020-01-01"}
+  ],
+  "allergies": [
+    {"id": "21", "type": "allergy", "title": "Penicilina / amoxicilina", "diagnosis": "", "begdate": "2026-08-10", "enddate": null,
+     "activity": "1", "verification": "confirmed", "severity_al": "severe", "comments": "", "date": "2026-08-10"}
+  ],
+  "medications": [
+    {"id": "31", "type": "medication", "title": "Salbutamol inhalado", "diagnosis": "ATC:R03AC02", "begdate": "2026-09-21", "enddate": null,
+     "activity": "1", "comments": ""}
+  ],
+  "prescriptions": [
+    {"id": "41", "drug": "Salbutamol Inhalado", "active": "1", "start_date": "2026-09-21", "end_date": null,
+     "dosage": "2 inhalaciones", "drug_dosage_instructions": "cada 6 horas", "note": ""}
+  ]
+}

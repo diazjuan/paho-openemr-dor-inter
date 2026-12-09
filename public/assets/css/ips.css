@@ -1,0 +1,15 @@
+/* Publicar IPS (issue 10). Builds on dor.css. */
+.paio-dor-ips-patient strong { font-size: 16px; color: #0a4b78; }
+.paio-dor-ips-sec { border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 14px; margin-top: 14px; background: #fff; }
+.paio-dor-ips-sec h2 small { font-size: 12px; font-weight: normal; }
+.paio-dor-ips-warnings li { padding: 6px 10px; border-left: 4px solid #adb5bd; margin-bottom: 4px; background: #f8f9fa; }
+.paio-dor-ips-warning.is-danger { border-left-color: #c0392b; background: #fdecea; }
+.paio-dor-ips-warning.is-warning { border-left-color: #d68910; background: #fff6e5; }
+.paio-dor-ips-warning.is-info { border-left-color: #2e86c1; background: #eaf4fb; }
+.paio-dor-ips-atc { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid #ced4da; white-space: nowrap; }
+.paio-dor-ips-atc.is-coded, .paio-dor-ips-atc.is-mapped { background: #e6f4ea; color: #1e6b35; border-color: #b7dfc3; }
+.paio-dor-ips-atc.is-unmapped { background: #fdecea; color: #a52a1a; border-color: #f2b8b0; }
+.paio-dor-ips-unmapped td { background: #fffaf3; }
+.paio-dor-ips-atc-form .form-control { width: 140px; }
+.paio-dor-ips-json { max-height: 480px; overflow: auto; background: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; font-size: 12px; }
+#paio-dor-ips-actions { margin-top: 18px; position: static; }

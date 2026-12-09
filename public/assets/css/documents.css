@@ -1,0 +1,21 @@
+/* Documentos en la red and Ver documento (feature 08-documents). */
+.paio-dor-docs-row { display: grid; grid-template-columns: minmax(260px, 520px); gap: 14px; }
+.paio-dor-status { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #e9ecef; color: #495057; }
+.paio-dor-status-current { background: #e6f4ea; color: #1e7b34; }
+.paio-dor-status-superseded { background: #fff4e5; color: #8a5300; }
+.paio-dor-doc-head { border: 1px solid #dee2e6; border-radius: 6px; padding: 14px 18px; margin-bottom: 14px; background: #fcfcfd; }
+.paio-dor-doc-head h2 { font-size: 18px; margin: 0 0 10px; }
+.paio-dor-lines { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 4px 0 6px; font-size: 13px; }
+.paio-dor-lines dt { color: #6c757d; font-weight: 600; }
+.paio-dor-lines dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.paio-dor-section { border: 1px solid #dee2e6; border-radius: 6px; padding: 12px 18px; margin-bottom: 14px; }
+.paio-dor-section h3 { font-size: 16px; margin: 0 0 8px; color: #1f4e79; }
+.paio-dor-narrative { color: #495057; font-size: 13px; }
+.paio-dor-item { border-left: 3px solid #cfe2f3; padding: 6px 10px; margin: 8px 0; background: #fafcfe; }
+.paio-dor-item-head { display: flex; gap: 10px; align-items: baseline; }
+.paio-dor-item-type { font-size: 11px; color: #6c757d; text-transform: none; }
+.paio-dor-children { margin-left: 14px; }
+.paio-dor-children-title { font-size: 12px; font-weight: 600; color: #6c757d; margin-top: 6px; }
+.paio-dor-raw pre { max-height: 320px; overflow: auto; background: #f8f9fa; padding: 8px; font-size: 12px; }
+.paio-dor-ids summary, .paio-dor-raw summary { cursor: pointer; color: #1f4e79; font-size: 13px; }
+.paio-dor-pdf-frame { width: 100%; height: 720px; border: 1px solid #ced4da; border-radius: 4px; background: #fff; }

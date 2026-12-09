@@ -1,0 +1,50 @@
+{# Search form of Buscar paciente (MPI), mockup sketch 2. Variables: form (typed values), field_errors,
+   rule_error, min_fields, show_match, provinces, genders, more_open, search_url, csrf_token.
+   Every field keeps what the user typed; the server normalises and checks it (MpiSearchCriteria). #}
+{% macro field(name, label, form, field_errors, attrs, hint) %}
+    <div class="paio-dor-field">
+        <label for="paio-dor-{{ name|attr }}">{{ label|text }}{% if hint %} <i>{{ hint|text }}</i>{% endif %}</label>
+        <input class="form-control {{ field_errors[name] is defined ? 'is-invalid' : '' }}" type="text" id="paio-dor-{{ name|attr }}" name="{{ name|attr }}"
+               value="{{ form[name]|attr }}" {{ attrs }}>
+        {% if field_errors[name] is defined %}<div class="invalid-feedback d-block">{{ field_errors[name]|text }}</div>{% endif %}
+    </div>
+{% endmacro %}
+{% import _self as f %}
+<form method="post" action="{{ search_url|attr }}" class="paio-dor-search" id="paio-dor-mpi-search" autocomplete="off">
+    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+    <div class="paio-dor-search-row">
+        {{ f.field('cedula', "Cédula"|xl, form, field_errors, 'placeholder="000-0000000-0" maxlength="20" inputmode="numeric" autofocus', '') }}
+        {{ f.field('given', "Given names"|xl, form, field_errors, 'maxlength="100" placeholder="' ~ ("e.g. María Altagracia"|xla) ~ '"', '') }}
+        {{ f.field('family', "Surname"|xl, form, field_errors, 'maxlength="100"', "(starts with)"|xl) }}
+        {{ f.field('birth_date', "Birth date (day/month/year)"|xl, form, field_errors, 'maxlength="10" placeholder="' ~ ("dd/mm/yyyy"|xla) ~ '"', '') }}
+    </div>
+    <div class="paio-dor-search-row paio-dor-more" id="paio-dor-more-filters" {{ more_open ? '' : 'hidden' }}>
+        <div class="paio-dor-field">
+            <label for="paio-dor-gender">{{ "Sex"|xlt }}</label>
+            <select class="form-control {{ field_errors.gender is defined ? 'is-invalid' : '' }}" id="paio-dor-gender" name="gender">
+                <option value="">{{ "All sexes"|xlt }}</option>
+                {% for code, label in genders %}
+                    <option value="{{ code|attr }}" {{ form.gender == code ? 'selected' : '' }}>{{ label|text }}</option>
+                {% endfor %}
+            </select>
+            {% if field_errors.gender is defined %}<div class="invalid-feedback d-block">{{ field_errors.gender|text }}</div>{% endif %}
+        </div>
+        {{ f.field('province', "Province"|xl, form, field_errors, 'maxlength="100" list="paio-dor-provinces" placeholder="' ~ ("All provinces"|xla) ~ '"', '') }}
+        {{ f.field('phone', "Phone"|xl, form, field_errors, 'maxlength="20" inputmode="tel" placeholder="8095550000"', '') }}
+        {{ f.field('email', "Email address"|xl, form, field_errors, 'maxlength="254" inputmode="email" placeholder="' ~ ("mail@example.com"|xla) ~ '"', '') }}
+        <datalist id="paio-dor-provinces">
+            {% for name in provinces %}<option value="{{ name|attr }}"></option>{% endfor %}
+        </datalist>
+    </div>
+    <div class="paio-dor-search-actions">
+        <button type="submit" name="action" value="search" class="btn paio-dor-btn paio-dor-btn-primary" id="paio-dor-search-btn"><svg class="paio-dor-ico"><use href="#i-search-user"/></svg>{{ "Run search"|xlt }}</button>
+        {% if show_match %}
+            <button type="submit" name="action" value="match" class="btn btn-secondary" id="paio-dor-match-btn">{{ "Possible matches ($match)"|xlt }}</button>
+        {% endif %}
+        <a class="btn btn-outline-secondary" href="{{ search_url|attr }}" id="paio-dor-clear">{{ "Clear form"|xlt }}</a>
+        <button type="button" class="btn btn-link paio-dor-toggle" id="paio-dor-more-toggle" aria-controls="paio-dor-more-filters" aria-expanded="{{ more_open ? 'true' : 'false' }}"
+                data-more="{{ "More filters"|xla }}" data-less="{{ "Fewer filters"|xla }}">{{ (more_open ? "Fewer filters" : "More filters")|xlt }}</button>
+    </div>
+    <div class="paio-dor-hint">{{ "With a cédula the search uses only the cédula."|xlt }} {{ "Without a cédula, fill at least %s fields."|xl|format(min_fields)|text }}</div>
+    {% if rule_error %}<div class="alert alert-warning mt-2 mb-0" role="alert" id="paio-dor-rule-error">{{ rule_error|text }}</div>{% endif %}
+</form>

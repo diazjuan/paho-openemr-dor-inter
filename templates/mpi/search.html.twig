@@ -1,0 +1,66 @@
+{# Buscar paciente (MPI). Variables: form, field_errors, rule_error, mode, criteria_text, searched, rows, error,
+   show_match, show_documents, min_fields, provinces, genders, more_open, search_url, import_url.
+   Row: mpi_id, given, family, identifier, gender, birth_date, province, in_paio, pid, chart_url, blocker,
+   score, grade (match only), documents, documents_note (documents column only). #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi-search.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Search patient (MPI)"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Search patient"|xl, show_back: true} %}
+
+    {% include '@paio_dor/mpi/search_form.html.twig' %}
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {% if searched %}
+        {% if rows is empty %}
+            <div class="alert alert-info" id="paio-dor-no-results">{{ "No results"|xlt }}</div>
+        {% else %}
+            <div class="paio-dor-count" id="paio-dor-mpi-count">{{ rows|length|text }} {{ (mode == 'match' ? "possible match(es) in the MPI" : "result(s) in the MPI")|xlt }} <span class="text-muted">· {{ criteria_text|text }}</span></div>
+            <table class="table table-sm table-hover paio-dor-table" id="paio-dor-mpi-results">
+                <thead><tr>
+                    <th>{{ "Given names"|xlt }}</th><th>{{ "Surnames"|xlt }}</th><th>{{ "Cédula / identifier"|xlt }}</th><th>{{ "Sex"|xlt }}</th>
+                    <th>{{ "Birth date"|xlt }}</th><th>{{ "Province"|xlt }}</th><th>{{ "MPI id"|xlt }}</th>
+                    {% if mode == 'match' %}<th>{{ "Match score"|xlt }}</th>{% endif %}
+                    {% if show_documents %}<th>{{ "Network documents"|xlt }}</th>{% endif %}
+                    <th>{{ "In PAIO"|xlt }}</th><th></th>
+                </tr></thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr class="{{ row.in_paio ? 'paio-dor-local' : '' }}" data-mpi-id="{{ row.mpi_id|attr }}">
+                        <td>{{ row.given|text }}</td><td>{{ row.family|text }}</td><td>{{ row.identifier|text }}</td><td>{{ row.gender|text }}</td>
+                        <td>{{ row.birth_date|text }}</td><td>{{ row.province|text }}</td><td>{{ row.mpi_id|text }}</td>
+                        {% if mode == 'match' %}<td class="paio-dor-score">{{ row.score|text }}{% if row.grade %} <span class="small text-muted">({{ row.grade|text }})</span>{% endif %}</td>{% endif %}
+                        {% if show_documents %}<td class="paio-dor-docs">{% if row.documents is not null %}{{ row.documents|text }}{% else %}<span class="text-muted" title="{{ row.documents_note|attr }}">-</span>{% endif %}</td>{% endif %}
+                        <td>{% if row.in_paio %}<span class="text-success font-weight-bold">{{ "Yes, in PAIO"|xlt }}</span>{% else %}{{ "Not in PAIO"|xlt }}{% endif %}</td>
+                        <td class="text-nowrap">
+                            {% if row.in_paio %}
+                                <form method="post" action="{{ open_url|attr }}" class="d-inline paio-dor-open-form">
+                                    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                                    <input type="hidden" name="step" value="compare">
+                                    <input type="hidden" name="pid" value="{{ row.pid|attr }}">
+                                    <input type="hidden" name="mpi_id" value="{{ row.mpi_id|attr }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">{{ "Open"|xlt }}</button>
+                                </form>
+                            {% elseif row.blocker %}
+                                <span class="small text-muted" title="{{ row.blocker|attr }}">{{ row.blocker|text }}</span>
+                            {% else %}
+                                <form method="post" action="{{ import_url|attr }}" class="d-inline">
+                                    <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+                                    <input type="hidden" name="step" value="confirm">
+                                    <input type="hidden" name="mpi_id" value="{{ row.mpi_id|attr }}">
+                                    <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-success">{{ "Import"|xlt }}</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+{% endblock %}
+{% block scripts %}
+    <script src="{{ assets_url|attr }}/js/mpi.js"></script>
+    <script src="{{ assets_url|attr }}/js/mpi-search.js"></script>
+{% endblock %}

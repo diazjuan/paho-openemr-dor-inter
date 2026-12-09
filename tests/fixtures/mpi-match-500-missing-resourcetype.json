@@ -1,0 +1,10 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [
+    {
+      "severity": "error",
+      "code": "processing",
+      "diagnostics": "HAPI-0389: Failed to call access method: java.lang.NullPointerException: Cannot invoke \"org.hl7.fhir.instance.model.api.IPrimitiveType.getValueAsString()\" because \"theResourceType\" is null"
+    }
+  ]
+}

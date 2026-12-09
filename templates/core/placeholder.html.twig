@@ -1,0 +1,12 @@
+{# Stand-in for a home card whose feature is not built yet. Variables: title, description, icon. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: title, subtitle: menu_label ~ ' › ' ~ title, show_back: true} %}
+    <div class="alert alert-info d-flex align-items-center">
+        <svg class="paio-dor-ico paio-dor-ico-lg"><use href="#i-{{ icon|attr }}"/></svg>
+        <div>
+            <strong>{{ "This function will be available soon."|xlt }}</strong><br>
+            {{ description|text }}
+        </div>
+    </div>
+{% endblock %}

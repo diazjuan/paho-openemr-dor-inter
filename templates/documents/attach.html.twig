@@ -1,0 +1,43 @@
+{# Result of Adjuntar a la historia. Variables: state (attached, duplicate, error), error, kind (pdf, summary),
+   file_name, category, attached {kind, date, user} or null, pid, list_url, view_url, chart_documents_url. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/documents.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/attach.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Attach to the chart"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Network documents"|xl ~ ' › ' ~ "Attach to the chart"|xl, show_back: true} %}
+
+    {% if state == 'attached' %}
+        <div class="alert alert-success" id="paio-dor-attach-ok">
+            <strong>{{ kind == 'pdf' ? "The PDF of the document was saved to the chart."|xlt : "A summary of the document was saved to the chart."|xlt }}</strong>
+            <dl class="paio-dor-lines mt-2 mb-0">
+                <dt>{{ "Attached file"|xlt }}</dt><dd id="paio-dor-attach-file">{{ file_name|text }}</dd>
+                <dt>{{ "Documents category"|xlt }}</dt><dd id="paio-dor-attach-category">{{ category|text }}</dd>
+                {% if attached %}<dt>{{ "Attached by"|xlt }}</dt><dd>{{ attached.user|text }} · {{ attached.date|text }}</dd>{% endif %}
+            </dl>
+        </div>
+    {% elseif state == 'duplicate' %}
+        <div class="alert alert-info" id="paio-dor-attach-duplicate">
+            <strong>{{ "This document is already in the chart. It was not attached again."|xlt }}</strong>
+            {% if attached %}{% include '@paio_dor/documents/attached_badge.html.twig' with {info: attached} %}{% endif %}
+        </div>
+    {% endif %}
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    <div class="paio-dor-search-actions">
+        {% if state != 'error' %}
+            {# mpi.js opens the URL in the patient tab, as Abrir does. #}
+            <button type="button" class="btn paio-dor-btn paio-dor-btn-primary paio-dor-open-chart" id="paio-dor-attach-chart-docs" data-url="{{ chart_documents_url|attr }}">{{ "Open the patient Documents"|xlt }}</button>
+        {% endif %}
+        <form method="post" action="{{ list_url|attr }}" class="d-inline">
+            <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+            <input type="hidden" name="pid" value="{{ pid|attr }}">
+            <button type="submit" class="btn btn-outline-secondary"><svg class="paio-dor-ico"><use href="#i-back"/></svg>{{ "Back to the list"|xlt }}</button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{{ view_url|attr }}">{{ "View document"|xlt }}</a>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script src="{{ assets_url|attr }}/js/mpi.js"></script>
+{% endblock %}

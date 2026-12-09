@@ -1,0 +1,17 @@
+{# Base layout of every module page. OpenEMR Twig runs with autoescape off:
+   use |text for values in text and |attr for values in attributes. #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {{ setupHeader([], false) }}
+    <title>{{ (title ?? menu_label)|text }}</title>
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/dor.css">
+</head>
+<body class="body_top paio-dor">
+{% include '@paio_dor/core/icons.html.twig' %}
+<div class="container-fluid paio-dor-page">
+    {% block content %}{% endblock %}
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

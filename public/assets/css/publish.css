@@ -1,0 +1,6 @@
+/* Publicar IPS result and history (issue 11). */
+.paio-dor-publish-result.is-ok { border-left: 4px solid #1e7e34; padding-left: .75rem; }
+.paio-dor-publish-result.is-error { border-left: 4px solid #bd2130; padding-left: .75rem; }
+.paio-dor-publish-ids th { width: 16rem; font-weight: 600; }
+.paio-dor-publish-ids td, .paio-dor-publish-id { font-family: monospace; word-break: break-all; }
+.paio-dor-verify-form { margin-left: .25rem; }

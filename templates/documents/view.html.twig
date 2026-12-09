@@ -1,0 +1,76 @@
+{# Ver documento. Variables: patient, error, doc (ReceivedDocumentParser::parse), ids {mpi_patient_id, index_id,
+   bundle_id, document_id}, type_label, pdf_url, back_url. 09-attach adds attach_url, attached_pdf, attached_summary.
+   Received content is untrusted: text only. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/documents.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/attach.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "View document"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Network documents"|xl ~ ' › ' ~ "View document"|xl, show_back: true} %}
+    <p><a href="{{ back_url|attr }}" class="btn btn-sm btn-outline-secondary"><svg class="paio-dor-ico"><use href="#i-back"/></svg>{{ "Back to the list"|xlt }}</a></p>
+
+    {% if error %}{% include '@paio_dor/mpi/error.html.twig' %}{% endif %}
+
+    {% if doc %}
+        <div class="paio-dor-doc-head" id="paio-dor-doc" data-profile="{{ doc.profile|attr }}">
+            <h2>{{ (doc.composition.title ?: type_label)|text }}</h2>
+            <dl class="paio-dor-lines">
+                <dt>{{ "Document type"|xlt }}</dt><dd>{{ (type_label ?: doc.composition.type)|text }}</dd>
+                <dt>{{ "Date"|xlt }}</dt><dd>{{ doc.composition.date|text }}</dd>
+                <dt>{{ "Status"|xlt }}</dt><dd>{{ doc.composition.status|text }}</dd>
+                {% if doc.custodian %}<dt>{{ "Issuing organization"|xlt }}</dt><dd>{{ doc.custodian|text }}</dd>{% endif %}
+                {% if doc.authors is not empty %}<dt>{{ "Author"|xlt }}</dt><dd>{{ doc.authors|join(', ')|text }}</dd>{% endif %}
+                {% if doc.patient %}<dt>{{ "Patient"|xlt }}</dt><dd>{{ doc.patient.heading|text }}{% for line in doc.patient.lines %} · {{ line.label|text }}: {{ line.value|text }}{% endfor %}</dd>{% endif %}
+                <dt>{{ "Profile"|xlt }}</dt><dd>{{ doc.profile|text }}</dd>
+            </dl>
+            {% if attach_url is defined %}
+                <div class="paio-dor-attach-bar" id="paio-dor-attach-bar">
+                    {% if doc.pdfs is not empty %}
+                        {% include '@paio_dor/documents/attach_button.html.twig' with {pid: patient.pid, document_id: ids.document_id, request: 'auto', label: "Attach the PDF to the chart"|xl, attached: attached_pdf} %}
+                    {% endif %}
+                    {% include '@paio_dor/documents/attach_button.html.twig' with {pid: patient.pid, document_id: ids.document_id, request: 'summary', label: doc.pdfs is empty ? "Attach to the chart (summary)"|xl : "Attach a summary"|xl, attached: attached_summary} %}
+                </div>
+            {% endif %}
+            <details class="paio-dor-ids" id="paio-dor-ids">
+                <summary>{{ "Platform identifiers"|xlt }}</summary>
+                <dl class="paio-dor-lines">
+                    <dt>{{ "MPI id"|xlt }}</dt><dd data-id="mpi_patient_id">{{ ids.mpi_patient_id|text }}</dd>
+                    <dt>{{ "Index id (DocumentReference)"|xlt }}</dt><dd data-id="index_id">{{ ids.index_id|text }}</dd>
+                    <dt>{{ "Bundle id (repository)"|xlt }}</dt><dd data-id="bundle_id">{{ ids.bundle_id|text }}</dd>
+                    <dt>{{ "Document id (retrieval)"|xlt }}</dt><dd data-id="document_id">{{ ids.document_id|text }}</dd>
+                    <dt>{{ "Document identifier"|xlt }}</dt><dd>{{ doc.identifier|text }}</dd>
+                </dl>
+            </details>
+        </div>
+
+        {% for section in doc.sections %}
+            <section class="paio-dor-section" data-section-code="{{ section.code|attr }}">
+                <h3>{{ section.title|text }} <small class="text-muted">{{ section.code|text }}</small></h3>
+                {% if section.narrative %}<p class="paio-dor-narrative">{{ section.narrative|text|nl2br }}</p>{% endif %}
+                {% if section.items is empty %}
+                    <p class="text-muted">{{ "No entries"|xlt }}{% if section.empty_reason %} · {{ section.empty_reason|text }}{% endif %}</p>
+                {% endif %}
+                {% for item in section.items %}
+                    {% include '@paio_dor/documents/item.html.twig' %}
+                {% endfor %}
+            </section>
+        {% endfor %}
+
+        {% for pdf in doc.pdfs %}
+            <section class="paio-dor-section paio-dor-pdf">
+                <h3>{{ "PDF document"|xlt }} <small class="text-muted">{{ pdf.title|text }} · {{ (pdf.size / 1024)|number_format(1)|text }} KB</small></h3>
+                <iframe class="paio-dor-pdf-frame" src="{{ (pdf_url ~ pdf.locator ~ "#toolbar=0&navpanes=0")|attr }}" title="{{ pdf.title|attr }}"></iframe>
+                <a class="btn btn-sm btn-outline-secondary mt-2" href="{{ (pdf_url ~ pdf.locator ~ '&download=1')|attr }}">{{ "Download PDF"|xlt }}</a>
+            </section>
+        {% endfor %}
+
+        {% if doc.others is not empty %}
+            <section class="paio-dor-section">
+                <h3>{{ "Other resources in the document"|xlt }}</h3>
+                {% for item in doc.others %}
+                    {% include '@paio_dor/documents/item.html.twig' %}
+                {% endfor %}
+            </section>
+        {% endif %}
+    {% endif %}
+{% endblock %}

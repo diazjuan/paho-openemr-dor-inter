@@ -1,0 +1,12 @@
+-- PAIO Interoperabilidad DOR: install script run by the OpenEMR Module Manager.
+--
+-- Intentionally holds no statements. Every table belongs to a feature and is
+-- created by that feature's features/<NN-slug>/schema.sql, which the module
+-- installer (src/Core/Install/ModuleInstaller.php) applies in folder order on
+-- install, enable, upgrade and whenever the files change. Keeping the schema
+-- per feature lets features be built in parallel without editing one shared
+-- file. See docs/ARCHITECTURE.md.
+--
+-- Kept at the module root, not in sql/, because the Module Manager reads the
+-- module version from version.php only when table.sql sits at the root
+-- (InstallerController::getModuleVersionFromFile in OpenEMR 8.3.0).

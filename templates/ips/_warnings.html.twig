@@ -1,0 +1,21 @@
+{# Warnings of the preview and the publish readiness line. Included by index.html.twig. #}
+<div class="paio-dor-section" id="paio-dor-ips-warnings">
+    {% if preview.can_publish %}
+        <div class="alert alert-success mb-2" id="paio-dor-ips-ready">{{ "Ready to publish"|xlt }}</div>
+    {% else %}
+        <div class="alert alert-danger mb-2" id="paio-dor-ips-blocked">{{ "Publishing blocked. Resolve the warnings marked as blocking."|xlt }}</div>
+    {% endif %}
+    {% if preview.warnings is not empty %}
+        <h2>{{ "Warnings"|xlt }}</h2>
+        <ul class="list-unstyled paio-dor-ips-warnings">
+            {% for w in preview.warnings %}
+                <li class="paio-dor-ips-warning is-{{ w.level|attr }}">
+                    {% if w.blocking %}<span class="badge badge-danger mr-1">{{ "Blocking"|xlt }}</span>{% endif %}
+                    {{ w.message|xlt }}
+                    {% if w.detail %}<strong>{{ w.detail|text }}</strong>{% endif %}
+                    {% if w.message == "The author has no complete profile in Profesionales (identifier type and value)." %}<a href="{{ profesionales_url|attr }}">{{ "Open Profesionales"|xlt }}</a>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>

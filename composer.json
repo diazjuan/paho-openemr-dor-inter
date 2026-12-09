@@ -1,0 +1,16 @@
+{
+    "name": "paho/openemr-dor-inter",
+    "description": "PAIO OpenEMR module for the Dominican Republic national interoperability platform (MPI, ITI-65, ITI-67, ITI-68).",
+    "type": "openemr-module",
+    "license": "GPL-3.0",
+    "authors": [
+        {
+            "name": "PAIO Medical Systems"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "OpenEMR\\Modules\\PahoOpenemrDorInter\\": "src/"
+        }
+    }
+}

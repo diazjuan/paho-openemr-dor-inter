@@ -1,0 +1,118 @@
+{
+    "resourceType": "Bundle",
+    "meta": {
+        "profile": [
+            "https://profiles.ihe.net/ITI/MHD/StructureDefinition/IHE.MHD.ProvideDocumentBundleResponse"
+        ]
+    },
+    "type": "transaction-response",
+    "entry": [
+        {
+            "response": {
+                "status": "201 Created",
+                "location": "List/1677/_history/1",
+                "etag": "1",
+                "lastModified": "2026-12-09T01:35:23.296+00:00",
+                "outcome": {
+                    "resourceType": "OperationOutcome",
+                    "issue": [
+                        {
+                            "severity": "information",
+                            "code": "informational",
+                            "details": {
+                                "coding": [
+                                    {
+                                        "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+                                        "code": "SUCCESSFUL_CREATE_NO_CONDITIONAL_MATCH",
+                                        "display": "Conditional create succeeded: no existing resource matched the conditional URL."
+                                    }
+                                ]
+                            },
+                            "diagnostics": "Successfully conditionally created resource \"List/1677/_history/1\". No existing resources matched URL \"identifier=https%3A%2F%2Finterop.msp.gob.do%2Ffhir%2Fsid%2Fiti65-storage%7Csubmission-522389652ebfea5fa387d013eb496d4c041d06f3\". Took 173ms."
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "response": {
+                "status": "201 Created",
+                "location": "DocumentReference/1678/_history/1",
+                "etag": "1",
+                "lastModified": "2026-12-09T01:35:23.296+00:00",
+                "outcome": {
+                    "resourceType": "OperationOutcome",
+                    "issue": [
+                        {
+                            "severity": "information",
+                            "code": "informational",
+                            "details": {
+                                "coding": [
+                                    {
+                                        "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+                                        "code": "SUCCESSFUL_CREATE_NO_CONDITIONAL_MATCH",
+                                        "display": "Conditional create succeeded: no existing resource matched the conditional URL."
+                                    }
+                                ]
+                            },
+                            "diagnostics": "Successfully conditionally created resource \"DocumentReference/1678/_history/1\". No existing resources matched URL \"identifier=https%3A%2F%2Finterop.msp.gob.do%2Ffhir%2Fsid%2Fiti65-storage%7Cdocument-reference-c73c1c32e96dcce4eba35e0a0560717b1a8a9167\". Took 30ms."
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "response": {
+                "status": "201 Created",
+                "location": "Bundle/c73c1c32e96dcce4eba35e0a0560717b1a8a9167/_history/1",
+                "etag": "1",
+                "lastModified": "2026-12-09T01:35:22.228+00:00",
+                "outcome": {
+                    "resourceType": "OperationOutcome",
+                    "issue": [
+                        {
+                            "severity": "information",
+                            "code": "informational",
+                            "details": {
+                                "coding": [
+                                    {
+                                        "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+                                        "code": "SUCCESSFUL_UPDATE_AS_CREATE",
+                                        "display": "Update as create succeeded."
+                                    }
+                                ]
+                            },
+                            "diagnostics": "Successfully created resource \"Bundle/c73c1c32e96dcce4eba35e0a0560717b1a8a9167/_history/1\" using update as create (ie. create with client assigned ID). Took 278ms."
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "response": {
+                "status": "200 OK",
+                "location": "Patient/1370/_history/1",
+                "etag": "1",
+                "outcome": {
+                    "resourceType": "OperationOutcome",
+                    "issue": [
+                        {
+                            "severity": "information",
+                            "code": "informational",
+                            "details": {
+                                "coding": [
+                                    {
+                                        "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+                                        "code": "SUCCESSFUL_CREATE_WITH_CONDITIONAL_MATCH",
+                                        "display": "Conditional create succeeded: an existing resource matched the conditional URL so no action was taken."
+                                    }
+                                ]
+                            },
+                            "diagnostics": "Successfully conditionally created resource \"2\". Existing resource matched URL \"identifier=https%3A%2F%2Fdigital.msp.gob.do%2Ffhir%2Fsid%2Fcedula%7C40269418327\"."
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

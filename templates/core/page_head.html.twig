@@ -1,0 +1,11 @@
+{# Page heading: title, optional subtitle and an optional right-side slot.
+   Variables: heading, subtitle (optional), show_back (bool). #}
+<div class="paio-dor-head">
+    <div>
+        <h1>{{ heading|text }}</h1>
+        {% if subtitle is defined and subtitle %}<small>{{ subtitle|text }}</small>{% endif %}
+    </div>
+    {% if show_back is defined and show_back %}
+        <a class="btn btn-secondary btn-sm" href="{{ home_url|attr }}"><svg class="paio-dor-ico"><use href="#i-back"/></svg>{{ "Back to home"|xlt }}</a>
+    {% endif %}
+</div>

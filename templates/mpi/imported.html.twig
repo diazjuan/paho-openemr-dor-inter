@@ -1,0 +1,20 @@
+{# Import result. Variables: pid, created, chart_url, error, search_url. On success the chart opens
+   automatically (mpi.js reads data-auto-open); the button stays as a fallback. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/mpi.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Import patient"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Search patient"|xl ~ ' › ' ~ "Import patient"|xl, show_back: true} %}
+
+    {% if error %}
+        {% include '@paio_dor/mpi/error.html.twig' %}
+    {% else %}
+        <div class="alert alert-success" id="paio-dor-import-result" data-pid="{{ pid|attr }}">
+            {% if created %}{{ "Patient imported. Opening the chart..."|xlt }}{% else %}{{ "The patient already had a chart. Opening it..."|xlt }}{% endif %}
+        </div>
+        <button type="button" class="btn paio-dor-btn paio-dor-btn-primary paio-dor-open-chart" data-auto-open="1" data-url="{{ chart_url|attr }}">{{ "Open chart"|xlt }}</button>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{{ search_url|attr }}">{{ "New search"|xlt }}</a>
+{% endblock %}
+{% block scripts %}
+    <script src="{{ assets_url|attr }}/js/mpi.js"></script>
+{% endblock %}

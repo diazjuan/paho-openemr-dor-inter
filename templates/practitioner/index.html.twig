@@ -1,0 +1,92 @@
+{# Profesionales. Variables: rows (PractitionerProfileService::listAuthors plus errors, complete),
+   missing_count, saved_user_id, failed_user_id, row_error, id_types, specialties (code => English label),
+   default_specialty_label, form_url, settings_url.
+   Each row has its own form, placed after the table; the cells point at it with the form attribute,
+   because a form element cannot wrap a table row. #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Practitioners"|xl, subtitle: menu_label ~ ' › ' ~ "Configuration"|xl ~ ' › ' ~ "Practitioners"|xl, show_back: true} %}
+
+    <p class="text-muted">
+        {{ "Identifier, specialty and second surname sent for each practitioner who authors a published document. Only authorized active users are listed."|xlt }}
+        {{ "Without a specialty, the default specialty is used"|xlt }}: <strong>{{ default_specialty_label|xlt }}</strong>.
+        <a href="{{ settings_url|attr }}">{{ "Change the identifier systems and the default specialty in Configuration"|xlt }}</a>
+    </p>
+
+    {% if saved_user_id > 0 %}<div class="alert alert-success">{{ "Profile saved."|xlt }}</div>{% endif %}
+    {% if failed_user_id > 0 %}<div class="alert alert-danger">{{ (row_error ?: "Nothing was saved. Correct the marked fields.")|xlt }}</div>{% endif %}
+    {% if missing_count > 0 %}
+        <div class="alert alert-warning">{{ "Users without an identifier"|xlt }}: {{ missing_count|text }}. {{ "Their documents cannot be published until the identifier is filled in."|xlt }}</div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-sm table-hover paio-dor-table paio-dor-practitioners">
+            <thead>
+            <tr>
+                <th>{{ "User"|xlt }}</th>
+                <th>{{ "Name"|xlt }}</th>
+                <th>{{ "Identifier type"|xlt }}</th>
+                <th>{{ "Identifier number"|xlt }}</th>
+                <th>{{ "Specialty"|xlt }}</th>
+                <th>{{ "Second surname"|xlt }}</th>
+                <th>{{ "Status"|xlt }}</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for r in rows %}
+                {% set form_id = 'paio-dor-row-' ~ r.user_id %}
+                <tr id="row-{{ r.user_id|attr }}" class="{{ r.user_id == saved_user_id ? 'table-success' : '' }}{{ r.errors ? ' table-danger' : '' }}">
+                    <td><code>{{ r.username|text }}</code></td>
+                    <td>{{ (r.fname ~ ' ' ~ r.lname)|trim|text }}</td>
+                    <td>
+                        <select class="form-control form-control-sm {{ r.errors.id_type is defined ? 'is-invalid' : '' }}" name="id_type" form="{{ form_id|attr }}" aria-label="{{ "Identifier type"|xla }}">
+                            <option value="">{{ "Not set"|xlt }}</option>
+                            {% for code, label in id_types %}
+                                <option value="{{ code|attr }}" {{ code == r.id_type ? 'selected' : '' }}>{{ label|xlt }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if r.errors.id_type is defined %}<div class="invalid-feedback d-block">{{ r.errors.id_type|xlt }}</div>{% endif %}
+                    </td>
+                    <td>
+                        <input class="form-control form-control-sm {{ r.errors.id_value is defined ? 'is-invalid' : '' }}" type="text" name="id_value" maxlength="64" spellcheck="false"
+                               form="{{ form_id|attr }}" value="{{ r.id_value|attr }}" aria-label="{{ "Identifier number"|xla }}">
+                        {% if r.errors.id_value is defined %}<div class="invalid-feedback d-block">{{ r.errors.id_value|xlt }}</div>{% endif %}
+                    </td>
+                    <td>
+                        <select class="form-control form-control-sm {{ r.errors.specialty_code is defined ? 'is-invalid' : '' }}" name="specialty_code" form="{{ form_id|attr }}" aria-label="{{ "Specialty"|xla }}">
+                            <option value="">{{ "Default specialty"|xlt }}</option>
+                            {% for code, label in specialties %}
+                                <option value="{{ code|attr }}" {{ code == r.specialty_code ? 'selected' : '' }}>{{ label|xlt }}</option>
+                            {% endfor %}
+                        </select>
+                        {% if r.errors.specialty_code is defined %}<div class="invalid-feedback d-block">{{ r.errors.specialty_code|xlt }}</div>{% endif %}
+                    </td>
+                    <td>
+                        <input class="form-control form-control-sm {{ r.errors.second_surname is defined ? 'is-invalid' : '' }}" type="text" name="second_surname" maxlength="60"
+                               form="{{ form_id|attr }}" value="{{ r.second_surname|attr }}" aria-label="{{ "Second surname"|xla }}">
+                        {% if r.errors.second_surname is defined %}<div class="invalid-feedback d-block">{{ r.errors.second_surname|xlt }}</div>{% endif %}
+                    </td>
+                    <td>
+                        {% if r.complete %}
+                            <span class="badge badge-success">{{ "Complete"|xlt }}</span>
+                        {% else %}
+                            <span class="badge badge-warning">{{ "No identifier"|xlt }}</span>
+                        {% endif %}
+                        {% if r.errors.user_id is defined %}<div class="invalid-feedback d-block">{{ r.errors.user_id|xlt }}</div>{% endif %}
+                    </td>
+                    <td><button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary" form="{{ form_id|attr }}">{{ "Save"|xlt }}</button></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="8" class="text-muted">{{ "No authorized active users."|xlt }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% for r in rows %}
+        <form id="paio-dor-row-{{ r.user_id|attr }}" method="post" action="{{ form_url|attr }}" autocomplete="off" novalidate>
+            <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+            <input type="hidden" name="user_id" value="{{ r.user_id|attr }}">
+        </form>
+    {% endfor %}
+{% endblock %}

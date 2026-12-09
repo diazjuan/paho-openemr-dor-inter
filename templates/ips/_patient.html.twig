@@ -1,0 +1,30 @@
+{# Selected patient, author selector and the settings that shape the document. Included by index.html.twig. #}
+<div class="paio-dor-group paio-dor-ips-patient" id="paio-dor-ips-patient">
+    <div class="d-flex flex-wrap justify-content-between">
+        <div>
+            <strong>{{ (chart.patient.given|join(' ') ~ ' ' ~ chart.patient.family ~ ' ' ~ (chart.patient.second_surname ?? ''))|trim|text }}</strong>
+            <span class="text-muted ml-2">{{ "Birth date"|xlt }}: {{ chart.patient.birth_date|text }}</span>
+            <span class="text-muted ml-2">{{ "Cédula"|xlt }}:
+                {% if chart.patient.identifier %}{{ chart.patient.identifier.value|text }} ({{ chart.patient.identifier.type|text }}){% else %}<span class="text-danger">{{ "None"|xlt }}</span>{% endif %}
+            </span>
+        </div>
+        <form method="get" action="{{ form_url|attr }}" class="form-inline" id="paio-dor-ips-author-form">
+            <input type="hidden" name="pid" value="{{ pid|attr }}">
+            <label class="mr-2" for="ips-author">{{ "Author (professional)"|xlt }}</label>
+            <select class="form-control form-control-sm" id="ips-author" name="author">
+                {% for a in authors %}
+                    <option value="{{ a.user_id|attr }}" {{ a.user_id == author_id ? 'selected' : '' }}>{{ (a.fname ~ ' ' ~ a.lname)|trim|text }} ({{ a.username|text }}){{ a.has_profile ? '' : ' *' }}</option>
+                {% endfor %}
+            </select>
+            <noscript><button type="submit" class="btn btn-sm btn-secondary ml-1">{{ "Apply"|xlt }}</button></noscript>
+        </form>
+    </div>
+    <div class="small text-muted mt-1">
+        {{ "Composition profile"|xlt }}: <code>{{ options.composition_profile|text }}</code>
+        · {{ "Author of the Composition"|xlt }}: {{ (options.author_mode == 'both' ? "Practitioner and organization" : (options.author_mode == 'practitioner' ? "Practitioner only" : "Organization only"))|xlt }}
+        · {{ "Medications source"|xlt }}: {{ (options.medications_source == 'both' ? "Medication list and prescriptions, without duplicates" : (options.medications_source == 'list' ? "Medication list only" : "Active prescriptions only"))|xlt }}
+        · {{ "Medication without ATC code"|xlt }}: {{ (options.unmapped == 'text' ? "Send it as text only" : "Block publishing until an ATC code is chosen")|xlt }}
+        {% if preview.sections is defined %}· {{ "Optional sections"|xlt }}: {% set optional_titles = preview.sections|filter(s => s.optional ?? false)|map(s => s.title) %}{{ optional_titles is empty ? ("None (guide)"|xlt) : (optional_titles|join(', ')|text) }}{% endif %}
+        · <a href="{{ settings_url|attr }}">{{ "Change in Configuration"|xlt }}</a>
+    </div>
+</div>

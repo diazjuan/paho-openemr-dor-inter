@@ -1,0 +1,4 @@
+/* Publicar IPS, PDF picker (issue 14). Builds on dor.css and ips.css. */
+.paio-dor-pdf-picker .custom-control-label { color: #0a4b78; }
+.paio-dor-pdf-files { margin-top: 6px; }
+.paio-dor-pdf-too-large td { background: #fdecea; }

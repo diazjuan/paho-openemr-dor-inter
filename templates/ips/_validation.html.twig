@@ -1,0 +1,47 @@
+{# Result of Validar: local rules and the remote $validate OperationOutcome. Included by index.html.twig. #}
+{% set severity_labels = {'fatal': "Fatal", 'error': "Error", 'warning': "Warning", 'information': "Information"} %}
+<div class="paio-dor-section" id="paio-dor-ips-validation">
+    <h2>{{ "Validation result"|xlt }}</h2>
+    <h3 class="h6">{{ "Local validation (national guide rules)"|xlt }}</h3>
+    {% if not validation.local_enabled %}
+        <p class="text-muted small">{{ "Local validation is turned off in Configuration."|xlt }}</p>
+    {% elseif validation.local is empty %}
+        <div class="alert alert-success" id="paio-dor-ips-local-ok">{{ "No problems found by the local rules."|xlt }}</div>
+    {% else %}
+        <table class="table table-sm paio-dor-table" id="paio-dor-ips-local-issues">
+            <thead><tr><th>{{ "Severity"|xlt }}</th><th>{{ "Message"|xlt }}</th><th>{{ "Location in the document"|xlt }}</th><th>{{ "Value"|xlt }}</th></tr></thead>
+            <tbody>
+            {% for i in validation.local %}
+                <tr class="{{ i.severity == 'error' ? 'table-danger' : 'table-warning' }}">
+                    <td>{{ (severity_labels[i.severity] ?? i.severity)|xlt }}</td><td>{{ i.diagnostics|xlt }}</td>
+                    <td><code>{{ i.expression|text }}</code></td><td>{{ i.value|text }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <h3 class="h6">{{ "Remote validation ($validate)"|xlt }}</h3>
+    {% if validation.remote is null %}
+        <p class="text-muted small">{{ "No remote $validate URL is set in Configuration."|xlt }}</p>
+    {% else %}
+        <p class="small text-muted mb-1"><code>{{ validation.remote_url|text }}</code> · HTTP {{ validation.remote.status|text }} · {{ validation.remote.elapsed_ms|text }} ms</p>
+        {% if validation.remote.error %}
+            <div class="alert alert-danger">{{ validation.remote.error|xlt }}</div>
+        {% elseif validation.remote.issues is empty %}
+            <div class="alert alert-success">{{ "The validator returned no issues."|xlt }}</div>
+        {% else %}
+            <table class="table table-sm paio-dor-table" id="paio-dor-ips-remote-issues">
+                <thead><tr><th>{{ "Severity"|xlt }}</th><th>{{ "Code"|xlt }}</th><th>{{ "Diagnostics"|xlt }}</th><th>{{ "Location in the document"|xlt }}</th></tr></thead>
+                <tbody>
+                {% for i in validation.remote.issues %}
+                    <tr class="{{ i.severity in ['error', 'fatal'] ? 'table-danger' : (i.severity == 'warning' ? 'table-warning' : '') }}">
+                        <td>{{ (severity_labels[i.severity] ?? i.severity)|xlt }}</td><td>{{ i.code|text }}</td>
+                        <td>{{ i.diagnostics|text }}</td><td><code>{{ i.expression|text }}</code></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    {% endif %}
+</div>

@@ -1,0 +1,13 @@
+{# Adjuntar a la historia form for one document. Variables: attach_url, pid, document_id, request (auto or summary),
+   label (translated), attached (info or null). Shows the "Ya adjuntado" badge instead when attached. #}
+{% if attached %}
+    {% include '@paio_dor/documents/attached_badge.html.twig' with {info: attached} %}
+{% else %}
+    <form method="post" action="{{ attach_url|attr }}" class="d-inline paio-dor-attach-form">
+        <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+        <input type="hidden" name="pid" value="{{ pid|attr }}">
+        <input type="hidden" name="document_id" value="{{ document_id|attr }}">
+        <input type="hidden" name="request" value="{{ request|attr }}">
+        <button type="submit" class="btn btn-sm btn-outline-success paio-dor-attach">{{ label|text }}</button>
+    </form>
+{% endif %}
