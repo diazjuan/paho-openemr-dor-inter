@@ -28,7 +28,7 @@ final class IpsCodes
     public const SECTIONS = [
         self::SECTION_PROBLEMS => ['code' => '11450-4', 'display' => 'Problem list Reported', 'title' => 'Condiciones del Paciente'],
         self::SECTION_MEDICATIONS => ['code' => '10160-0', 'display' => 'Hx of Medication use', 'title' => 'Medicamentos'],
-        self::SECTION_ALLERGIES => ['code' => '48765-2', 'display' => 'Allergies and adverse reactions Document.', 'title' => 'Alergias'],
+        self::SECTION_ALLERGIES => ['code' => '48765-2', 'display' => 'Allergies and adverse reactions Document', 'title' => 'Alergias'],
     ];
 
     /** emptyReason of a required section with no item (IPS base rule ips-comp-1). */

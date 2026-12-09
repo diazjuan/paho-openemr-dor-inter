@@ -13,7 +13,7 @@
         <label class="mr-2" for="ips-q">{{ "Patient"|xlt }}</label>
         <input class="form-control form-control-sm mr-2" id="ips-q" name="q" value="{{ query|attr }}" minlength="2" maxlength="80"
                placeholder="{{ "Name, cédula or external id"|xla }}">
-        <input type="hidden" name="author" value="{{ author_id|attr }}">
+        {# No author here: each selected patient opens with its own default author (issue 22). #}
         <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary"><svg class="paio-dor-ico"><use href="#i-search-user"/></svg>{{ "Find patient"|xlt }}</button>
     </form>
     {% if query %}
@@ -22,7 +22,7 @@
             <tbody>
             {% for p in patients %}
                 <tr><td>{{ p.name|text }}</td><td>{{ p.dob|text }}</td><td>{{ p.ss|text }}</td><td>{{ p.pubpid|text }}</td>
-                    <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{{ (form_url ~ '?pid=' ~ p.pid ~ '&author=' ~ author_id)|attr }}">{{ "Select patient"|xlt }}</a></td></tr>
+                    <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{{ (form_url ~ '?pid=' ~ p.pid)|attr }}">{{ "Select patient"|xlt }}</a></td></tr>
             {% else %}
                 <tr><td colspan="5" class="text-muted">{{ "No results"|xlt }}</td></tr>
             {% endfor %}

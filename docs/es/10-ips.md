@@ -15,8 +15,10 @@ Se abre desde **Inicio > Publicar IPS**. Requiere el permiso clínico de OpenEMR
    **Buscar paciente**.
 2. En la lista pulse **Seleccionar** en la fila del paciente. Si ya tenía un paciente abierto en
    OpenEMR, la pantalla lo muestra directamente.
-3. En **Autor (profesional)** elija el profesional que firma el documento. Por defecto es el usuario
-   conectado. Los usuarios marcados con `*` no tienen perfil en **Profesionales**.
+3. En **Autor (profesional)** elija el profesional que firma el documento. Por defecto es el
+   primer profesional activo del equipo de cuidado del paciente que tiene perfil completo en
+   **Profesionales**; si no hay ninguno, es el usuario conectado (ajuste «Autor por defecto en
+   Publicar IPS»). Los usuarios marcados con `*` no tienen perfil en **Profesionales**.
 
 ![Buscar y seleccionar el paciente](img/10-ips/01-buscar-paciente.png)
 
@@ -148,6 +150,7 @@ Todos están en **Configuración** y se pueden cambiar por hospital:
 | Códigos ATC | Medicamento sin código ATC | Bloquear la publicación |
 | Códigos ATC | Sistema de códigos ATC | `http://www.whocc.no/atc` |
 | Identidad del profesional | Autor de la Composition | Profesional y organización |
+| Identidad del profesional | Autor por defecto en Publicar IPS | Profesional del equipo de cuidado con perfil completo; si no hay, el usuario conectado |
 | Identidad del profesional | Sistema por tipo de identificación (CED, PAS, EX) | Ver capítulo 2 |
 | Institución | Nombre, sistema y valor del identificador, tipo de la organización | Ver capítulo 2 |
 | Institución | Sistema del identificador de documento | `https://digital.msp.gob.do/fhir/sid/documento` |

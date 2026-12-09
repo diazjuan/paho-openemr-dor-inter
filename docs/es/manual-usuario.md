@@ -4,7 +4,7 @@ Módulo de OpenEMR (PAIO) para conectar un establecimiento de salud con la plata
 interoperabilidad de República Dominicana: OpenHIM, Índice Maestro de Pacientes (MPI) y
 repositorios de documentos IPS y de laboratorio.
 
-Versión del módulo: 0.1.7. Guía FHIR de República Dominicana 0.2.2. OpenEMR 8.3.0.
+Versión del módulo: 0.1.8. Guía FHIR de República Dominicana 0.2.2. OpenEMR 8.3.0.
 
 Este manual reúne en un solo documento las secciones escritas durante el desarrollo de cada
 función. Todos los datos de las capturas son datos de prueba de la plataforma de la Conectatón:
@@ -682,6 +682,7 @@ pantallas y el módulo solo escribe traducciones propias («National ID»).
 | Sistema del identificador para pasaporte (PAS) | Igual, para pasaporte. | `https://digital.msp.gob.do/fhir/sid/pasaporte` | La guía no lo define; el valor sigue su nomenclatura. Cámbielo cuando los organizadores publiquen el oficial. |
 | Sistema del identificador para exequátur (EX) | Igual, para exequátur. | `https://digital.msp.gob.do/fhir/sid/exequatur` | Igual que el anterior. |
 | Especialidad por defecto | Especialidad que se envía cuando un profesional no tiene una en Profesionales. Opciones de VSEspecialidadDO: MG, MI, PED, GINOBS, CARD, ENF, FARM. | Medicina general (MG) | Si la mayoría de los profesionales del establecimiento tiene otra especialidad. |
+| Autor por defecto en Publicar IPS | Autor que aparece elegido al abrir Publicar IPS. El usuario puede elegir otro en la lista. | Profesional del equipo de cuidado del paciente con perfil completo; si no hay, el usuario conectado | Si el autor debe ser siempre quien inició la sesión: elija «Usuario conectado». |
 
 El autor de la Composition no se muestra: por defecto son el profesional y la organización.
 
@@ -1954,8 +1955,10 @@ Se abre desde **Inicio > Publicar IPS**. Requiere el permiso clínico de OpenEMR
    **Buscar paciente**.
 2. En la lista pulse **Seleccionar** en la fila del paciente. Si ya tenía un paciente abierto en
    OpenEMR, la pantalla lo muestra directamente.
-3. En **Autor (profesional)** elija el profesional que firma el documento. Por defecto es el usuario
-   conectado. Los usuarios marcados con `*` no tienen perfil en **Profesionales**.
+3. En **Autor (profesional)** elija el profesional que firma el documento. Por defecto es el
+   primer profesional activo del equipo de cuidado del paciente que tiene perfil completo en
+   **Profesionales**; si no hay ninguno, es el usuario conectado (ajuste «Autor por defecto en
+   Publicar IPS»). Los usuarios marcados con `*` no tienen perfil en **Profesionales**.
 
 ![Buscar y seleccionar el paciente](img/10-ips/01-buscar-paciente.png)
 
@@ -2089,6 +2092,7 @@ Los que no se muestran en Configuración siguen la guía (sección 5.12):
 | Códigos ATC | Medicamento sin código ATC | Bloquear la publicación |
 | Códigos ATC | Sistema de códigos ATC | `http://www.whocc.no/atc` |
 | Identidad del profesional | Autor de la Composition | Profesional y organización |
+| Identidad del profesional | Autor por defecto en Publicar IPS | Profesional del equipo de cuidado con perfil completo; si no hay, el usuario conectado |
 | Identidad del profesional | Sistema por tipo de identificación (CED, PAS, EX) | Ver capítulo 5 |
 | Institución | Nombre, sistema y valor del identificador, tipo de la organización | Ver capítulo 5 |
 | Institución | Sistema del identificador de documento | `https://digital.msp.gob.do/fhir/sid/documento` |

@@ -27,7 +27,7 @@ const VISIBLE = [
     'connection' => ['base_url', 'client_id', 'client_secret', 'connect_timeout', 'read_timeout'],
     'institution' => ['country_label', 'org_identifier_value', 'source_id_value'],
     'patient' => ['patient_identifier_type'],
-    'practitioner' => ['practitioner_system_ced', 'practitioner_system_pas', 'practitioner_system_ex', 'practitioner_default_specialty'],
+    'practitioner' => ['practitioner_system_ced', 'practitioner_system_pas', 'practitioner_system_ex', 'practitioner_default_specialty', 'ips_default_author'],
     'ips' => ['composition_profile', 'profile_base_url', 'ips_section_immunizations', 'ips_section_results', 'ips_section_vital_signs',
         'ips_optional_profile_base', 'medications_source', 'pdf_attach_allowed', 'republish_mode'],
     'receiving' => ['received_document_types'],

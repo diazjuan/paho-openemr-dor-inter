@@ -38,7 +38,7 @@ final class IpsPage
      * @param Page        $page       Current page.
      * @param int         $pid        Selected patient, 0 for none.
      * @param string      $query      Patient search text.
-     * @param int         $authorId   users.id of the author; 0 uses the logged-in user.
+     * @param int         $authorId   users.id of the author; 0 uses IpsDefaultAuthor (setting ips_default_author).
      * @param bool        $validate   Run Validar (local rules and remote $validate).
      * @param string|null $notice     NOTICES key after a redirect.
      * @param string|null $error      English error of a failed POST.
@@ -51,7 +51,12 @@ final class IpsPage
         $services = $page->services();
         $options = IpsOptions::fromSettings($services->settings());
         $practitioners = new PractitionerProfileService($services->settings());
-        $authorId = $authorId > 0 ? $authorId : $page->userId();
+        $authorId = $authorId > 0 ? $authorId : IpsDefaultAuthor::resolve(
+            trim((string)$services->settings()->get('ips_default_author')),
+            $pid,
+            $page->userId(),
+            $practitioners
+        );
         $vars = [
             'pid' => $pid, 'query' => $query, 'author_id' => $authorId,
             'authors' => $practitioners->listAuthors(),

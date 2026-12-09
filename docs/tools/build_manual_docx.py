@@ -50,7 +50,7 @@ COVER = {
     "meta": [
         "Programa de Cooperación Técnica en Telesalud | OPS/OMS",
         "Guía FHIR de República Dominicana 0.2.2 | OpenEMR 8.3.0",
-        "Versión del módulo 0.1.7 | Diciembre de 2026",
+        "Versión del módulo 0.1.8 | Diciembre de 2026",
     ],
     "header": "PAIO Interoperabilidad DOR | Manual de usuario e instalación",
     "footer": "OPS/OMS | PAIO | Diciembre de 2026",

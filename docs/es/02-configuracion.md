@@ -160,6 +160,7 @@ La cédula se guarda en el campo `ss`, mostrado como **Identificación nacional*
 | Sistema del identificador para pasaporte (PAS) | Igual, para pasaporte. | `https://digital.msp.gob.do/fhir/sid/pasaporte` | La guía no lo define; el valor sigue su nomenclatura. Cámbielo cuando los organizadores publiquen el oficial. |
 | Sistema del identificador para exequátur (EX) | Igual, para exequátur. | `https://digital.msp.gob.do/fhir/sid/exequatur` | Igual que el anterior. |
 | Especialidad por defecto | Especialidad que se envía cuando un profesional no tiene una en Profesionales. Opciones de VSEspecialidadDO: MG, MI, PED, GINOBS, CARD, ENF, FARM. | Medicina general (MG) | Si la mayoría de los profesionales del establecimiento tiene otra especialidad. |
+| Autor por defecto en Publicar IPS | Autor que aparece elegido al abrir Publicar IPS. El usuario puede elegir otro en la lista. | Profesional del equipo de cuidado del paciente con perfil completo; si no hay, el usuario conectado | Si el autor debe ser siempre quien inició la sesión: elija «Usuario conectado». |
 
 El autor de la Composition no se muestra: por defecto son el profesional y la organización.
 

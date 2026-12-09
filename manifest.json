@@ -1,6 +1,6 @@
 {
     "name": "PAIO Interoperabilidad DOR",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "description": "Connects PAIO (OpenEMR) to the Dominican Republic national interoperability platform (OpenHIM, MPI, IPS and LAB repositories). Changes no core file and no core table schema.",
     "author": "PAIO Medical Systems",
     "license": "GPL-3.0",

@@ -21,7 +21,7 @@ porque todos sus ajustes siguen la guía.
 | Conexión | URL base, client_id, client_secret, Tiempo máximo de conexión, Tiempo máximo de respuesta, botón **Probar conexión** |
 | Institución | Nombre del país, Valor del identificador de la organización, Valor del emisor (sourceId) |
 | Paciente | Tipo de identificador del paciente |
-| Identidad del profesional | Sistemas del identificador para CED, PAS y EX, Especialidad por defecto, botón **Abrir Profesionales** |
+| Identidad del profesional | Sistemas del identificador para CED, PAS y EX, Especialidad por defecto, Autor por defecto en Publicar IPS, botón **Abrir Profesionales** |
 | IPS (resumen del paciente) | Perfil de la Composition, Base canónica de los perfiles, las tres casillas «Incluir la sección ...», Base de perfiles IPS de las secciones opcionales, Origen de los medicamentos, Permitir adjuntar PDF a la IPS, Comportamiento al republicar |
 | Recepción | Tipos de documento listados |
 
