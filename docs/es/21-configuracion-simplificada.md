@@ -25,8 +25,8 @@ porque todos sus ajustes siguen la guía.
 | IPS (resumen del paciente) | Perfil de la Composition, Base canónica de los perfiles, las tres casillas «Incluir la sección ...», Base de perfiles IPS de las secciones opcionales, Origen de los medicamentos, Permitir adjuntar PDF a la IPS, Comportamiento al republicar |
 | Recepción | Tipos de documento listados |
 
-Se acortaron las ayudas: la URL base dice solo «Punto de entrada OpenHIM de la plataforma de
-prueba.» y el valor del identificador de la organización «Código de este establecimiento.». Los
+Se acortaron las ayudas: la URL base dice solo «Proxy Gazelle de la plataforma nacional, la misma
+para todos los hospitales.» y el valor del identificador de la organización «Código de este establecimiento.». Los
 sistemas de identificador del profesional y la mayoría de los ajustes del grupo IPS ya no llevan
 texto de ayuda; la especialidad por defecto conserva el suyo.
 

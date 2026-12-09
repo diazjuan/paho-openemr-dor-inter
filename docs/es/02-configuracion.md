@@ -74,7 +74,7 @@ Con valores válidos aparece «Configuración guardada.» y la página muestra l
 
 | Ajuste | Significado | Por defecto | Cuándo cambiarlo |
 | --- | --- | --- | --- |
-| URL base | Punto de entrada OpenHIM de la plataforma de prueba. Sin barra final. | `https://169.58.127.30:5000` | Cuando los organizadores asignen la URL del proxy Gazelle o la de producción. |
+| URL base | Proxy Gazelle de la plataforma nacional, delante de OpenHIM. Es la misma para todos los hospitales. Sin barra final. | `https://gazelle.racsel.org:11001` | Solo si los organizadores cambian el proxy. |
 | client_id | Identificador del establecimiento en la plataforma. | vacío | Al instalar: lo entregan los organizadores. |
 | client_secret | Clave del establecimiento. Se guarda cifrada y nunca se muestra. | vacío | Al instalar o cuando los organizadores la renueven. |
 | Tiempo máximo de conexión (segundos) | Espera máxima para abrir la conexión. Rango 1 a 120. | 10 | Si la red del establecimiento es lenta. |

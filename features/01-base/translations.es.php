@@ -24,7 +24,7 @@ return [
     'Audit retention (days)' => 'Conservación de la auditoría (días)',
     'Audit rows older than this are deleted. 0 keeps every row.' => 'Se borran los registros de auditoría más antiguos que este plazo. 0 conserva todos.',
     'Base URL' => 'URL base',
-    'OpenHIM entry point of the test platform. Change it to the Gazelle proxy URL when it is assigned. No trailing slash.' => 'Punto de entrada OpenHIM de la plataforma de prueba. Cámbiela por la URL del proxy Gazelle cuando se asigne. Sin barra final.',
+    'Gazelle proxy of the national platform, in front of OpenHIM. The same for every hospital. No trailing slash.' => 'Proxy Gazelle de la plataforma nacional, delante de OpenHIM. Es la misma para todos los hospitales. Sin barra final.',
     'Token path' => 'Ruta del token',
     'MPI FHIR path' => 'Ruta FHIR del MPI',
     'Publish path (ITI-65)' => 'Ruta de publicación (ITI-65)',

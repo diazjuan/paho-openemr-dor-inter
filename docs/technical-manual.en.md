@@ -68,7 +68,7 @@ Ground rules that shape the code:
      pages (public/*.php + Twig)  ->  services (src/)  ->  DorHttpClient (only HTTP client)
                                                             |  base_url setting
                                                             v
-   Gazelle proxy (production, later)  ..or..  OpenHIM directly (now, https://169.58.127.30:5000)
+   Gazelle proxy (https://gazelle.racsel.org:11001, all hospitals)  ->  OpenHIM (https://169.58.127.30:5000)
                                                             |
        OpenHIM routes by path:  /auth/token   token (JWT, 900 s)
                                 /fhir/...     MPI (HAPI FHIR MDM)
@@ -82,7 +82,7 @@ Central services of the platform (context.md section 3):
 | Service | Role | How PAIO reaches it |
 | --- | --- | --- |
 | OpenHIM | Interoperability bus, entry point of every call, issues the JWT | `base_url` plus each path setting |
-| Gazelle proxy | Production entry point in front of OpenHIM, not yet assigned | Change `base_url` only; no code change |
+| Gazelle proxy | Entry point in front of OpenHIM, the same for all hospitals (https://gazelle.racsel.org:11001, assigned 2026-12-09) | `base_url`; no code change |
 | MPI (HAPI FHIR MDM) | Patient identification, `$match` routed to `$mdm-match` | `{base_url}{fhir_path}/Patient`, `/$match` |
 | Document mediator | Validates, classifies and routes ITI-65 transactions; serves ITI-68 | `{publish_path}`, `{retrieve_path}` |
 | Index registry | Stores DocumentReference (document metadata), answers ITI-67 | `{search_path}` |
@@ -1023,7 +1023,7 @@ names the decision or source that sets the default. Read with `SettingsService::
 
 | Key | Meaning | Default | Allowed | Decision |
 | --- | --- | --- | --- | --- |
-| `base_url` | Platform entry point (OpenHIM now, Gazelle later) | `https://169.58.127.30:5000` | http(s) URL | Postman collection, D14 |
+| `base_url` | Platform entry point (Gazelle proxy in front of OpenHIM) | `https://gazelle.racsel.org:11001` | http(s) URL | Postman collection, D14 |
 | `token_path` | Token path | `/auth/token` | path | Postman collection |
 | `fhir_path` | MPI FHIR path | `/fhir` | path | Postman collection |
 | `publish_path` | ITI-65 path | `/transaction` | path | Postman collection |

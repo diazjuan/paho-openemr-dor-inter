@@ -51,7 +51,7 @@ function validInput(): array
 // Defaults (spec "Configuration Catalogue": Connection and General).
 [$settings] = service();
 $expected = [
-    'base_url' => 'https://169.58.127.30:5000', 'token_path' => '/auth/token', 'fhir_path' => '/fhir',
+    'base_url' => 'https://gazelle.racsel.org:11001', 'token_path' => '/auth/token', 'fhir_path' => '/fhir',
     'publish_path' => '/transaction', 'search_path' => '/DocumentReference', 'retrieve_path' => '/documents/{id}',
     'client_id' => '', 'client_secret' => '', 'verify_tls' => false, 'connect_timeout' => 10, 'read_timeout' => 30,
     'menu_label' => 'PAIO Interoperabilidad DOR', 'audit_retention_days' => 365,

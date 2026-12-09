@@ -31,8 +31,8 @@ return [
             'help' => 'Audit rows older than this are deleted. 0 keeps every row.'],
 
         ['key' => 'base_url', 'group' => 'connection', 'order' => 10, 'type' => 'url', 'required' => true,
-            'label' => 'Base URL', 'default' => 'https://169.58.127.30:5000',
-            'help' => 'OpenHIM entry point of the test platform. Change it to the Gazelle proxy URL when it is assigned. No trailing slash.'],
+            'label' => 'Base URL', 'default' => 'https://gazelle.racsel.org:11001',
+            'help' => 'Gazelle proxy of the national platform, in front of OpenHIM. The same for every hospital. No trailing slash.'],
         ['key' => 'token_path', 'group' => 'connection', 'order' => 20, 'type' => 'path', 'required' => true,
             'label' => 'Token path', 'default' => '/auth/token'],
         ['key' => 'fhir_path', 'group' => 'connection', 'order' => 30, 'type' => 'path', 'required' => true,

@@ -44,7 +44,7 @@ return [
         'mpi_min_fields', 'mpi_match_button', 'mpi_documents_column',
     ],
     'help' => [
-        'base_url' => 'OpenHIM entry point of the test platform.',
+        'base_url' => 'Gazelle proxy of the national platform, the same for every hospital.',
         'org_identifier_value' => 'Code of this facility.',
         'source_id_value' => '',
         'practitioner_system_ced' => '',

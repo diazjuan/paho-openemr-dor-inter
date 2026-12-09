@@ -17,7 +17,7 @@ la Configuración del módulo (base de datos de esa instancia).
 | Dato | Dónde se indica | hospital1 | hospital2 | hospital3 |
 | --- | --- | --- | --- | --- |
 | URL de OpenEMR | servidor web de la instancia | `hospital1.telehealth-paho.org` | `hospital2.telehealth-paho.org` | `hospital3.telehealth-paho.org` |
-| URL base de la plataforma | Configuración > Conexión > URL base | la que indiquen los organizadores (prueba: `https://169.58.127.30:5000`) | igual | igual |
+| URL base de la plataforma | Configuración > Conexión > URL base | proxy Gazelle `https://gazelle.racsel.org:11001` | igual | igual |
 | `client_id` y `client_secret` | Configuración > Conexión | los del hospital1 | los del hospital2 | los del hospital3 |
 | Valor del identificador de la organización | Configuración > Institución | código del hospital1 | código del hospital2 | código del hospital3 |
 | Valor del emisor (sourceId) | Configuración > Institución | código del hospital1 | código del hospital2 | código del hospital3 |

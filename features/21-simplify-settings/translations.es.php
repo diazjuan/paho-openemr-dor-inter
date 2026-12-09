@@ -13,7 +13,7 @@
 
 return [
     // Shortened help texts of the Configuración page.
-    'OpenHIM entry point of the test platform.' => 'Punto de entrada OpenHIM de la plataforma de prueba.',
+    'Gazelle proxy of the national platform, the same for every hospital.' => 'Proxy Gazelle de la plataforma nacional, la misma para todos los hospitales.',
     'Code of this facility.' => 'Código de este establecimiento.',
 
     // Configuración: a hidden setting whose stored value fails validation.

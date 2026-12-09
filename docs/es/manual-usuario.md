@@ -73,8 +73,8 @@ OpenEMR 8.3.0 (PAIO)
   módulo paho-openemr-dor-inter
     páginas del módulo  ->  servicios  ->  cliente HTTP único
                                               |
-                  ajuste «URL base»: OpenHIM de prueba (https://169.58.127.30:5000),
-                                     más adelante el proxy Gazelle
+                  ajuste «URL base»: proxy Gazelle (https://gazelle.racsel.org:11001),
+                                     delante de OpenHIM
                                               v
   OpenHIM -> /auth/token (token), /fhir (MPI), /transaction (ITI-65),
              /DocumentReference (ITI-67), /documents/{id} (ITI-68)
@@ -175,8 +175,8 @@ Las tablas no se borran al desactivar, anular el registro o reinstalar el módul
   `client_secret`. Las entregan los organizadores; cada establecimiento tiene las suyas.
 - Códigos del establecimiento entregados por los organizadores: valor del identificador de la
   organización y valor del emisor (sourceId).
-- Acceso de red desde el servidor de OpenEMR hasta la URL base de la plataforma (en la prueba,
-  `https://169.58.127.30:5000`).
+- Acceso de red desde el servidor de OpenEMR hasta la URL base de la plataforma (proxy Gazelle,
+  `https://gazelle.racsel.org:11001`).
 - `git` en el servidor, o una copia de la carpeta del módulo.
 - Para publicar: cada profesional que firma documentos debe tener nombre y apellido en su usuario
   de OpenEMR y su identificador en **Profesionales** (capítulo 6).
@@ -200,7 +200,7 @@ la Configuración del módulo (base de datos de esa instancia).
 | Dato | Dónde se indica | hospital1 | hospital2 | hospital3 |
 | --- | --- | --- | --- | --- |
 | URL de OpenEMR | servidor web de la instancia | `hospital1.telehealth-paho.org` | `hospital2.telehealth-paho.org` | `hospital3.telehealth-paho.org` |
-| URL base de la plataforma | Configuración > Conexión > URL base | la que indiquen los organizadores (prueba: `https://169.58.127.30:5000`) | igual | igual |
+| URL base de la plataforma | Configuración > Conexión > URL base | proxy Gazelle `https://gazelle.racsel.org:11001` | igual | igual |
 | `client_id` y `client_secret` | Configuración > Conexión | los del hospital1 | los del hospital2 | los del hospital3 |
 | Valor del identificador de la organización | Configuración > Institución | código del hospital1 | código del hospital2 | código del hospital3 |
 | Valor del emisor (sourceId) | Configuración > Institución | código del hospital1 | código del hospital2 | código del hospital3 |
@@ -504,7 +504,7 @@ Con valores válidos aparece «Configuración guardada.» y la página muestra l
 
 | Ajuste | Significado | Por defecto | Cuándo cambiarlo |
 | --- | --- | --- | --- |
-| URL base | Punto de entrada OpenHIM de la plataforma de prueba. Sin barra final. | `https://169.58.127.30:5000` | Cuando los organizadores asignen la URL del proxy Gazelle o la de producción. |
+| URL base | Proxy Gazelle de la plataforma nacional, delante de OpenHIM. Es la misma para todos los hospitales. Sin barra final. | `https://gazelle.racsel.org:11001` | Solo si los organizadores cambian el proxy. |
 | client_id | Identificador del establecimiento en la plataforma. | vacío | Al instalar: lo entregan los organizadores. |
 | client_secret | Clave del establecimiento. Se guarda cifrada y nunca se muestra. | vacío | Al instalar o cuando los organizadores la renueven. |
 | Tiempo máximo de conexión (segundos) | Espera máxima para abrir la conexión. Rango 1 a 120. | 10 | Si la red del establecimiento es lenta. |

@@ -111,7 +111,7 @@ foreach (VISIBLE as $groupId => $keys) {
 }
 
 // Help texts.
-check($catalogue->definition('base_url')['help'] === 'OpenHIM entry point of the test platform.', 'URL base help trimmed');
+check($catalogue->definition('base_url')['help'] === 'Gazelle proxy of the national platform, the same for every hospital.', 'URL base help trimmed');
 check($catalogue->definition('org_identifier_value')['help'] === 'Code of this facility.', 'organization code help trimmed');
 foreach (['practitioner_system_ced', 'practitioner_system_pas', 'practitioner_system_ex', 'composition_profile', 'profile_base_url',
     'ips_section_immunizations', 'ips_section_results', 'ips_section_vital_signs', 'ips_optional_profile_base',

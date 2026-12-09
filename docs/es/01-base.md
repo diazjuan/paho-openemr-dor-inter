@@ -6,8 +6,8 @@
 - Usuario con permiso de administrador (`admin/super`) para instalar y configurar.
 - Credenciales de la plataforma nacional para este establecimiento: `client_id` y
   `client_secret`. Las entregan los organizadores; cada establecimiento tiene las suyas.
-- Acceso de red desde el servidor de OpenEMR hasta la URL de la plataforma (en la prueba,
-  `https://169.58.127.30:5000`).
+- Acceso de red desde el servidor de OpenEMR hasta la URL de la plataforma (proxy Gazelle,
+  `https://gazelle.racsel.org:11001`).
 
 ## 1.2 Instalación
 
@@ -76,7 +76,7 @@ valor por defecto. Pulse **Guardar** al final de la página para guardar todos l
 
 | Ajuste | Significado | Por defecto |
 | --- | --- | --- |
-| URL base | Punto de entrada a la plataforma. Hoy OpenHIM; en producción, la URL del proxy Gazelle. Sin barra final. | `https://169.58.127.30:5000` |
+| URL base | Punto de entrada a la plataforma: el proxy Gazelle, delante de OpenHIM. Sin barra final. | `https://gazelle.racsel.org:11001` |
 | Ruta del token | Ruta para pedir el token de acceso. | `/auth/token` |
 | Ruta FHIR del MPI | Ruta del servidor FHIR del MPI. | `/fhir` |
 | Ruta de publicación (ITI-65) | Ruta para publicar documentos. | `/transaction` |

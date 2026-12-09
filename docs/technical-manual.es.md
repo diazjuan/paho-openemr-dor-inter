@@ -69,7 +69,7 @@ Reglas de base que dan forma al código:
      páginas (public/*.php + Twig)  ->  servicios (src/)  ->  DorHttpClient (único cliente HTTP)
                                                               |  ajuste base_url
                                                               v
-   proxy Gazelle (producción, más adelante)  ..o..  OpenHIM directo (ahora, https://169.58.127.30:5000)
+   proxy Gazelle (https://gazelle.racsel.org:11001, todos los hospitales)  ->  OpenHIM (https://169.58.127.30:5000)
                                                               |
        OpenHIM enruta por ruta:  /auth/token        token (JWT, 900 s)
                                  /fhir/...          MPI (HAPI FHIR MDM)
@@ -83,7 +83,7 @@ Servicios centrales de la plataforma (context.md, sección 3):
 | Servicio | Función | Cómo llega PAIO |
 | --- | --- | --- |
 | OpenHIM | Bus de interoperabilidad, punto de entrada de toda llamada, emite el JWT | `base_url` más cada ajuste de ruta |
-| Proxy Gazelle | Punto de entrada de producción delante de OpenHIM, aún no asignado | Cambiar solo `base_url`; sin cambio de código |
+| Proxy Gazelle | Punto de entrada delante de OpenHIM, el mismo para todos los hospitales (https://gazelle.racsel.org:11001, asignado el 2026-12-09) | `base_url`; sin cambio de código |
 | MPI (HAPI FHIR MDM) | Identificación de pacientes; `$match` se enruta a `$mdm-match` | `{base_url}{fhir_path}/Patient`, `/$match` |
 | Mediador de documentos | Valida, clasifica y enruta las transacciones ITI-65; atiende ITI-68 | `{publish_path}`, `{retrieve_path}` |
 | Registro índice | Guarda DocumentReference (metadatos del documento), responde ITI-67 | `{search_path}` |
@@ -1051,7 +1051,7 @@ Se leen con `SettingsService::get()`, nunca desde `$GLOBALS`.
 
 | Clave | Significado | Por defecto | Valores | Decisión |
 | --- | --- | --- | --- | --- |
-| `base_url` | Punto de entrada de la plataforma (OpenHIM ahora, Gazelle después) | `https://169.58.127.30:5000` | URL http(s) | colección Postman, D14 |
+| `base_url` | Punto de entrada de la plataforma (proxy Gazelle delante de OpenHIM) | `https://gazelle.racsel.org:11001` | URL http(s) | colección Postman, D14 |
 | `token_path` | Ruta del token | `/auth/token` | ruta | colección Postman |
 | `fhir_path` | Ruta FHIR del MPI | `/fhir` | ruta | colección Postman |
 | `publish_path` | Ruta de ITI-65 | `/transaction` | ruta | colección Postman |
