@@ -36,7 +36,10 @@ final class OptionalChartReader
     private const VITALS_SQL = 'SELECT v.id, v.date, v.bps, v.bpd, v.weight, v.height, v.temperature, v.pulse, v.respiration,'
         . ' v.oxygen_saturation, v.BMI, v.head_circ FROM form_vitals v'
         . " JOIN forms f ON f.form_id = v.id AND f.formdir = 'vitals' AND f.deleted = 0 AND f.pid = v.pid"
-        . ' WHERE v.pid = ? AND v.activity = 1 ORDER BY v.date DESC, v.id DESC LIMIT ';
+        . ' WHERE v.pid = ? AND v.activity = 1'
+        // Vitals imported from a received document (issue 23) are another facility's data: never sent again.
+        . " AND NOT EXISTS (SELECT 1 FROM paio_dor_import_item i WHERE i.list_type = 'vitals' AND i.list_id = v.id AND i.pid = v.pid)"
+        . ' ORDER BY v.date DESC, v.id DESC LIMIT ';
 
     /**
      * @param int              $pid      patient_data.pid.

@@ -111,6 +111,7 @@ Grupo **Recepción** de Configuración:
 | --- | --- | --- |
 | Permitir importar elementos de la IPS | Activado | Muestra el botón **Importar elementos** y permite la pantalla. Apagada, el botón no aparece y la pantalla responde con el aviso de opción desactivada. |
 | Regla para elementos que ya están en la historia | Mismo código; mismo texto cuando el elemento o la entrada de la historia no tiene código | Decide la marca **Ya existe**. |
+| Importar signos vitales de un IPS recibido | Desactivado | Agrega los signos vitales del documento a la pantalla de revisión (ver 15.7). |
 
 Valores de la regla:
 
@@ -127,3 +128,49 @@ El texto se compara sin mayúsculas, tildes ni signos («Penicilina / Amoxicilin
 problemas, alergia con alergias, medicamento con medicamentos de la lista de medicamentos).
 
 ![Configuración, grupo Recepción](img/15-import-ips/06-configuracion-recepcion.png)
+
+## 15.7 Signos vitales
+
+Los signos vitales son una sección opcional del IPS en la guía nacional (CompositionDONPS,
+sección 8716-3, 0 o 1). Por eso su importación está **apagada por defecto**. Con la opción
+**Importar signos vitales de un IPS recibido** activada (Configuración > Recepción), la pantalla
+de revisión agrega el grupo «Signos vitales» cuando el documento los trae. Si el documento no trae
+signos vitales no pasa nada: no hay aviso ni error.
+
+Qué se lee:
+
+| Signo vital | Código LOINC | Unidades aceptadas |
+| --- | --- | --- |
+| Presión arterial (panel con sistólica 8480-6 y diastólica 8462-4) | 85354-9 | mm[Hg] |
+| Frecuencia cardiaca | 8867-4 | /min |
+| Frecuencia respiratoria | 9279-1 | /min |
+| Temperatura corporal | 8310-5 | Cel, [degF] |
+| Saturación de oxígeno | 2708-6, 59408-5 | % |
+| Peso corporal | 29463-7 | kg, g, [lb_av] |
+| Talla | 8302-2 | cm, m, [in_i] |
+| Índice de masa corporal | 39156-5 | kg/m2 |
+| Perímetro cefálico | 9843-4 | cm, [in_i] |
+
+Se toman las Observation de la sección de signos vitales y, fuera de ella, las que tienen la
+categoría `vital-signs`. Los valores se convierten a las unidades en que OpenEMR guarda los signos
+vitales (libras, pulgadas, grados Fahrenheit); la pantalla de OpenEMR los muestra según su ajuste
+de unidades.
+
+Un signo vital que no se puede leer aparece en la lista con la marca **No se puede importar** y su
+motivo («código de signo vital no admitido», «unidad no admitida», «sin valor numérico», «sin
+fecha de medición»). Su casilla queda bloqueada y no impide importar los demás.
+
+Al confirmar:
+
+- Se crea una atención por cada documento recibido, con el motivo «Recibido por la red nacional:
+  IPS de {organización}, fecha del documento {fecha}.», la fecha de la primera medición y el
+  usuario que importa. Si más tarde se importan otros signos vitales del mismo documento, se usa
+  la misma atención.
+- Dentro de esa atención se crea un formulario de signos vitales por cada hora de medición, con
+  la misma nota.
+- Cada signo vital queda en `paio_dor_import_item`, así que no se importa dos veces (**Ya
+  importado**).
+
+Los signos vitales importados son datos de otro establecimiento: **nunca se vuelven a enviar** en
+el IPS que publica este establecimiento. La sección de signos vitales de Publicar IPS solo usa los
+signos vitales registrados aquí.

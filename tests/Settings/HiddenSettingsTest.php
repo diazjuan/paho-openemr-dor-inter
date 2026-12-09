@@ -32,7 +32,7 @@ const VISIBLE = [
     'practitioner' => ['practitioner_system_ced', 'practitioner_system_pas', 'practitioner_system_ex', 'practitioner_default_specialty', 'ips_default_author'],
     'ips' => ['composition_profile', 'profile_base_url', 'ips_section_immunizations', 'ips_section_results', 'ips_section_vital_signs',
         'ips_optional_profile_base', 'medications_source', 'pdf_attach_allowed', 'republish_mode'],
-    'receiving' => ['received_document_types'],
+    'receiving' => ['received_document_types', 'ips_import_vitals'],
 ];
 
 /**
@@ -54,6 +54,7 @@ const HIDDEN_STORED = [
     'status_filter' => 'all', 'documents_org_lookup_max' => '3', 'documents_category' => 'Otra', 'received_summary_format' => 'text',
     'documents_notice_on_open' => '0', 'ips_item_import' => '0', 'ips_import_match' => 'code_only', 'demographics_compare' => '0',
     'mpi_min_fields' => '5', 'mpi_match_button' => '0', 'mpi_documents_column' => '0',
+    'ips_import_vitals_category' => 'new_patient', 'ips_import_vitals_class' => 'VR',
 ];
 
 /**

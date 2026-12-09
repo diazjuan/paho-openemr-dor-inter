@@ -23,7 +23,7 @@ porque todos sus ajustes siguen la guía.
 | Paciente | Tipo de identificador del paciente |
 | Identidad del profesional | Sistemas del identificador para CED, PAS y EX, Especialidad por defecto, Autor por defecto en Publicar IPS, botón **Abrir Profesionales** |
 | IPS (resumen del paciente) | Perfil de la Composition, Base canónica de los perfiles, las tres casillas «Incluir la sección ...», Base de perfiles IPS de las secciones opcionales, Origen de los medicamentos, Permitir adjuntar PDF a la IPS, Comportamiento al republicar |
-| Recepción | Tipos de documento listados |
+| Recepción | Tipos de documento listados, Importar signos vitales de un IPS recibido (issue 23) |
 
 Se acortaron las ayudas: la URL base dice solo «Proxy Gazelle de la plataforma nacional, la misma
 para todos los hospitales.» y el valor del identificador de la organización «Código de este establecimiento.». Los

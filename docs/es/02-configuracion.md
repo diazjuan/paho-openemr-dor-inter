@@ -195,12 +195,14 @@ del DocumentReference (activado) y publicaciones mostradas en el historial (20).
 | Ajuste | Significado | Por defecto | Cuándo cambiarlo |
 | --- | --- | --- | --- |
 | Tipos de documento listados | Tipos que se muestran en Documentos en la red: IPS (LOINC 60591-5), LAB (11502-2), ECR (68991-9), ONCO (115562-1). | IPS y LAB | Cuando el establecimiento participe en los tracks de notificación (ECR) u oncología (ONCO). |
+| Importar signos vitales de un IPS recibido | Agrega los signos vitales de un IPS recibido a Importar elementos. Se guardan en una atención por cada documento recibido y nunca se vuelven a enviar en el IPS de este establecimiento. | Desactivado | Cuando se quiera traer a la historia los signos vitales que envían otros establecimientos (sección opcional de la guía). |
 
 No se muestran y siguen la guía: filtro de estado (solo vigentes), documentos leídos para conocer
 la organización emisora (20), categoría de Documentos de OpenEMR («Red Nacional»), formato del
 resumen generado (PDF), aviso de documentos nuevos al Abrir (activado), importar elementos de la
 IPS (permitido), regla para elementos que ya están en la historia (mismo código; mismo texto
-cuando falta el código) y comparar datos demográficos al Abrir (activado).
+cuando falta el código), comparar datos demográficos al Abrir (activado) y la categoría
+(Consulta) y clase (AMB) de la atención que guarda los signos vitales recibidos.
 
 Los grupos **Códigos ATC** y **Búsqueda en el MPI** no se muestran: todos sus ajustes siguen la
 guía (tipo de código ATC activado, bloquear la publicación de un medicamento sin código ATC,

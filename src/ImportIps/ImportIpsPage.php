@@ -169,27 +169,31 @@ final class ImportIpsPage
     private static function service(Page $page): IpsImportService
     {
         $settings = $page->services()->settings();
+        $vitals = (bool)$settings->get('ips_import_vitals');
         return new IpsImportService(
             new ChartIssueStore(),
             new ImportItemRepository(),
-            new IpsItemExtractor(self::codeTypes((string)$settings->get('atc_system'))),
-            new ChartEquivalence((string)$settings->get('ips_import_match'))
+            new IpsItemExtractor(self::codeTypes((string)$settings->get('atc_system')), $vitals),
+            new ChartEquivalence((string)$settings->get('ips_import_match')),
+            $vitals ? new ChartVitalsStore((string)$settings->get('ips_import_vitals_category'), (string)$settings->get('ips_import_vitals_class')) : null
         );
     }
 
     /** Audit one confirm and shape the result banner. */
     private static function audit(Page $page, int $pid, string $documentId, array $result): array
     {
-        $byType = ['medical_problem' => 0, 'allergy' => 0, 'medication' => 0];
+        $byType = ['medical_problem' => 0, 'allergy' => 0, 'medication' => 0, VitalSignsMap::LIST_TYPE => 0];
         foreach ($result['created'] as $created) {
             $byType[$created['list_type']]++;
         }
-        $message = sprintf('%d item(s) imported (problems %d, allergies %d, medications %d); %d already imported; %d failed',
-            count($result['created']), $byType['medical_problem'], $byType['allergy'], $byType['medication'], count($result['skipped']), count($result['failed']));
+        $message = sprintf('%d item(s) imported (problems %d, allergies %d, medications %d, vital signs %d); %d already imported; %d failed',
+            count($result['created']), $byType['medical_problem'], $byType['allergy'], $byType['medication'], $byType[VitalSignsMap::LIST_TYPE],
+            count($result['skipped']), count($result['failed']));
         $outcome = $result['failed'] === [] ? AuditService::OUTCOME_OK : AuditService::OUTCOME_ERROR;
         AuditService::record(self::AUDIT_ACTION, $outcome, $page->userId(), $pid, $documentId, $message);
         return ['created' => count($result['created']), 'skipped' => count($result['skipped']), 'failed' => count($result['failed']),
-            'problems' => $byType['medical_problem'], 'allergies' => $byType['allergy'], 'medications' => $byType['medication']];
+            'problems' => $byType['medical_problem'], 'allergies' => $byType['allergy'], 'medications' => $byType['medication'],
+            'vitals' => $byType[VitalSignsMap::LIST_TYPE]];
     }
 
     private static function reviewVars(array $vars, array $review, array $patient): array
@@ -215,6 +219,7 @@ final class ImportIpsPage
         return [
             'pid' => $pid, 'document_id' => $documentId, 'patient' => null, 'review' => null, 'result' => null,
             'refusal' => null, 'error' => null, 'organization' => '', 'document_date' => '', 'chart_url' => '',
+            'vitals_on' => (bool)$page->services()->settings()->get('ips_import_vitals'),
             'form_url' => $page->url('import-ips/index.php'),
             'back_url' => $page->url('documents/index.php') . '?pid=' . $pid,
             'view_url' => $page->url('documents/view.php') . '?pid=' . $pid . '&document_id=' . rawurlencode($documentId),

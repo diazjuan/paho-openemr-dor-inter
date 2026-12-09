@@ -993,6 +993,21 @@ Marks: "Ya existe" (an equivalent active row of the same kind is in the chart, r
 `PatientIssuesService::createIssue()` (core save events fire, `lists_touch` updated). Tables:
 `import_item`, `lists` (core), audit.
 
+Vital signs (issue 23, setting `ips_import_vitals`, off by default because the guide's
+`sectionVitalSigns` is 0..1). `IpsItemExtractor` also offers the Observations the vital signs
+section (8716-3) lists, or with category `vital-signs`. `VitalSignsMap` maps LOINC codes to
+`form_vitals` columns (85354-9 panel with 8480-6/8462-4, 8867-4, 9279-1, 8310-5, 2708-6, 59408-5,
+29463-7, 8302-2, 39156-5, 9843-4) and converts UCUM units to the storage units of `form_vitals`
+(lb, in, degF). An unknown code or unit, no numeric value or no date makes the item
+"No se puede importar" (shown, not selectable); it never blocks the others and a document without
+vital signs gives no message. Confirm claims each Observation in `import_item` (`list_type`
+`vitals`, `list_id` = `form_vitals.id`), finds or creates one encounter per document through
+`EncounterService::insertEncounter()` (`external_id` `PAIODOR-RECV`, category and class from the
+hidden settings `ips_import_vitals_category` and `ips_import_vitals_class`), and creates one vitals
+form per measurement time through `VitalsService::save()`. A failure releases the claims of that
+time. `OptionalChartReader` leaves out every `form_vitals` row listed in `import_item`, so received
+vital signs are never published again by this facility.
+
 ### 8.11 Profesionales and Mapeo ATC (`admin/super`)
 
 Profesionales (`public/practitioner/index.php`) edits `practitioner` per authorized active user
@@ -1115,6 +1130,9 @@ names the decision or source that sets the default. Read with `SettingsService::
 | `documents_notice_on_open` | New documents notice on Abrir | on | on/off | D2 |
 | `ips_item_import` | Allow importing IPS items | on | on/off | D5 |
 | `ips_import_match` | Rule for "Ya existe" | code_then_text | code_then_text, code_or_text, code_only | D5 |
+| `ips_import_vitals` | Import vital signs of a received IPS | off | on/off | issue 23 (guide section 0..1) |
+| `ips_import_vitals_category` | Category of the encounter for received vital signs | office_visit | office_visit, established_patient, new_patient, preventive_care_services | issue 23 |
+| `ips_import_vitals_class` | Class of the encounter for received vital signs | AMB | AMB, VR, FLD | issue 23 |
 | `demographics_compare` | Compare demographics on Abrir | on | on/off | D1 |
 
 ### MPI search
@@ -1153,7 +1171,7 @@ catalogue is unchanged apart from `hidden` and the help texts (asserted in
 | Professional identity | `composition_author` |
 | IPS | `ips_vital_signs_entries`, `ips_results_max`, `pdf_attach_default`, `pdf_section_code`, `pdf_section_title`, `pdf_max_files`, `pdf_max_file_kb`, `pdf_max_total_kb`, `local_validation`, `validate_url`, `publish_docref_org`, `publish_history_rows` |
 | ATC codes | `atc_code_type_enabled`, `atc_unmapped_behaviour`, `atc_system` |
-| Receiving | `status_filter`, `documents_org_lookup_max`, `documents_category`, `received_summary_format`, `documents_notice_on_open`, `ips_item_import`, `ips_import_match`, `demographics_compare` |
+| Receiving | `status_filter`, `documents_org_lookup_max`, `documents_category`, `received_summary_format`, `documents_notice_on_open`, `ips_item_import`, `ips_import_match`, `demographics_compare`, `ips_import_vitals_category`, `ips_import_vitals_class` |
 | MPI search | `mpi_min_fields`, `mpi_match_button`, `mpi_documents_column` |
 
 **Where to change a hidden setting.** OpenEMR **Administration > Globals**, section "PAIO

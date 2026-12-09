@@ -16,7 +16,7 @@
     {% if result %}
         <div class="alert alert-success" id="paio-dor-import-result" role="status">
             <strong>{{ "Items imported into the chart"|xlt }}: {{ result.created|text }}</strong>
-            ({{ "Problems"|xlt }} {{ result.problems|text }}, {{ "Allergies"|xlt }} {{ result.allergies|text }}, {{ "Medications"|xlt }} {{ result.medications|text }}).
+            ({{ "Problems"|xlt }} {{ result.problems|text }}, {{ "Allergies"|xlt }} {{ result.allergies|text }}, {{ "Medications"|xlt }} {{ result.medications|text }}{% if result.vitals > 0 %}, {{ "Vital signs"|xlt }} {{ result.vitals|text }}{% endif %}).
             {% if result.skipped > 0 %}{{ "Already imported, not created again"|xlt }}: {{ result.skipped|text }}.{% endif %}
             {% if result.failed > 0 %}<span class="text-danger">{{ "Not created, see the OpenEMR error log"|xlt }}: {{ result.failed|text }}.</span>{% endif %}
             {% if chart_url %}<a class="btn btn-sm btn-success ml-2" id="paio-dor-open-chart" href="{{ chart_url|attr }}">{{ "Open the chart"|xlt }}</a>{% endif %}
@@ -32,11 +32,11 @@
                 <dt>{{ "Issuing organization"|xlt }}</dt><dd>{{ organization ? organization|text : '-' }}</dd>
                 <dt>{{ "Date"|xlt }}</dt><dd>{{ document_date ? document_date|text : '-' }}</dd>
             </dl>
-            <p class="paio-dor-hint mb-0">{{ "Tick the items to bring into the chart and confirm. Items already in the chart are left unticked. Each item is created with a note naming the source organization and the document date."|xlt }}</p>
+            <p class="paio-dor-hint mb-0">{{ "Tick the items to bring into the chart and confirm. Items already in the chart are left unticked. Each item is created with a note naming the source organization and the document date."|xlt }}{% if vitals_on %} {{ "Vital signs go to one encounter per received document."|xlt }}{% endif %}</p>
         </div>
 
         {% if review.groups is empty %}
-            <div class="alert alert-info" id="paio-dor-import-empty">{{ "This IPS has no problems, allergies or medications to import."|xlt }}</div>
+            <div class="alert alert-info" id="paio-dor-import-empty">{{ "This IPS has no items to import."|xlt }}</div>
         {% else %}
             <form method="post" action="{{ form_url|attr }}" id="paio-dor-import-form">
                 <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
@@ -57,7 +57,7 @@
                                         <input type="checkbox" name="items[]" value="{{ item.resource_id|attr }}" aria-label="{{ item.title|attr }}"
                                             {{ item.checked ? 'checked' : '' }} {{ item.selectable ? '' : 'disabled' }}>
                                     </td>
-                                    <td>{% if item.list_type == 'medical_problem' %}{{ "Problem (kind)"|xlt }}{% elseif item.list_type == 'allergy' %}{{ "Allergy (kind)"|xlt }}{% else %}{{ "Medication (kind)"|xlt }}{% endif %}</td>
+                                    <td>{% if item.list_type == 'medical_problem' %}{{ "Problem (kind)"|xlt }}{% elseif item.list_type == 'allergy' %}{{ "Allergy (kind)"|xlt }}{% elseif item.list_type == 'vitals' %}{{ "Vital sign (kind)"|xlt }}{% else %}{{ "Medication (kind)"|xlt }}{% endif %}</td>
                                     <td>{{ item.title|text }}{% if item.details %}<div class="small text-muted">{{ item.details|text }}</div>{% endif %}</td>
                                     <td>
                                         {% if item.code_value %}{{ item.code_value|text }}
@@ -71,6 +71,7 @@
                                         {% if item.imported %}<span class="paio-dor-mark paio-dor-mark-imported">{{ "Already imported"|xlt }}</span>{% endif %}
                                         {% if item.existing_id is not null %}<span class="paio-dor-mark paio-dor-mark-exists">{{ "Already in the chart"|xlt }}</span>{% endif %}
                                         {% if not item.patient_ok %}<span class="paio-dor-mark paio-dor-mark-other">{{ "Other patient"|xlt }}</span>{% endif %}
+                                        {% if item.problem %}<span class="paio-dor-mark paio-dor-mark-other">{{ "Not importable"|xlt }}: {{ item.problem|xlt }}</span>{% endif %}
                                     </td>
                                 </tr>
                             {% endfor %}

@@ -9,6 +9,11 @@
  * it belongs to the PAIO patient. import() creates one lists row per selected
  * item and records it, so the same item is never imported twice.
  *
+ * Vital signs (issue 23) go to one encounter per received document, created
+ * on the first import, with one vitals form per measurement time. A vital
+ * sign the module cannot read (code, unit, value or date) is shown but never
+ * selectable, and never stops the other items.
+ *
  * Both work on a Bundle the caller has just retrieved (ITI-68); posted data
  * only names resource ids, never item content.
  *
@@ -40,9 +45,15 @@ final class IpsImportService
     private ImportItemRepository $imports;
     private IpsItemExtractor $extractor;
     private ChartEquivalence $equivalence;
+    private ?ChartVitalsStore $vitals;
 
-    public function __construct(ChartIssueStore $chart, ImportItemRepository $imports, IpsItemExtractor $extractor, ChartEquivalence $equivalence)
+    /**
+     * @param ChartVitalsStore|null $vitals Store for vital signs; null when the import of vital signs is off.
+     */
+    public function __construct(ChartIssueStore $chart, ImportItemRepository $imports, IpsItemExtractor $extractor, ChartEquivalence $equivalence,
+        ?ChartVitalsStore $vitals = null)
     {
+        $this->vitals = $vitals;
         $this->chart = $chart;
         $this->imports = $imports;
         $this->extractor = $extractor;
@@ -70,10 +81,12 @@ final class IpsImportService
         foreach ($document['groups'] as $g => $group) {
             foreach ($group['items'] as $i => $item) {
                 $item['imported'] = isset($imported[$item['resource_id']]);
-                // An imported item matches the row it created; only "Ya importado" is shown then.
-                $item['existing_id'] = $item['imported'] ? null : $this->equivalence->findEquivalent($item, $existing);
+                // An imported item matches the row it created; only "Ya importado" is shown then. Vital signs
+                // are measurements, not chart entries, so they have no "Ya existe" check.
+                $isVital = $item['list_type'] === VitalSignsMap::LIST_TYPE;
+                $item['existing_id'] = $item['imported'] || $isVital ? null : $this->equivalence->findEquivalent($item, $existing);
                 $item['patient_ok'] = $documentOk && self::belongsTo($item['patient_identifiers'], $patient);
-                $item['selectable'] = !$item['imported'] && $item['patient_ok'];
+                $item['selectable'] = !$item['imported'] && $item['patient_ok'] && $item['problem'] === '';
                 $item['checked'] = $item['selectable'] && $item['existing_id'] === null
                     && !in_array($item['verification'], self::DOUBTFUL_VERIFICATION, true);
                 $counts['total']++;
@@ -120,7 +133,8 @@ final class IpsImportService
         }
         $imported = $this->imports->imported($pid, $documentId);
         $result = ['created' => [], 'skipped' => [], 'failed' => []];
-        foreach ($selected as $id => $item) {
+        $vitals = array_filter($selected, static fn(array $item): bool => $item['list_type'] === VitalSignsMap::LIST_TYPE);
+        foreach (array_diff_key($selected, $vitals) as $id => $item) {
             if (isset($imported[$id])) {
                 $result['skipped'][] = $id;
                 continue;
@@ -134,7 +148,85 @@ final class IpsImportService
                 $result['created'][] = ['resource_id' => $id, 'list_id' => $created, 'list_type' => $item['list_type'], 'title' => $item['title']];
             }
         }
+        return $vitals === [] ? $result : $this->importVitals($pid, $documentId, $vitals, $document, $actor, $imported, $result);
+    }
+
+    /**
+     * Note on the encounter and the vitals form naming the source facility and the document date.
+     *
+     * @param array $document organization and document_date of the IPS.
+     * @return string Translated text.
+     */
+    public static function vitalsNote(array $document): string
+    {
+        $organization = $document['organization'] !== '' ? $document['organization'] : xl('unknown organization');
+        $date = substr((string)$document['document_date'], 0, 10);
+        return sprintf(xl('Received through the national network: IPS of %s, document date %s.'), $organization, $date !== '' ? $date : '-');
+    }
+
+    /**
+     * Selected vital signs, grouped by measurement time: one vitals form per time.
+     *
+     * @return array{created: list<array>, skipped: list<string>, failed: list<string>} $result with the vital signs added.
+     */
+    private function importVitals(int $pid, string $documentId, array $items, array $document, array $actor, array $imported, array $result): array
+    {
+        $byTime = [];
+        foreach ($items as $id => $item) {
+            if (isset($imported[$id])) {
+                $result['skipped'][] = $id;
+            } elseif ($item['problem'] !== '' || $this->vitals === null) {
+                $result['failed'][] = $id;
+            } else {
+                $byTime[$item['effective']][$id] = $item;
+            }
+        }
+        $encounter = null;
+        foreach ($byTime as $time => $group) {
+            [$result, $encounter] = $this->importVitalsAt($pid, $documentId, (string)$time, $group, $document, $actor, $result, $encounter);
+        }
         return $result;
+    }
+
+    /**
+     * Claim the vital signs of one time, then create the encounter (first time only) and the vitals form.
+     * A failure releases the claims of that time, so they can be tried again.
+     *
+     * @return array{0: array, 1: ?int} Updated result and the encounter used.
+     */
+    private function importVitalsAt(int $pid, string $documentId, string $time, array $group, array $document, array $actor, array $result, ?int $encounter): array
+    {
+        $claims = [];
+        $values = [];
+        foreach ($group as $id => $item) {
+            $claim = $this->imports->claim($pid, $documentId, $item, (int)($actor['user_id'] ?? 0));
+            if ($claim <= 0) {
+                $result['skipped'][] = $id;
+                continue;
+            }
+            $claims[$id] = $claim;
+            $values += $item['vitals'];
+        }
+        if ($claims === []) {
+            return [$result, $encounter];
+        }
+        $note = self::vitalsNote($document);
+        try {
+            $encounter = $encounter ?? $this->vitals->encounterFor($pid, $documentId) ?? $this->vitals->createEncounter($pid, $time, $note, $actor);
+            $formId = $this->vitals->createVitals($pid, $encounter, $time, $values, $note, $actor);
+        } catch (\Throwable $e) {
+            error_log('[PAIO DOR] ips_import vitals: ' . $e->getMessage());
+            foreach ($claims as $id => $claim) {
+                $this->imports->release($claim);
+                $result['failed'][] = $id;
+            }
+            return [$result, $encounter];
+        }
+        foreach ($claims as $id => $claim) {
+            $this->imports->complete($claim, $formId, VitalSignsMap::LIST_TYPE);
+            $result['created'][] = ['resource_id' => $id, 'list_id' => $formId, 'list_type' => VitalSignsMap::LIST_TYPE, 'title' => $group[$id]['title']];
+        }
+        return [$result, $encounter];
     }
 
     /**

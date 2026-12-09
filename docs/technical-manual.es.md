@@ -1020,6 +1020,22 @@ luego se crea la fila de `lists` con `PatientIssuesService::createIssue()` (se d
 de guardado del núcleo y se actualiza `lists_touch`). Tablas: `import_item`, `lists` (núcleo),
 auditoría.
 
+Signos vitales (issue 23, ajuste `ips_import_vitals`, apagado por defecto porque la
+`sectionVitalSigns` de la guía es 0..1). `IpsItemExtractor` también ofrece las Observation que
+lista la sección de signos vitales (8716-3) o que tienen la categoría `vital-signs`.
+`VitalSignsMap` relaciona los códigos LOINC con las columnas de `form_vitals` (panel 85354-9 con
+8480-6/8462-4, 8867-4, 9279-1, 8310-5, 2708-6, 59408-5, 29463-7, 8302-2, 39156-5, 9843-4) y convierte
+las unidades UCUM a las unidades en que guarda `form_vitals` (lb, in, degF). Un código o unidad
+desconocidos, la falta de valor numérico o de fecha dejan el elemento como «No se puede importar»
+(se muestra, no se puede marcar); nunca bloquea a los demás y un documento sin signos vitales no
+da ningún aviso. Al confirmar se reserva cada Observation en `import_item` (`list_type` `vitals`,
+`list_id` = `form_vitals.id`), se busca o se crea una atención por documento con
+`EncounterService::insertEncounter()` (`external_id` `PAIODOR-RECV`, categoría y clase de los
+ajustes ocultos `ips_import_vitals_category` e `ips_import_vitals_class`) y se crea un formulario de
+signos vitales por hora de medición con `VitalsService::save()`. Un fallo libera las reservas de
+esa hora. `OptionalChartReader` excluye toda fila de `form_vitals` registrada en `import_item`, así
+que los signos vitales recibidos nunca se vuelven a publicar desde este establecimiento.
+
 ### 8.11 Profesionales y Mapeo ATC (`admin/super`)
 
 Profesionales (`public/practitioner/index.php`) edita `practitioner` por usuario autorizado y
@@ -1143,6 +1159,9 @@ Se leen con `SettingsService::get()`, nunca desde `$GLOBALS`.
 | `documents_notice_on_open` | Aviso de documentos nuevos al Abrir | activado | sí/no | D2 |
 | `ips_item_import` | Permitir importar elementos del IPS | activado | sí/no | D5 |
 | `ips_import_match` | Regla de «Ya existe» | code_then_text | code_then_text, code_or_text, code_only | D5 |
+| `ips_import_vitals` | Importar signos vitales de un IPS recibido | desactivado | sí/no | issue 23 (sección 0..1 en la guía) |
+| `ips_import_vitals_category` | Categoría de la atención para signos vitales recibidos | office_visit | office_visit, established_patient, new_patient, preventive_care_services | issue 23 |
+| `ips_import_vitals_class` | Clase de la atención para signos vitales recibidos | AMB | AMB, VR, FLD | issue 23 |
 | `demographics_compare` | Comparar datos al Abrir | activado | sí/no | D1 |
 
 ### Búsqueda en el MPI
@@ -1182,7 +1201,7 @@ ayudas (comprobado en `tests/Settings/HiddenSettingsTest.php`).
 | Identidad del profesional | `composition_author` |
 | IPS | `ips_vital_signs_entries`, `ips_results_max`, `pdf_attach_default`, `pdf_section_code`, `pdf_section_title`, `pdf_max_files`, `pdf_max_file_kb`, `pdf_max_total_kb`, `local_validation`, `validate_url`, `publish_docref_org`, `publish_history_rows` |
 | Códigos ATC | `atc_code_type_enabled`, `atc_unmapped_behaviour`, `atc_system` |
-| Recepción | `status_filter`, `documents_org_lookup_max`, `documents_category`, `received_summary_format`, `documents_notice_on_open`, `ips_item_import`, `ips_import_match`, `demographics_compare` |
+| Recepción | `status_filter`, `documents_org_lookup_max`, `documents_category`, `received_summary_format`, `documents_notice_on_open`, `ips_item_import`, `ips_import_match`, `demographics_compare`, `ips_import_vitals_category`, `ips_import_vitals_class` |
 | Búsqueda en el MPI | `mpi_min_fields`, `mpi_match_button`, `mpi_documents_column` |
 
 **Dónde se cambia un ajuste oculto.** En OpenEMR, **Administrativo > Globales**, sección «PAIO

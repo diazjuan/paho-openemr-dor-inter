@@ -3,7 +3,9 @@
 /**
  * Reads the importable items of a received IPS (BundleNPSDO): Condition,
  * AllergyIntolerance and MedicationStatement entries, grouped by the
- * Composition section that lists them (spec F3 step 5, D5).
+ * Composition section that lists them (spec F3 step 5, D5). With vital signs
+ * on (issue 23), also the vital sign Observations: those the vital signs
+ * section lists or whose category is vital-signs (VitalSignsMap).
  *
  * Received content is untrusted (spec "Security"): every value is plain text
  * through FhirText, references are resolved inside the Bundle only and no URL
@@ -42,12 +44,16 @@ final class IpsItemExtractor
     /** @var array<string, string> FHIR system URI => OpenEMR code type key. */
     private array $codeTypes;
 
+    private bool $importVitals;
+
     /**
      * @param array<string, string> $codeTypes FHIR system URI => OpenEMR code type key, for example
      *                                         'http://hl7.org/fhir/sid/icd-10' => 'ICD10', ATC system => 'ATC'.
+     * @param bool                  $importVitals Offer vital sign Observations (setting ips_import_vitals).
      */
-    public function __construct(array $codeTypes)
+    public function __construct(array $codeTypes, bool $importVitals = false)
     {
+        $this->importVitals = $importVitals;
         $this->codeTypes = [];
         foreach ($codeTypes as $system => $type) {
             if (is_string($system) && $system !== '' && is_string($type) && preg_match('/^[A-Z0-9\-]{1,20}$/', $type) === 1) {
@@ -107,7 +113,7 @@ final class IpsItemExtractor
                 if ($position === null || isset($items[self::resourceId($entries[$position])])) {
                     continue;
                 }
-                $item = $this->item($entries[$position], $entries, $index);
+                $item = $this->item($entries[$position], $entries, $index, $group['code']);
                 if ($item !== null) {
                     $group['items'][] = $item;
                     $items[$item['resource_id']] = $item;
@@ -120,7 +126,7 @@ final class IpsItemExtractor
         // Entries of an importable type that no section lists are still offered, never dropped.
         $loose = ['title' => xl('Entries not listed in a section'), 'code' => '', 'items' => []];
         foreach ($entries as $resource) {
-            $item = isset($items[self::resourceId($resource)]) ? null : $this->item($resource, $entries, $index);
+            $item = isset($items[self::resourceId($resource)]) ? null : $this->item($resource, $entries, $index, '');
             if ($item !== null) {
                 $loose['items'][] = $item;
                 $items[$item['resource_id']] = $item;
@@ -136,12 +142,17 @@ final class IpsItemExtractor
      * @return array{resource_id: string, resource_type: string, list_type: string, title: string, code: string,
      *               code_system: string, code_value: string, begdate: string, enddate: string, status: string,
      *               status_label: string, verification: string, severity: string, details: string,
-     *               patient_identifiers: list<array{system: string, value: string}>}|null
+     *               patient_identifiers: list<array{system: string, value: string}>,
+     *               vitals: array<string, float>, effective: string, problem: string}|null
      *         Null when the resource is not of an importable type. Dates are Y-m-d or ''.
+     *         vitals, effective (Y-m-d H:i:s) and problem are set for vital signs only.
      */
-    private function item(array $resource, array $entries, array $index): ?array
+    private function item(array $resource, array $entries, array $index, string $sectionCode): ?array
     {
         $type = T::str($resource['resourceType'] ?? '');
+        if ($type === 'Observation') {
+            return $this->importVitals && self::isVitalSign($resource, $sectionCode) ? $this->vitalItem($resource, $entries, $index) : null;
+        }
         if (!isset(self::LIST_TYPES[$type])) {
             return null;
         }
@@ -169,7 +180,71 @@ final class IpsItemExtractor
             'severity' => $fields['severity'],
             'details' => $fields['details'],
             'patient_identifiers' => self::patientIdentifiers(self::resolve($patientRef, $entries, $index)),
+            'vitals' => [], 'effective' => '', 'problem' => '',
         ];
+    }
+
+    /** Vital sign Observation as an item; same shape as item(). */
+    private function vitalItem(array $resource, array $entries, array $index): array
+    {
+        $read = VitalSignsMap::read($resource);
+        $effective = self::dateTime(T::choiceDate($resource, 'effective') ?: T::str($resource['effectivePeriod']['start'] ?? ''));
+        $status = T::str($resource['status'] ?? '');
+        return [
+            'resource_id' => self::resourceId($resource),
+            'resource_type' => 'Observation',
+            'list_type' => VitalSignsMap::LIST_TYPE,
+            // Only the module's own labels are translated; text from the document is shown as received.
+            'title' => mb_substr($read['label'] === '' ? $read['code'] : ($read['known'] ? xl($read['label']) : $read['label']), 0, self::MAX_TITLE),
+            'code' => $read['code'],
+            'code_system' => $read['code'] !== '' ? VitalSignsMap::LOINC : '',
+            'code_value' => $read['code'] !== '' ? 'LOINC:' . $read['code'] : '',
+            'begdate' => substr($effective, 0, 10),
+            'enddate' => '',
+            'status' => $status,
+            'status_label' => $status === '' ? '' : T::codeLabel($status),
+            'verification' => '',
+            'severity' => '',
+            'details' => $read['shown'],
+            'patient_identifiers' => self::patientIdentifiers(self::resolve($resource['subject'] ?? null, $entries, $index)),
+            'vitals' => $read['values'],
+            'effective' => $effective,
+            'problem' => $effective === '' && $read['problem'] === '' ? VitalSignsMap::PROBLEM_DATE : $read['problem'],
+        ];
+    }
+
+    /** Listed in the vital signs section, or category vital-signs anywhere in the document. */
+    private static function isVitalSign(array $resource, string $sectionCode): bool
+    {
+        if ($sectionCode === VitalSignsMap::SECTION_CODE) {
+            return true;
+        }
+        foreach (array_slice((array)($resource['category'] ?? []), 0, 10) as $category) {
+            foreach (array_slice(is_array($category) ? (array)($category['coding'] ?? []) : [], 0, 10) as $coding) {
+                if (is_array($coding) && T::str($coding['code'] ?? '') === 'vital-signs') {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * FHIR dateTime => 'Y-m-d H:i:s' in the server time zone; a date alone gets 00:00:00.
+     * '' when the value is not a valid date.
+     */
+    private static function dateTime(string $value): string
+    {
+        $day = self::day($value);
+        if ($day === '' || strlen($value) <= 10) {
+            return $day === '' ? '' : $day . ' 00:00:00';
+        }
+        try {
+            $moment = new \DateTimeImmutable($value);
+        } catch (\Exception $e) {
+            return $day . ' 00:00:00';
+        }
+        return $moment->setTimezone(new \DateTimeZone(date_default_timezone_get()))->format('Y-m-d H:i:s');
     }
 
     /** @return array{concept: array, begin: string, end: string, status: string, severity: string, details: string} */
