@@ -83,7 +83,7 @@ Servicios centrales de la plataforma (context.md, sección 3):
 | Servicio | Función | Cómo llega PAIO |
 | --- | --- | --- |
 | OpenHIM | Bus de interoperabilidad, punto de entrada de toda llamada, emite el JWT | `base_url` más cada ajuste de ruta |
-| Proxy Gazelle | Punto de entrada delante de OpenHIM, el mismo para todos los hospitales (https://gazelle.racsel.org:11001, asignado el 2026-12-09) | `base_url`; sin cambio de código |
+| Proxy Gazelle | Punto de entrada delante de OpenHIM, el mismo para todos los hospitales (https://gazelle.racsel.org:11001, asignado el 2026-12-09). Pasa cada llamada a OpenHIM sin cambios y registra cada transacción, para que los organizadores supervisen y validen los intercambios de cada participante. Las llamadas hechas directo a OpenHIM no quedan en ese registro | `base_url`; sin cambio de código |
 | MPI (HAPI FHIR MDM) | Identificación de pacientes; `$match` se enruta a `$mdm-match` | `{base_url}{fhir_path}/Patient`, `/$match` |
 | Mediador de documentos | Valida, clasifica y enruta las transacciones ITI-65; atiende ITI-68 | `{publish_path}`, `{retrieve_path}` |
 | Registro índice | Guarda DocumentReference (metadatos del documento), responde ITI-67 | `{search_path}` |
@@ -1335,7 +1335,7 @@ Temas abiertos y su estado:
 | Versión de la guía 0.2.1 (colección) o 0.2.2 (publicada) | Construido sobre 0.2.2 |
 | Valores de identificador de organización y de emisor (sourceId) de cada hospital | Ajustes por instancia, a completar con los valores de los organizadores |
 | Sistemas de identificador del profesional para PAS y EX | Valores supuestos, ajustes |
-| URL del proxy Gazelle | No asignada; cambiar solo `base_url` |
+| URL del proxy Gazelle | Cerrado el 2026-12-09: `https://gazelle.racsel.org:11001`, valor por defecto de `base_url`. Registra cada transacción; repetir a través de Gazelle todo paso de prueba que necesite evidencia. Su cadena de certificados no incluye el intermedio de Let's Encrypt, por eso `verify_tls` sigue desactivado |
 | Columna de documentos del MPI con `status_filter = all` | Brecha abierta, sección 14 |
 
 ---

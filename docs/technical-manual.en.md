@@ -82,7 +82,7 @@ Central services of the platform (context.md section 3):
 | Service | Role | How PAIO reaches it |
 | --- | --- | --- |
 | OpenHIM | Interoperability bus, entry point of every call, issues the JWT | `base_url` plus each path setting |
-| Gazelle proxy | Entry point in front of OpenHIM, the same for all hospitals (https://gazelle.racsel.org:11001, assigned 2026-12-09) | `base_url`; no code change |
+| Gazelle proxy | Entry point in front of OpenHIM, the same for all hospitals (https://gazelle.racsel.org:11001, assigned 2026-12-09). Passes every call to OpenHIM unchanged and records each transaction, so the organizers can monitor and validate the exchanges of every participant. Calls made straight to OpenHIM are not in that record | `base_url`; no code change |
 | MPI (HAPI FHIR MDM) | Patient identification, `$match` routed to `$mdm-match` | `{base_url}{fhir_path}/Patient`, `/$match` |
 | Document mediator | Validates, classifies and routes ITI-65 transactions; serves ITI-68 | `{publish_path}`, `{retrieve_path}` |
 | Index registry | Stores DocumentReference (document metadata), answers ITI-67 | `{search_path}` |
@@ -1303,7 +1303,7 @@ Open items and their status:
 | Guide version 0.2.1 (collection) or 0.2.2 (published) | Built against 0.2.2 |
 | Organization identifier and sender (sourceId) values of each hospital | Per instance settings, to fill with the organizers' values |
 | Practitioner identifier systems for PAS and EX | Assumed values, settings |
-| Gazelle proxy URL | Not assigned; change `base_url` only |
+| Gazelle proxy URL | Closed 2026-12-09: `https://gazelle.racsel.org:11001`, default `base_url`. It records every transaction; repeat through Gazelle any test step that needs evidence. Its certificate chain lacks the Let's Encrypt intermediate, so keep `verify_tls` off |
 | MPI documents column with `status_filter = all` | Open gap, section 14 |
 
 ---
