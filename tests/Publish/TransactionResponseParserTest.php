@@ -66,6 +66,15 @@ check(PublishMessages::forResponse(TransactionResponseParser::parse(401, '')) ==
 check(PublishMessages::forResponse(TransactionResponseParser::parse(404, 'Not Found')) === PublishMessages::NOT_FOUND, '404: publish path message');
 $server = TransactionResponseParser::parse(502, (string)json_encode(['resourceType' => 'OperationOutcome', 'issue' => [['severity' => 'fatal', 'code' => 'exception', 'diagnostics' => 'upstream down']]]));
 check(PublishMessages::forResponse($server) === PublishMessages::SERVER && $server['issues'][0]['diagnostics'] === 'upstream down', '5xx: code, diagnostics and report note');
+$conflict = static fn(string $text): array => TransactionResponseParser::parse(409, (string)json_encode([
+    'resourceType' => 'OperationOutcome',
+    'issue' => [['severity' => 'error', 'code' => 'conflict', 'diagnostics' => $text]],
+]));
+$ambiguous = $conflict('Identificador ambiguo para Patient');
+check(!$ambiguous['ok'] && PublishMessages::forResponse($ambiguous) === PublishMessages::DUPLICATE, '409 ambiguous Patient: duplicate record message');
+check($ambiguous['issues'][0]['diagnostics'] === 'Identificador ambiguo para Patient', '409 keeps the detail of the platform');
+check(PublishMessages::forResponse($conflict('Identificador ambiguo para Organization')) === PublishMessages::UNEXPECTED, '409 about another resource: unexpected answer');
+check(PublishMessages::forResponse(TransactionResponseParser::parse(409, '')) === PublishMessages::UNEXPECTED, '409 without detail: unexpected answer');
 check(PublishMessages::forResponse(TransactionResponseParser::parse(302, '')) === PublishMessages::UNEXPECTED, 'other status: unexpected answer');
 $noIds = TransactionResponseParser::parse(201, (string)json_encode(['resourceType' => 'OperationOutcome', 'issue' => [['severity' => 'information', 'code' => 'informational', 'diagnostics' => 'stored']]]));
 check($noIds['ok'] && PublishMessages::forResponse($noIds) === PublishMessages::OK_NO_IDS, 'success without ids asks to verify');

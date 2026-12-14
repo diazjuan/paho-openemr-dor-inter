@@ -2235,6 +2235,7 @@ historial con estado **Error**.
 | HTTP 401 o 403 | La plataforma rechazó las credenciales o el token, también después de renovar el token una vez | Revise client_id y client_secret |
 | HTTP 404 | Ruta de publicación no encontrada | Revise la ruta de publicación |
 | HTTP 400 o 422 | La plataforma rechazó el documento. Vea los problemas abajo | Corrija en la historia lo que indica la tabla y publique otra vez |
+| HTTP 409, paciente ambiguo | Error de registro duplicado | La plataforma tiene más de un registro con la cédula del paciente. Informe al equipo de la plataforma la cédula, la hora del intento y el masterIdentifier; volver a publicar no lo resuelve |
 | HTTP 500, 501 o 502 | Error del servidor de la plataforma | Informe al equipo de la plataforma la solicitud ITI-65 y la hora del intento |
 
 ## 16.6 Historial y Últimas publicaciones
@@ -2809,6 +2810,7 @@ pantallas.
 | 404 | Documentos en la red (ITI-67) | La ruta de búsqueda no existe. | Avise al responsable técnico: «Ruta de búsqueda (ITI-67)» (sección 5.12). |
 | 404 | Ver documento o Adjuntar (ITI-68) | «Documento no encontrado en el repositorio.» | Vuelva a buscar los documentos del paciente; revise «Ruta de recuperación (ITI-68)». |
 | 404 | Publicar IPS (ITI-65) | Ruta de publicación no encontrada. | Avise al responsable técnico: «Ruta de publicación (ITI-65)» (sección 5.12). |
+| 409 | Publicar IPS (ITI-65) | «Error de registro duplicado»: la plataforma tiene más de un registro con la cédula del paciente. | Informe al equipo de la plataforma la cédula, la hora del intento y el masterIdentifier. Volver a publicar no lo resuelve. |
 | 500, 501 o 502 | Todas | Error del servidor de la plataforma. La pantalla muestra el código, el diagnóstico, la solicitud y la hora. | Informe al equipo de la plataforma la solicitud (por ejemplo ITI-65 o `GET /fhir/Patient`) y la hora del intento. |
 
 ## 21.3 Mensajes del módulo que no son errores HTTP

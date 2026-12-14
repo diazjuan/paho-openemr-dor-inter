@@ -1354,6 +1354,7 @@ Server side details go to the OpenEMR PHP error log with the prefix `[PAIO DOR]`
 | 401 on a call | Token expired or revoked; the client refreshed once and retried | If it persists, credentials or permissions of the client on OpenHIM |
 | 404 | Wrong path, or unknown id (MPI read: patient not found; ITI-68: `Document index not found`) | Path settings; the id used |
 | 400 or 422 | FHIR content refused | The OperationOutcome table; for publish, Validar first |
+| 409 with `Identificador ambiguo para Patient` | The document registry holds several Patient records with the same identifier | Report the national id, the time and the masterIdentifier to the organizers; publishing again does not solve it |
 | 500, 501, 502 | Platform server error | Report the request name (for example ITI-65) and the time of the attempt to the organizers |
 | Empty searchset | Not an error | "Sin resultados" |
 

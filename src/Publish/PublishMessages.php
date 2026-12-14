@@ -31,6 +31,7 @@ final class PublishMessages
     public const REJECTED = 'The platform rejected the document. See the issues below.';
     public const ANSWERED_ERRORS = 'The platform answered with errors.';
     public const SERVER = 'Server error on the platform. Report the request ITI-65 and the time of this attempt to the platform team.';
+    public const DUPLICATE = 'Duplicate record error';
     public const UNEXPECTED = 'Unexpected answer from the platform.';
     public const TIMEOUT = 'The platform did not answer in time. Check the timeouts and the base URL in Configuration.';
     public const NETWORK = 'Could not connect to the platform. Check the base URL in Configuration and the network.';
@@ -41,7 +42,7 @@ final class PublishMessages
     /** Every message, for the translation coverage test. */
     public const ALL = [
         self::OK, self::OK_NO_IDS, self::BLOCKED, self::NO_SENDER, self::INVALID_DOCUMENT, self::CONFIG, self::AUTH_TOKEN,
-        self::AUTH, self::NOT_FOUND, self::REJECTED, self::ANSWERED_ERRORS, self::SERVER, self::UNEXPECTED,
+        self::AUTH, self::NOT_FOUND, self::REJECTED, self::ANSWERED_ERRORS, self::SERVER, self::DUPLICATE, self::UNEXPECTED,
         self::TIMEOUT, self::NETWORK, self::TLS, self::INVALID_RESPONSE, self::INTERNAL,
     ];
 
@@ -58,10 +59,29 @@ final class PublishMessages
             $status === 401 || $status === 403 => self::AUTH,
             $status === 404 => self::NOT_FOUND,
             $status === 400 || $status === 422 => self::REJECTED,
+            $status === 409 && self::isAmbiguousPatient($parsed['issues']) => self::DUPLICATE,
             $status >= 500 => self::SERVER,
             $status >= 200 && $status < 300 => self::ANSWERED_ERRORS,
             default => self::UNEXPECTED,
         };
+    }
+
+    /**
+     * The document registry holds several Patient records with the same
+     * identifier. The platform has no code of its own for this, only the text
+     * "Identificador ambiguo para Patient" (DR platform, 2026-12-13).
+     *
+     * @param list<array> $issues Parsed OperationOutcome issues.
+     * @return bool True when one issue says so.
+     */
+    private static function isAmbiguousPatient(array $issues): bool
+    {
+        foreach ($issues as $issue) {
+            if (preg_match('/ambiguo.*\bPatient\b/iu', (string)($issue['diagnostics'] ?? '')) === 1) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

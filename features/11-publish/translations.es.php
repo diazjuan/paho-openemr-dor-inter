@@ -58,6 +58,7 @@ return [
     'The platform rejected the document. See the issues below.' => 'La plataforma rechazó el documento. Vea los problemas abajo.',
     'The platform answered with errors.' => 'La plataforma respondió con errores.',
     'Server error on the platform. Report the request ITI-65 and the time of this attempt to the platform team.' => 'Error del servidor de la plataforma. Informe al equipo de la plataforma la solicitud ITI-65 y la hora de este intento.',
+    'Duplicate record error' => 'Error de registro duplicado',
     'Unexpected answer from the platform.' => 'Respuesta inesperada de la plataforma.',
     'The platform did not answer in time. Check the timeouts and the base URL in Configuration.' => 'La plataforma no respondió a tiempo. Revise los tiempos de espera y la URL base en Configuración.',
     'Could not connect to the platform. Check the base URL in Configuration and the network.' => 'No se pudo conectar con la plataforma. Revise la URL base en Configuración y la red.',

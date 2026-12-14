@@ -20,6 +20,7 @@
 
 namespace OpenEMR\Modules\PahoOpenemrDorInter\Tests;
 
+use OpenEMR\Modules\PahoOpenemrDorInter\Ips\ChartAssembler;
 use OpenEMR\Modules\PahoOpenemrDorInter\Ips\IpsBuilder;
 use OpenEMR\Modules\PahoOpenemrDorInter\Ips\IpsPreview;
 
@@ -35,6 +36,17 @@ check(count($chart['medications']) === 1, 'list medication and prescription of t
 check($chart['medications'][0]['sources'] === ['list', 'prescription'], 'merged medication keeps both sources');
 check($chart['medications'][0]['dosage'] === '2 inhalaciones cada 6 horas', 'prescription dosage fills the list record');
 check($chart['patient']['family'] === 'Rodríguez' && $chart['patient']['second_surname'] === 'Peña', 'second surname comes from the link table and is not repeated in family');
+
+// Diagnosis codes: a final dot is removed, the dot of a subcategory stays.
+$codes = static fn(string $field): array => array_column(ChartAssembler::codes($field), 'code');
+check($codes('ICD10:I10.') === ['I10'], 'ICD-10 code typed with a final dot');
+check($codes('ICD10:E08.22;ICD10:I10. ;SNOMED-CT:38341003') === ['E08.22', 'I10', '38341003'], 'other codes are unchanged');
+check($codes('ICD10:.') === [] && $codes('ICD10:') === [] && $codes('I10') === [], 'a field without a usable code gives none');
+$dotted = $chart;
+$dotted['problems'][0]['codes'] = ChartAssembler::codes('ICD10:I10.');
+$dotted['problems'][0]['title'] = 'hypertension';
+$json = (string)json_encode((new IpsBuilder($options, IpsFixtures::uuids()))->build($dotted, IpsFixtures::practitioner(), IpsFixtures::TIMESTAMP));
+check(str_contains($json, '"code":"I10"') && str_contains($json, 'hypertension I10.<') && !str_contains($json, 'I10..'), 'document sends I10 and the section text has one dot');
 
 // Preview sections.
 $preview = (new IpsPreview($options, new IpsBuilder($options, IpsFixtures::uuids())))->preview($chart, IpsFixtures::practitioner(), IpsFixtures::TIMESTAMP);

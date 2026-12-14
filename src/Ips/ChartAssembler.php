@@ -126,17 +126,20 @@ final class ChartAssembler
     /**
      * @param string|null $field lists.diagnosis, for example "ICD10:A97.9;SNOMED-CT:38341003".
      * @return list<array{type: string, system: ?string, code: string}> system is null for unknown types.
+     *         Codes have no final dot; an empty code is left out.
      */
     public static function codes(?string $field): array
     {
         $codes = [];
         foreach (array_slice(explode(';', (string)$field), 0, self::MAX_CODES) as $part) {
             $pieces = explode(':', trim($part), 2);
-            if (count($pieces) !== 2 || trim($pieces[1]) === '') {
+            // A code typed as "I10." is not valid ICD-10: the dot only separates the subcategory.
+            $code = rtrim(trim($pieces[1] ?? ''), '. ');
+            if ($code === '') {
                 continue;
             }
             $type = strtoupper(trim($pieces[0]));
-            $codes[] = ['type' => $type, 'system' => IpsCodes::CODE_SYSTEMS[$type] ?? null, 'code' => trim($pieces[1])];
+            $codes[] = ['type' => $type, 'system' => IpsCodes::CODE_SYSTEMS[$type] ?? null, 'code' => $code];
         }
         return $codes;
     }

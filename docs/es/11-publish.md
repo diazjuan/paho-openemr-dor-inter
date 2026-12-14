@@ -87,6 +87,7 @@ historial con estado **Error**.
 | HTTP 401 o 403 | La plataforma rechazó las credenciales o el token, también después de renovar el token una vez | Revise client_id y client_secret |
 | HTTP 404 | Ruta de publicación no encontrada | Revise la ruta de publicación |
 | HTTP 400 o 422 | La plataforma rechazó el documento. Vea los problemas abajo | Corrija en la historia lo que indica la tabla y publique otra vez |
+| HTTP 409, paciente ambiguo | Error de registro duplicado | La plataforma tiene más de un registro con la cédula del paciente. Informe al equipo de la plataforma la cédula, la hora del intento y el masterIdentifier; volver a publicar no lo resuelve |
 | HTTP 500, 501 o 502 | Error del servidor de la plataforma | Informe al equipo de la plataforma la solicitud ITI-65 y la hora del intento |
 
 ### 11.6 Historial y Últimas publicaciones

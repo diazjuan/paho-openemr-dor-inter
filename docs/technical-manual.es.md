@@ -1388,6 +1388,7 @@ Los detalles del servidor van al registro de errores PHP de OpenEMR con el prefi
 | 401 en una llamada | Token vencido o revocado; el cliente renovó una vez y reintentó | Si persiste, credenciales o permisos del cliente en OpenHIM |
 | 404 | Ruta incorrecta, o id desconocido (lectura en el MPI: paciente no encontrado; ITI-68: `Document index not found`) | Ajustes de ruta; el id usado |
 | 400 o 422 | Contenido FHIR rechazado | La tabla del OperationOutcome; para publicar, primero Validar |
+| 409 con `Identificador ambiguo para Patient` | El registro de documentos tiene varios Patient con el mismo identificador | Informar a los organizadores la cédula, la hora y el masterIdentifier; republicar no lo resuelve |
 | 500, 501, 502 | Error del servidor de la plataforma | Informar a los organizadores el nombre de la solicitud (por ejemplo ITI-65) y la hora del intento |
 | Searchset vacío | No es un error | "Sin resultados" |
 
