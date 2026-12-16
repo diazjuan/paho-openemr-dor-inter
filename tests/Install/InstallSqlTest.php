@@ -89,6 +89,11 @@ foreach ($schemas as $feature => $path) {
             check($statement['guard'] === '#IfNotTable ' . $m[1], "$feature: CREATE TABLE {$m[1]} inside its #IfNotTable guard");
             continue;
         }
+        // Issue 25: a column added to a module table runs only while the column is missing.
+        if (preg_match('/^ALTER TABLE `(paio_dor_[a-z0-9_]+)` ADD COLUMN `([a-z0-9_]+)`/', $text, $m) === 1) {
+            check($statement['guard'] === '#IfMissingColumn ' . $m[1] . ' ' . $m[2], "$feature: ADD COLUMN {$m[2]} inside its #IfMissingColumn guard");
+            continue;
+        }
         if ($statement['guard'] === null) {
             check($first === 'INSERT' && str_contains($text, 'NOT EXISTS'), "$feature: unguarded $first carries a NOT EXISTS guard");
             continue;

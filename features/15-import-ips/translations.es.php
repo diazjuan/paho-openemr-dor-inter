@@ -70,4 +70,5 @@ return [
     'Imported from the IPS of %s, document date %s.' => 'Importado del IPS de %s, fecha del documento %s.',
     'Code in the document: %s (%s).' => 'Código en el documento: %s (%s).',
     'Status in the document: %s.' => 'Estado en el documento: %s.',
+    'Verification status in the document: %s.' => 'Estado de verificación en el documento: %s.',
 ];

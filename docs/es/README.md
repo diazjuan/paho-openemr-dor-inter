@@ -35,3 +35,4 @@ Todos los datos de las capturas son datos de prueba.
 17. [Recorrido completo entre dos establecimientos: publicar, recibir, importar y republicar](17-recorrido.md)
 20. [Identificación nacional: la cédula en el campo ss y en ID externo](20-identificacion-nacional.md)
 21. [Configuración simplificada: ajustes ocultos, nombre del centro de OpenEMR y código de emisor](21-configuracion-simplificada.md)
+25. [Notificar caso o cáncer: notificación epidemiológica y Registro Nacional de Cáncer](25-notificar-caso.md)

@@ -25,6 +25,7 @@
 
 namespace OpenEMR\Modules\PahoOpenemrDorInter\ImportIps;
 
+use OpenEMR\Modules\PahoOpenemrDorInter\Documents\FhirText as T;
 use OpenEMR\Modules\PahoOpenemrDorInter\Mpi\MpiSearchService;
 
 final class IpsImportService
@@ -34,6 +35,12 @@ final class IpsImportService
 
     /** Allowed lists.verification values (core lists condition-verification and allergyintolerance-verification). */
     private const VERIFICATION_CODES = ['confirmed', 'unconfirmed', 'refuted', 'entered-in-error'];
+
+    /**
+     * FHIR condition-ver-status codes without an option in the core list => the parent code in the FHIR
+     * hierarchy. The code of the document stays in the note, see comment().
+     */
+    private const VERIFICATION_PARENT = ['provisional' => 'unconfirmed', 'differential' => 'unconfirmed'];
 
     /** Verification codes that leave an item unticked on the review screen. */
     private const DOUBTFUL_VERIFICATION = ['refuted', 'entered-in-error'];
@@ -65,7 +72,8 @@ final class IpsImportService
      * @param string                                         $documentId Mediator retrieval id.
      * @param array                                          $bundle     Retrieved document Bundle.
      * @return array{patient_ok: bool, organization: string, document_date: string, groups: list<array>, counts: array<string, int>}
-     *         Each item gains: imported, existing_id, patient_ok, selectable, checked.
+     *         Each item gains: imported, existing_id, patient_ok, selectable, checked, verification_label ('' when
+     *         confirmed or not sent).
      * @throws \InvalidArgumentException When pid is missing.
      * @throws \UnexpectedValueException When the Bundle has no Composition.
      * @throws \RuntimeException When the chart or the import table cannot be read.
@@ -89,6 +97,7 @@ final class IpsImportService
                 $item['selectable'] = !$item['imported'] && $item['patient_ok'] && $item['problem'] === '';
                 $item['checked'] = $item['selectable'] && $item['existing_id'] === null
                     && !in_array($item['verification'], self::DOUBTFUL_VERIFICATION, true);
+                $item['verification_label'] = in_array($item['verification'], ['', 'confirmed'], true) ? '' : T::codeLabel($item['verification']);
                 $counts['total']++;
                 $counts['imported'] += $item['imported'] ? 1 : 0;
                 $counts['existing'] += $item['existing_id'] !== null ? 1 : 0;
@@ -241,7 +250,8 @@ final class IpsImportService
      */
     public static function issueRecord(int $pid, array $item, array $document, array $actor): array
     {
-        $verification = in_array($item['verification'], self::VERIFICATION_CODES, true) ? $item['verification'] : null;
+        $code = self::VERIFICATION_PARENT[$item['verification']] ?? $item['verification'];
+        $verification = in_array($code, self::VERIFICATION_CODES, true) ? $code : null;
         $record = [
             'pid' => $pid,
             'type' => $item['list_type'],
@@ -275,6 +285,9 @@ final class IpsImportService
         }
         if ($item['status_label'] !== '') {
             $parts[] = sprintf(xl('Status in the document: %s.'), $item['status_label']);
+        }
+        if (isset(self::VERIFICATION_PARENT[$item['verification']])) {
+            $parts[] = sprintf(xl('Verification status in the document: %s.'), T::codeLabel($item['verification']));
         }
         if ($item['details'] !== '') {
             $parts[] = $item['details'];

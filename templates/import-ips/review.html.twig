@@ -66,7 +66,7 @@
                                     </td>
                                     <td>{{ (item.begdate_shown ?: '-')|text }}</td>
                                     <td>{{ (item.enddate_shown ?: '-')|text }}</td>
-                                    <td>{{ item.status_label ? item.status_label|text : '-' }}</td>
+                                    <td>{{ item.status_label ? item.status_label|text : '-' }}{% if item.verification_label %}<div class="small paio-dor-import-verification">{{ "Verification status"|xlt }}: <strong>{{ item.verification_label|text }}</strong></div>{% endif %}</td>
                                     <td class="paio-dor-import-markers">
                                         {% if item.imported %}<span class="paio-dor-mark paio-dor-mark-imported">{{ "Already imported"|xlt }}</span>{% endif %}
                                         {% if item.existing_id is not null %}<span class="paio-dor-mark paio-dor-mark-exists">{{ "Already in the chart"|xlt }}</span>{% endif %}

@@ -67,6 +67,10 @@ medicamentos):
 - Fecha de inicio (y de fin cuando el documento la trae).
 - Comentario: «Importado del IPS de {organización}, fecha del documento {fecha}. Estado en el
   documento: {estado}.»
+- Verificación: un diagnóstico provisional o diferencial (sospecha) muestra su estado de
+  verificación en la revisión y se guarda como «No confirmado», porque OpenEMR no tiene esas
+  opciones. El comentario conserva el estado original: «Estado de verificación en el documento:
+  Provisional.»
 
 La pantalla se muestra otra vez con el resumen («Elementos importados a la historia: 4
 (Problemas 0, Alergias 1, Medicamentos 3)») y los elementos importados con la marca **Ya

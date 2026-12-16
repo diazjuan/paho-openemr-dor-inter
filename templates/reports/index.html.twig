@@ -1,0 +1,143 @@
+{# Developed with the assistance of AI. #}
+{# Notificar caso o cáncer (issue 25). Variables from Reports\ReportPage::vars(). #}
+{% extends '@paio_dor/core/layout.html.twig' %}
+{% block content %}
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/ips.css">
+    <link rel="stylesheet" href="{{ assets_url|attr }}/css/publish.css">
+    {% include '@paio_dor/core/page_head.html.twig' with {heading: "Notify case or cancer"|xl, subtitle: "Home"|xl ~ ' › ' ~ "Notify case or cancer"|xl, show_back: true} %}
+
+    {% if error %}<div class="alert alert-danger" id="paio-dor-report-error">{{ error|xlt }}</div>{% endif %}
+    {% if notice %}<div class="alert alert-warning" id="paio-dor-report-notice">{{ notice|xlt }}</div>{% endif %}
+
+    <form method="get" action="{{ form_url|attr }}" class="form-inline mb-2" id="paio-dor-report-search" autocomplete="off">
+        <input type="hidden" name="kind" value="{{ kind|attr }}">
+        <label class="mr-2" for="report-q">{{ "Patient"|xlt }}</label>
+        <input class="form-control form-control-sm mr-2" id="report-q" name="q" value="{{ query|attr }}" minlength="2" maxlength="80"
+               placeholder="{{ "Name, cédula or external id"|xla }}">
+        <button type="submit" class="btn btn-sm paio-dor-btn paio-dor-btn-primary"><svg class="paio-dor-ico"><use href="#i-search-user"/></svg>{{ "Find patient"|xlt }}</button>
+    </form>
+    {% if query %}
+        <table class="table table-sm paio-dor-table" id="paio-dor-report-patients">
+            <thead><tr><th>{{ "Name"|xlt }}</th><th>{{ "Birth date"|xlt }}</th><th>{{ "Cédula"|xlt }}</th><th></th></tr></thead>
+            <tbody>
+            {% for p in patients %}
+                <tr><td>{{ p.name|text }}</td><td>{{ p.dob|text }}</td><td>{{ p.ss|text }}</td>
+                    <td class="text-right"><a class="btn btn-sm btn-outline-primary" href="{{ (form_url ~ '?kind=' ~ kind ~ '&pid=' ~ p.pid)|attr }}">{{ "Select patient"|xlt }}</a></td></tr>
+            {% else %}
+                <tr><td colspan="4" class="text-muted">{{ "No results"|xlt }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if chart %}
+        <div class="paio-dor-group" id="paio-dor-report-patient">
+            <strong>{{ (chart.patient.given|join(' ') ~ ' ' ~ chart.patient.family ~ ' ' ~ (chart.patient.second_surname ?? ''))|trim|text }}</strong>
+            <span class="text-muted ml-2">{{ "Birth date"|xlt }}: {{ chart.patient.birth_date|text }}</span>
+            <span class="text-muted ml-2">{{ "Cédula"|xlt }}:
+                {% if chart.patient.identifier %}{{ chart.patient.identifier.value|text }}{% else %}<span class="text-danger">{{ "None"|xlt }}</span>{% endif %}</span>
+        </div>
+
+        <ul class="nav nav-tabs mb-2" id="paio-dor-report-kinds">
+            <li class="nav-item"><a class="nav-link {{ kind == 'ECR' ? 'active' : '' }}" href="{{ (form_url ~ '?kind=ECR&pid=' ~ pid)|attr }}">{{ "Epidemiological case notification"|xlt }}</a></li>
+            <li class="nav-item"><a class="nav-link {{ kind == 'ONCO' ? 'active' : '' }}" href="{{ (form_url ~ '?kind=ONCO&pid=' ~ pid)|attr }}">{{ "National cancer registry"|xlt }}</a></li>
+        </ul>
+
+        <form method="get" action="{{ form_url|attr }}" class="form-inline mb-3" id="paio-dor-report-problem">
+            <input type="hidden" name="pid" value="{{ pid|attr }}">
+            <input type="hidden" name="kind" value="{{ kind|attr }}">
+            <label class="mr-2" for="report-problem">{{ "Diagnosis from the chart"|xlt }}</label>
+            <select class="form-control form-control-sm mr-2" id="report-problem" name="problem">
+                {% for d in diagnoses %}
+                    <option value="{{ d.id|attr }}" {{ d.code == case.code ? 'selected' : '' }}>{{ d.code|text }} {{ d.title|text }}</option>
+                {% else %}
+                    <option value="">{{ (kind == 'ONCO' ? "No active cancer diagnosis with an ICD-10 code" : "No active problem with an ICD-10 code")|xlt }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-primary">{{ "Use this diagnosis"|xlt }}</button>
+        </form>
+
+        <form method="post" action="{{ form_url|attr }}" id="paio-dor-report-form">
+            <input type="hidden" name="csrf_token_form" value="{{ csrf_token|attr }}">
+            <input type="hidden" name="pid" value="{{ pid|attr }}">
+            <input type="hidden" name="kind" value="{{ kind|attr }}">
+            <input type="hidden" name="submit_key" value="{{ submit_key|attr }}">
+            <div class="form-row">
+                <div class="form-group col-md-2"><label for="report-code">{{ "ICD-10 code"|xlt }}</label>
+                    <input class="form-control form-control-sm" id="report-code" name="code" value="{{ case.code|attr }}" maxlength="8" required></div>
+                <div class="form-group col-md-4"><label for="report-title">{{ "Diagnosis"|xlt }}</label>
+                    <input class="form-control form-control-sm" id="report-title" name="title" value="{{ case.title|attr }}" maxlength="200" required></div>
+                <div class="form-group col-md-2"><label for="report-verification">{{ "Verification status"|xlt }}</label>
+                    <select class="form-control form-control-sm" id="report-verification" name="verification">
+                        {% for v in verifications %}<option value="{{ v|attr }}" {{ v == case.verification ? 'selected' : '' }}>{{ ('verification_' ~ v)|xlt }}</option>{% endfor %}
+                    </select></div>
+                <div class="form-group col-md-2"><label for="report-onset">{{ (kind == 'ONCO' ? "Date of diagnosis" : "Onset date (optional)")|xlt }}</label>
+                    <input type="date" class="form-control form-control-sm" id="report-onset" name="onset" value="{{ case.onset|attr }}" {{ kind == 'ONCO' ? 'required' : '' }}></div>
+                <div class="form-group col-md-2"><label for="report-recorded">{{ "Recorded date"|xlt }}</label>
+                    <input type="date" class="form-control form-control-sm" id="report-recorded" name="recorded" value="{{ case.recorded|attr }}" required></div>
+            </div>
+            {% if kind == 'ONCO' %}
+            <div class="form-row">
+                <div class="form-group col-md-2"><label for="report-topo">{{ "CIE-O-3 topography"|xlt }}</label>
+                    <input class="form-control form-control-sm" id="report-topo" name="topography_code" value="{{ case.topography_code|attr }}" maxlength="5" placeholder="C50.4" required></div>
+                <div class="form-group col-md-6"><label for="report-topo-display">{{ "Topography name"|xlt }}</label>
+                    <input class="form-control form-control-sm" id="report-topo-display" name="topography_display" value="{{ case.topography_display|attr }}" maxlength="200"></div>
+            </div>
+            {% endif %}
+
+            {% for w in warnings %}
+                <div class="alert {{ w.blocking ? 'alert-danger' : 'alert-warning' }} py-1 mb-1 paio-dor-report-warning">{{ w.message|xlt }}{% if w.detail %} <code>{{ w.detail|text }}</code>{% endif %}</div>
+            {% endfor %}
+
+            <div class="paio-dor-actions mt-2" id="paio-dor-report-actions">
+                <button type="submit" name="action" value="validate" class="btn paio-dor-btn paio-dor-btn-primary" id="paio-dor-report-validate">{{ "Validate"|xlt }}</button>
+                <button type="submit" name="action" value="send" class="btn paio-dor-btn paio-dor-btn-success" id="paio-dor-report-send"
+                        {{ setup_ok ? '' : 'disabled' }}>
+                    <svg class="paio-dor-ico"><use href="#i-publish"/></svg>{{ "Send to the national platform"|xlt }}</button>
+                <span class="ml-2 small text-muted">{{ "Change the fields and press Validate to see the document again before sending."|xlt }}</span>
+            </div>
+        </form>
+
+        {% if validation %}{% include '@paio_dor/ips/_validation.html.twig' %}{% endif %}
+
+        {% if result %}
+            <div class="paio-dor-section" id="paio-dor-report-result">
+                <h2>{{ "Send result"|xlt }}</h2>
+                <div class="alert {{ result.ok ? 'alert-success' : 'alert-danger' }}">
+                    <strong>{{ (result.ok ? "Sent" : "Error")|xlt }}</strong> · {{ result.message|xlt }}
+                    <span class="small">({{ "HTTP"|xlt }} {{ result.http_status|text }} · {{ result.when|text }})</span>
+                </div>
+                <table class="table table-sm paio-dor-table"><tbody>
+                    <tr><th>{{ "Index id (DocumentReference)"|xlt }}</th><td>{{ result.index_id|default('-')|text }}</td></tr>
+                    <tr><th>{{ "Document identifier"|xlt }}</th><td>{{ result.document_identifier|default('-')|text }}</td></tr>
+                </tbody></table>
+                {% if result.issues %}
+                    <table class="table table-sm paio-dor-table" id="paio-dor-report-issues"><tbody>
+                    {% for i in result.issues %}<tr class="{{ i.severity in ['error', 'fatal'] ? 'table-danger' : '' }}"><td>{{ i.severity|text }}</td><td>{{ i.diagnostics|text }}</td><td>{{ i.expression|text }}</td></tr>{% endfor %}
+                    </tbody></table>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <div class="paio-dor-section" id="paio-dor-report-history">
+            <h2>{{ "Documents of this kind sent for the patient"|xlt }}</h2>
+            <table class="table table-sm paio-dor-table">
+                <thead><tr><th>{{ "Date"|xlt }}</th><th>{{ "Result"|xlt }}</th><th>{{ "Index id (DocumentReference)"|xlt }}</th><th>{{ "Message"|xlt }}</th></tr></thead>
+                <tbody>
+                {% for h in history %}
+                    <tr><td>{{ h.when|text }}</td><td>{{ (h.ok ? "Sent" : "Error")|xlt }}</td><td>{{ h.index_id|default('-')|text }}</td><td>{{ h.message|xlt }}</td></tr>
+                {% else %}
+                    <tr><td colspan="4" class="text-muted">{{ "None"|xlt }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <details class="paio-dor-section" id="paio-dor-report-json">
+            <summary>{{ "Generated document (FHIR JSON)"|xlt }}</summary>
+            <pre class="paio-dor-ips-json">{{ json|text }}</pre>
+        </details>
+    {% elseif not query %}
+        <div class="alert alert-info">{{ "Find and select a patient to notify a case or a cancer diagnosis."|xlt }}</div>
+    {% endif %}
+{% endblock %}

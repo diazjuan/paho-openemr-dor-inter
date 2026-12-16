@@ -24,13 +24,16 @@ class PublicationRepository
 
     /** Column sizes from features/11-publish/schema.sql. */
     public const MAX_MESSAGE = 255;
+
+    /** Values of column doc_type (issue 25): patient summary, case notification, oncology document. */
+    public const DOC_TYPES = ['IPS', 'ECR', 'ONCO'];
     public const MAX_ISSUES = 50;
     public const MAX_ISSUES_JSON = 60000;
 
     /** Columns an attempt may set, in insert order. */
     public const FIELDS = [
         'pid', 'encounter', 'user_id', 'status', 'http_status', 'index_id', 'bundle_id', 'document_id',
-        'document_identifier', 'master_identifier', 'replaced_index_id', 'message', 'outcome_issues', 'request_hash', 'submit_key',
+        'document_identifier', 'master_identifier', 'replaced_index_id', 'message', 'outcome_issues', 'request_hash', 'submit_key', 'doc_type',
     ];
 
     /**
@@ -104,16 +107,19 @@ class PublicationRepository
 
     /**
      * @param int $pid   patient_data.pid.
-     * @param int $limit 1 to 100.
-     * @return list<array> Newest first.
+     * @param int          $limit 1 to 100.
+     * @param list<string> $types DOC_TYPES values to list; default only the IPS (issue 25).
+     * @return list<array> Newest first; empty for no known type.
      */
-    public function history(int $pid, int $limit): array
+    public function history(int $pid, int $limit, array $types = ['IPS']): array
     {
-        if ($pid <= 0) {
+        $types = array_values(array_intersect($types, self::DOC_TYPES));
+        if ($pid <= 0 || $types === []) {
             return [];
         }
         $limit = max(1, min(100, $limit));
-        return $this->rows('SELECT * FROM ' . self::TABLE . ' WHERE pid = ? ORDER BY attempted_at DESC, id DESC LIMIT ' . $limit, [$pid]);
+        $marks = implode(', ', array_fill(0, count($types), '?'));
+        return $this->rows('SELECT * FROM ' . self::TABLE . ' WHERE pid = ? AND doc_type IN (' . $marks . ') ORDER BY attempted_at DESC, id DESC LIMIT ' . $limit, array_merge([$pid], $types));
     }
 
     /**
@@ -184,7 +190,7 @@ class PublicationRepository
         if ($pid <= 0) {
             return null;
         }
-        $row = sqlQuery('SELECT * FROM ' . self::TABLE . ' WHERE pid = ? AND status = ? AND index_id IS NOT NULL'
+        $row = sqlQuery('SELECT * FROM ' . self::TABLE . " WHERE pid = ? AND status = ? AND index_id IS NOT NULL AND doc_type = 'IPS'"
             . ' ORDER BY attempted_at DESC, id DESC LIMIT 1', [$pid, self::STATUS_OK]);
         return is_array($row) && isset($row['id']) ? self::decode($row) : null;
     }
@@ -212,6 +218,7 @@ class PublicationRepository
             'pid', 'user_id', 'http_status' => (int)$value,
             'encounter' => ($value !== null && (int)$value > 0) ? (int)$value : null,
             'message' => self::text((string)$value),
+            'doc_type' => in_array($value, self::DOC_TYPES, true) ? $value : 'IPS',
             'outcome_issues' => self::issuesJson(is_array($value) ? $value : []),
             default => ($value === null || $value === '') ? null : mb_substr((string)$value, 0, 128),
         };

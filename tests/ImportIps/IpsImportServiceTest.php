@@ -126,6 +126,23 @@ $chart->failTitle = '';
 $retry = $service->import($maria, DOC, $bundle, [$dengue], $actor);
 check(count($retry['created']) === 1, 'item imported on retry after a failure');
 
+// A suspected diagnosis stays marked: OpenEMR has no "provisional" option.
+$dengueRow = $chart->rows[$retry['created'][0]['list_id']];
+check($items[$dengue]['verification'] === 'provisional' && $items[$dengue]['verification_label'] === 'Provisional', 'provisional diagnosis is marked on the review');
+check($dengueRow['verification'] === 'unconfirmed', 'provisional diagnosis stored as unconfirmed');
+check(str_contains($dengueRow['comments'], 'Verification status in the document: Provisional.'), 'note keeps the verification status of the document');
+
+// Every other verification code.
+$byCode = static fn(string $code): array => IpsImportService::issueRecord(102, ['list_type' => 'medical_problem', 'title' => 'X', 'code_value' => 'ICD10:A90',
+    'code' => 'A90', 'code_system' => '', 'begdate' => '', 'enddate' => '', 'verification' => $code, 'severity' => '', 'status_label' => '', 'details' => ''],
+    ['organization' => 'Y', 'document_date' => '2026-09-21'], $actor);
+check($byCode('differential')['verification'] === 'unconfirmed', 'differential diagnosis stored as unconfirmed');
+foreach (['confirmed', 'unconfirmed', 'refuted', 'entered-in-error'] as $code) {
+    $row = $byCode($code);
+    check($row['verification'] === $code && !str_contains($row['comments'], 'Verification status'), $code . ' stored as sent, no extra note');
+}
+check(!array_key_exists('verification', $byCode('')), 'no verification in the document, none stored');
+
 // Record shape and note helpers.
 $record = IpsImportService::issueRecord(102, ['list_type' => 'allergy', 'title' => 'X', 'code_value' => '', 'code' => 'Z1', 'code_system' => 'http://example.org',
     'begdate' => '', 'enddate' => '', 'verification' => 'bogus', 'severity' => 'severe', 'status_label' => 'Active', 'details' => 'Urticaria'],

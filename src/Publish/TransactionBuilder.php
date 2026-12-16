@@ -53,11 +53,13 @@ final class TransactionBuilder
      * @param array       $document        BundleNPSDO from IpsBuilder::build().
      * @param string      $timestamp       Submission time, ISO 8601 with offset.
      * @param string|null $replacesIndexId index_id of the IPS this one replaces (D7, slice 13); null for none.
+     * @param array|null  $docType         Issue 25: profile, code and display of the DocumentReference of
+     *                                     another document type (notification, oncology); null is the IPS.
      * @return array{bundle: array, master_identifier: string, document_identifier: string, document_url: string}
      * @throws \InvalidArgumentException When the document is not a document Bundle with one Patient,
      *                                   or the sender value is empty.
      */
-    public function build(array $document, string $timestamp, ?string $replacesIndexId = null): array
+    public function build(array $document, string $timestamp, ?string $replacesIndexId = null, ?array $docType = null): array
     {
         if (($document['resourceType'] ?? null) !== 'Bundle' || ($document['type'] ?? null) !== 'document') {
             throw new \InvalidArgumentException('Not a document Bundle');
@@ -70,7 +72,7 @@ final class TransactionBuilder
         $docRefUrl = $this->urn();
         $documentUrl = $this->urn();
         $master = $this->urn();
-        $docRef = $this->documentReference($master, $patientUrl, $documentUrl, $timestamp, $replacesIndexId);
+        $docRef = $this->documentReference($master, $patientUrl, $documentUrl, $timestamp, $replacesIndexId, $docType);
         return [
             'bundle' => [
                 'resourceType' => 'Bundle',
@@ -132,14 +134,15 @@ final class TransactionBuilder
         ];
     }
 
-    private function documentReference(string $master, string $patientUrl, string $documentUrl, string $timestamp, ?string $replacesIndexId): array
+    private function documentReference(string $master, string $patientUrl, string $documentUrl, string $timestamp, ?string $replacesIndexId, ?array $docType): array
     {
+        $type = $docType ?? ['profile' => self::PROFILE_DOCUMENT_REFERENCE, 'code' => IpsCodes::DOCUMENT_TYPE_CODE, 'display' => IpsCodes::DOCUMENT_TYPE_DISPLAY];
         $resource = [
             'resourceType' => 'DocumentReference',
-            'meta' => ['profile' => [$this->options->profile(self::PROFILE_DOCUMENT_REFERENCE)]],
+            'meta' => ['profile' => [$this->options->profile($type['profile'])]],
             'masterIdentifier' => ['system' => self::URI_SYSTEM, 'value' => $master],
             'status' => 'current',
-            'type' => ['coding' => [ResourceFactory::coding(IpsCodes::LOINC, IpsCodes::DOCUMENT_TYPE_CODE, IpsCodes::DOCUMENT_TYPE_DISPLAY)]],
+            'type' => ['coding' => [ResourceFactory::coding(IpsCodes::LOINC, $type['code'], $type['display'])]],
             'subject' => ['reference' => $patientUrl],
             'date' => $timestamp,
         ];

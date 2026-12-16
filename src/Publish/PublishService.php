@@ -47,7 +47,9 @@ final class PublishService
     /**
      * @param array $attempt pid (int > 0), user_id (int), encounter (?int), document (BundleNPSDO array),
      *                       can_publish (bool, from IpsPreview), submit_key (32 hex), timestamp (ISO 8601),
-     *                       republish_mode (RepublishPolicy mode; missing means add, issue 13).
+     *                       republish_mode (RepublishPolicy mode; missing means add, issue 13),
+     *                       doc_type (issue 25: null or missing is the IPS; otherwise profile, code, display
+     *                       and key of the DocumentReference type, never replaced).
      * @return array{outcome: string, id: int, ok: bool} id of the stored (or earlier) attempt; 0 when BUSY.
      * @throws \InvalidArgumentException When pid is not positive or submit_key is malformed.
      * @throws \RuntimeException         When the row cannot be written.
@@ -68,12 +70,14 @@ final class PublishService
         }
         try {
             // Read under the lock so two publications of one chart cannot replace the same document.
+            // Only an IPS replaces an earlier IPS; notifications and oncology documents stand alone (guide).
             $attempt['replaces_index_id'] = RepublishPolicy::replaceTarget(
-                (string)($attempt['republish_mode'] ?? RepublishPolicy::MODE_ADD),
+                is_array($attempt['doc_type'] ?? null) ? RepublishPolicy::MODE_ADD : (string)($attempt['republish_mode'] ?? RepublishPolicy::MODE_ADD),
                 $this->repository,
                 $pid
             );
             $row = $this->attempt($attempt);
+            $row['doc_type'] = is_array($attempt['doc_type'] ?? null) ? (string)$attempt['doc_type']['key'] : 'IPS';
             $row += ['pid' => $pid, 'user_id' => (int)($attempt['user_id'] ?? 0), 'encounter' => $attempt['encounter'] ?? null, 'submit_key' => $key];
             $id = $this->repository->insert($row);
         } finally {
@@ -102,7 +106,8 @@ final class PublishService
             return $base + self::error(PublishMessages::BLOCKED, 0, []);
         }
         try {
-            $transaction = $this->builder->build($document, (string)$attempt['timestamp'], $attempt['replaces_index_id'] ?? null);
+            $docType = is_array($attempt['doc_type'] ?? null) ? $attempt['doc_type'] : null;
+            $transaction = $this->builder->build($document, (string)$attempt['timestamp'], $docType === null ? ($attempt['replaces_index_id'] ?? null) : null, $docType);
         } catch (\InvalidArgumentException $e) {
             $message = $this->builder->hasSender() ? PublishMessages::INVALID_DOCUMENT : PublishMessages::NO_SENDER;
             return $base + self::error($message, 0, [['severity' => 'error', 'code' => 'invalid', 'diagnostics' => $e->getMessage(), 'expression' => '']]);
