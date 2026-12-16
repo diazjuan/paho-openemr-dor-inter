@@ -38,6 +38,9 @@ $case = ReportInput::fromRequest(['kind' => 'ECR', 'code' => 'A90.', 'title' => 
     'onset' => '2026-10-25', 'recorded' => '2026-10-26'], '2026-12-16');
 check($case['errors'] === [], 'dengue case has no form error');
 check($case['code'] === 'A90', 'trailing dot of the OpenEMR code removed');
+check(ReportInput::icd10('C50.412') === 'C50.4' && ReportInput::icd10('c61.') === 'C61' && ReportInput::icd10('A97.9') === 'A97.9', 'ICD-10-CM codes sent as the WHO code');
+$cm = ReportInput::fromRequest(['kind' => 'ONCO', 'code' => 'C50.412', 'title' => 'Mama', 'onset' => '2026-10-16', 'topography_code' => 'C50.4'], '2026-12-16');
+check($cm['errors'] === [] && $cm['code'] === 'C50.4', 'C50.412 from the chart accepted as C50.4');
 $bundle = (new ReportBuilder($options, $uuid))->build(ReportCodes::ECR, $patient, $case, '2026-10-26T10:00:00-04:00');
 $entries = $bundle['entry'];
 check($bundle['meta']['profile'] === [$base . '/BundleNotifDO'], 'Bundle profile BundleNotifDO');

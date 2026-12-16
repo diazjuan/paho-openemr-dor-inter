@@ -16,8 +16,8 @@ namespace OpenEMR\Modules\PahoOpenemrDorInter\Reports;
 
 final class ReportInput
 {
-    /** ICD-10 code as the guide sends it: letter, two digits, optional decimals (A90, C50.4). */
-    private const ICD10_PATTERN = '/^[A-Z]\d{2}(\.\d{1,2})?$/';
+    /** WHO ICD-10 code as the guide sends it: letter, two digits, optional decimal (A90, C50.4). */
+    private const ICD10_PATTERN = '/^[A-Z]\d{2}(\.\d)?$/';
     private const MAX_TEXT = 200;
 
     /**
@@ -48,15 +48,18 @@ final class ReportInput
     }
 
     /**
-     * OpenEMR stores ICD-10-CM codes with a trailing dot when there are no
-     * decimals ("A90."); the document carries the plain code ("A90").
+     * The guide binds WHO ICD-10 (one decimal, as C50.4 in its cancer
+     * example). OpenEMR loads ICD-10-CM, which stores "A90." for a code with no
+     * decimals and adds characters after the WHO subcategory ("C50.412"). The
+     * document carries the WHO code: no trailing dot, one decimal at most.
      *
      * @param string $code Code as stored or typed.
-     * @return string Upper case code without the trailing dot.
+     * @return string Upper case WHO ICD-10 code.
      */
     public static function icd10(string $code): string
     {
-        return rtrim(strtoupper(trim($code)), '.');
+        $code = rtrim(strtoupper(trim($code)), '.');
+        return preg_match('/^([A-Z]\d{2}\.\d)\d+$/', $code, $m) === 1 ? $m[1] : $code;
     }
 
     private static function errors(array $case, array $k): array
