@@ -77,12 +77,18 @@ final class ReportPage
             return $vars;
         }
         $diagnoses = self::diagnoses($chart['problems'], $kind);
+        // A fresh form starts from the first diagnosis of the chart; errors show once the doctor acts.
+        $touched = isset($request['code']) || isset($request['problem']);
+        if (!$touched && $diagnoses !== []) {
+            $request['problem'] = $diagnoses[0]['id'];
+        }
         $case = ReportInput::fromRequest(self::withProblem($request, $diagnoses), date('Y-m-d'));
         $bundle = (new ReportBuilder($options))->build($kind, $chart['patient'], $case, (new \DateTimeImmutable())->format('Y-m-d\TH:i:sP'));
         $warnings = self::warnings($chart, $case, $options, PublishOptions::fromSettings($services->settings()));
+        $shown = $touched ? $warnings : array_values(array_filter($warnings, static fn(array $w): bool => !in_array($w['message'], $case['errors'], true)));
         $found = $publicationId > 0 ? $repository->find($publicationId, $pid) : null;
         $vars = array_merge($vars, [
-            'chart' => $chart, 'diagnoses' => $diagnoses, 'case' => $case, 'warnings' => $warnings,
+            'chart' => $chart, 'diagnoses' => $diagnoses, 'case' => $case, 'warnings' => $shown,
             'can_send' => array_filter($warnings, static fn(array $w): bool => $w['blocking']) === [],
             // Form fields are checked again on Enviar, so only setup problems disable the button.
             'setup_ok' => array_filter($warnings, static fn(array $w): bool => $w['blocking'] && !in_array($w['message'], $case['errors'], true)) === [],
